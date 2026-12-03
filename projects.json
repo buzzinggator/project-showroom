@@ -1,0 +1,28 @@
+{
+  "projects": [
+    {
+      "id": "gong-synth",
+      "name": "Gong Synth",
+      "category": "Audio Hardware / DSP",
+      "source": "/home/jhd/.hermes/projects/gong_synth/gong_sequencer_v5.html",
+      "display_title": "Gong Synth",
+      "description": "Interactive gong sequencer with ADSR, reverb, and per-step note control."
+    },
+    {
+      "id": "jones-tree",
+      "name": "Jones Tree",
+      "category": "Network Visualization",
+      "source": "/home/jhd/.hermes/projects/jones-tree/jones_network_v15_initials_close_nodes.html",
+      "display_title": "Jones Research Tree",
+      "description": "Force-directed genealogy of Jones-named researchers."
+    },
+    {
+      "id": "alternate-history",
+      "name": "Alternate History Sim",
+      "category": "World Simulation",
+      "source": "/home/jhd/.hermes/projects/AlternateHistory/output/index.html",
+      "display_title": "Alternate History",
+      "description": "Deterministic world sim across 15 epochs."
+    }
+  ]
+}
