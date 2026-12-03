@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gong Sequencer — ADSR + Reverb + Per-Step Note</title>
+<style>
+:root { --bg:#1a1a2e; --panel:#16213e; --accent:#e94560; --accent2:#0f3460; --text:#eee; --muted:#888; --step-active:#4ade80; --step-off:#374151; --step-curr:#fbbf24; --fx:#06b6d4; --adsr:#a855f7; }
+* { box-sizing:border-box; }
+body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; display:flex; justify-content:center; align-items:flex-start; min-height:100vh; padding:20px; }
+.container { width:100%; max-width:950px; }
+h1 { text-align:center; margin:0 0 4px 0; font-weight:300; letter-spacing:2px; font-size:1.7rem; }
+.subtitle { text-align:center; color:var(--muted); margin-bottom:20px; font-size:0.82rem; }
+
+/* Transport */
+.transport { display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap; align-items:center; justify-content:center; }
+.transport button { padding:14px 28px; font-size:1.1rem; font-weight:600; border:none; border-radius:10px; cursor:pointer; transition:all .15s; }
+#playBtn { background:linear-gradient(135deg,var(--accent),#c23a51); color:white; }
+#playBtn:hover { transform:translateY(-2px); box-shadow:0 6px 18px rgba(233,69,96,.3); }
+#stopBtn { background:#374151; color:white; }
+#stopBtn:hover { background:#4b5563; }
+
+.toggle-row { display:flex; gap:16px; align-items:center; justify-content:center; margin-bottom:16px; flex-wrap:wrap; }
+.toggle-pill { display:flex; align-items:center; gap:8px; background:var(--panel); padding:10px 18px; border-radius:8px; cursor:pointer; user-select:none; }
+.toggle-pill input { width:18px; height:18px; accent-color:var(--accent); cursor:pointer; }
+.toggle-pill label { cursor:pointer; font-size:0.9rem; }
+
+/* Sequencer */
+.sequencer { background:var(--panel); border-radius:16px; padding:20px; margin-bottom:16px; }
+.bpm-control { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+.bpm-control label { font-size:0.9rem; min-width:40px; }
+.bpm-control input[type=range] { flex:1; }
+.bpm-value { font-weight:700; color:var(--accent); min-width:50px; text-align:right; }
+
+.step-strip { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+.step { width:96px; background:var(--step-off); border-radius:12px; border:2px solid transparent; padding:8px 6px; display:flex; flex-direction:column; align-items:center; gap:5px; transition:all .15s; position:relative; }
+.step:hover { border-color:var(--accent); }
+.step.on { border-color:var(--accent); box-shadow:0 0 14px rgba(233,69,96,.25); }
+.step.current { border-color:var(--step-curr); box-shadow:0 0 18px rgba(251,191,36,.4); transform:scale(1.04); }
+.step-num { font-size:0.75rem; font-weight:700; opacity:0.5; }
+.step.on .step-num { opacity:1; color:var(--accent); }
+.step.current .step-num { opacity:1; color:var(--step-curr); }
+.step-toggle { width:32px; height:32px; border-radius:50%; border:2px solid var(--muted); background:transparent; color:var(--text); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:1rem; transition:all .15s; }
+.step.on .step-toggle { border-color:var(--accent); background:var(--accent); color:white; }
+.step-label { font-size:0.55rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px; }
+.step-slider { -webkit-appearance:none; width:100%; height:5px; background:var(--accent2); border-radius:3px; outline:none; margin:2px 0; }
+.step-slider::-webkit-slider-thumb { -webkit-appearance:none; width:12px; height:12px; background:var(--accent); border-radius:50%; cursor:pointer; border:2px solid var(--panel); }
+.step-slider::-moz-range-thumb { width:12px; height:12px; background:var(--accent); border-radius:50%; cursor:pointer; border:2px solid var(--panel); }
+.step-val { font-size:0.6rem; color:var(--accent); font-weight:600; }
+.step-note { width:100%; padding:4px; border-radius:6px; border:1px solid var(--accent2); background:var(--bg); color:var(--text); font-size:0.75rem; text-align:center; cursor:pointer; outline:none; }
+.step-note:focus { border-color:var(--accent); }
+
+/* Controls */
+.controls { background:var(--panel); border-radius:16px; padding:20px; margin-bottom:16px; }
+.control-group { margin-bottom:14px; }
+.control-group:last-child { margin-bottom:0; }
+label { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-size:0.88rem; }
+label .value { color:var(--accent); font-weight:600; min-width:56px; text-align:right; font-size:0.85rem; }
+input[type=range] { -webkit-appearance:none; width:100%; height:7px; background:var(--accent2); border-radius:4px; outline:none; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:20px; height:20px; background:var(--accent); border-radius:50%; cursor:pointer; border:3px solid var(--panel); }
+input[type=range]::-moz-range-thumb { width:20px; height:20px; background:var(--accent); border-radius:50%; cursor:pointer; border:3px solid var(--panel); }
+
+/* FX section */
+.fx-section { background:var(--panel); border-radius:16px; padding:20px; margin-bottom:16px; border-left:4px solid var(--fx); }
+.fx-title { color:var(--fx); font-size:1rem; font-weight:600; margin-bottom:14px; text-align:center; letter-spacing:1px; }
+.fx-label { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-size:0.88rem; }
+.fx-label .value { color:var(--fx); font-weight:600; min-width:56px; text-align:right; font-size:0.85rem; }
+
+/* ADSR section */
+.adsr-section { background:var(--panel); border-radius:16px; padding:20px; margin-bottom:16px; border-left:4px solid var(--adsr); }
+.adsr-title { color:var(--adsr); font-size:1rem; font-weight:600; margin-bottom:14px; text-align:center; letter-spacing:1px; }
+.adsr-label { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-size:0.88rem; }
+.adsr-label .value { color:var(--adsr); font-weight:600; min-width:56px; text-align:right; font-size:0.85rem; }
+
+.status { text-align:center; margin-top:12px; color:var(--muted); font-size:0.8rem; min-height:18px; }
+.status.active { color:var(--step-active); }
+
+.gong-visual { width:80px; height:80px; margin:0 auto 16px; border-radius:50%; background:radial-gradient(circle at 40% 35%,#d4af37,#8b7355,#3d3225); box-shadow:0 0 30px rgba(212,175,55,.15),inset 0 -8px 16px rgba(0,0,0,.4); transition:transform .15s; }
+.gong-visual.striking { animation:gongHit .25s ease-out; }
+@keyframes gongHit { 0%{transform:scale(1);}30%{transform:scale(1.08);}60%{transform:scale(.98);}100%{transform:scale(1);} }
+
+.polyphony-info { text-align:center; font-size:0.75rem; color:var(--muted); margin-top:8px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🛕 GONG SEQUENCER</h1>
+  <p class="subtitle">Polyphonic • Per-Step Note+Force+Position • ADSR • Reverb • Master Delay</p>
+
+  <div class="gong-visual" id="gongVisual"></div>
+
+  <div class="transport">
+    <button id="playBtn">▶ PLAY</button>
+    <button id="stopBtn">⏹ STOP ALL</button>
+  </div>
+
+  <div class="toggle-row">
+    <div class="toggle-pill">
+      <input type="checkbox" id="sustainToggle">
+      <label for="sustainToggle">♾️ Infinite Sustain</label>
+    </div>
+    <div class="toggle-pill">
+      <input type="checkbox" id="latchToggle" checked>
+      <label for="latchToggle">🔁 Latch (repeat)</label>
+    </div>
+  </div>
+
+  <div class="sequencer">
+    <div class="bpm-control">
+      <label>BPM</label>
+      <input type="range" id="bpm" min="1" max="60" step="1" value="20">
+      <span class="bpm-value" id="val-bpm">20</span>
+    </div>
+    <div class="step-strip" id="stepStrip"><!-- Steps by JS --></div>
+  </div>
+
+  <!-- ADSR ENVELOPE SECTION -->
+  <div class="adsr-section">
+    <div class="adsr-title">🎚️ ADSR ENVELOPE (per voice)</div>
+    <div class="control-group">
+      <div class="adsr-label">Attack <span class="value" id="val-attack">5ms</span></div>
+      <input type="range" id="attack" min="0.001" max="0.5" step="0.001" value="0.005">
+    </div>
+    <div class="control-group">
+      <div class="adsr-label">Decay <span class="value" id="val-decay-time">2.0s</span></div>
+      <input type="range" id="decay-time" min="0.1" max="10.0" step="0.1" value="2.0">
+    </div>
+    <div class="control-group">
+      <div class="adsr-label">Sustain Level <span class="value" id="val-sustain-level">15%</span></div>
+      <input type="range" id="sustain-level" min="0" max="1" step="0.01" value="0.15">
+    </div>
+    <div class="control-group">
+      <div class="adsr-label">Release <span class="value" id="val-release">3.0s</span></div>
+      <input type="range" id="release" min="0.1" max="15.0" step="0.1" value="3.0">
+    </div>
+    <div class="control-group">
+      <div class="adsr-label">Curve Shape <span class="value" id="val-curve">Exponential</span></div>
+      <input type="range" id="curve" min="0" max="1" step="0.01" value="0.5">
+    </div>
+  </div>
+
+  <!-- GONG + REVERB CONTROLS -->
+  <div class="controls">
+    <div class="fx-title" style="color:var(--accent); margin-bottom:14px; text-align:center;">🎛️ GONG & REVERB CONTROLS</div>
+    
+    <div class="control-group">
+      <label>Duration (max ring time) <span class="value" id="val-duration">8.0s</span></label>
+      <input type="range" id="duration" min="1" max="30" step="0.5" value="8">
+    </div>
+    <div class="control-group">
+      <label>Gong Size <span class="value" id="val-size">Medium</span></label>
+      <input type="range" id="size" min="0" max="1" step="0.01" value="0.5">
+    </div>
+    <div class="control-group">
+      <label>Material <span class="value" id="val-material">Bronze</span></label>
+      <input type="range" id="material" min="0" max="1" step="0.01" value="0.3">
+    </div>
+    <div class="control-group">
+      <label>Stereo Width <span class="value" id="val-stereo">30%</span></label>
+      <input type="range" id="stereo" min="0" max="1" step="0.01" value="0.3">
+    </div>
+    
+    <!-- REVERT: Reverb controls back in -->
+    <div class="control-group">
+      <label>Reverb Amount <span class="value" id="val-reverb">30%</span></label>
+      <input type="range" id="reverb" min="0" max="1" step="0.01" value="0.3">
+    </div>
+    
+    <div class="control-group">
+      <label>Reverb Decay <span class="value" id="val-reverb-decay">0.5s</span></label>
+      <input type="range" id="reverb-decay" min="0.1" max="3.0" step="0.1" value="0.5">
+    </div>
+    
+    <div class="control-group">
+      <label>Resonators <span class="value" id="val-resonators">200</span></label>
+      <input type="range" id="resonators" min="50" max="300" step="10" value="200">
+    </div>
+  </div>
+
+  <!-- MASTER DELAY FX SECTION -->
+  <div class="fx-section">
+    <div class="fx-title">🔷 MASTER DELAY — Signal Path: Gong → ADSR → Reverb → HPF → Delay → Out</div>
+    
+    <div class="control-group">
+      <div class="fx-label">High-Pass Filter (HPF) Cutoff <span class="value" id="val-hpf">100 Hz</span></div>
+      <input type="range" id="hpf-cutoff" min="20" max="5000" step="10" value="100">
+    </div>
+    
+    <div class="control-group">
+      <div class="fx-label">Delay Length <span class="value" id="val-delay-len">0.5s</span></div>
+      <input type="range" id="delay-len" min="0.05" max="2.0" step="0.05" value="0.5">
+    </div>
+    
+    <div class="control-group">
+      <div class="fx-label">Feedback <span class="value" id="val-feedback">50%</span></div>
+      <input type="range" id="feedback" min="0" max="0.99" step="0.01" value="0.5">
+    </div>
+    
+    <div class="control-group">
+      <div class="fx-label">Resonance Frequency <span class="value" id="val-res-freq">2000 Hz</span></div>
+      <input type="range" id="res-freq" min="200" max="8000" step="50" value="2000">
+    </div>
+    
+    <div class="control-group">
+      <div class="fx-label">Resonance Q (Bandwidth) <span class="value" id="val-res-q">5.0</span></div>
+      <input type="range" id="res-q" min="0.1" max="20" step="0.1" value="5.0">
+    </div>
+    
+    <div class="control-group">
+      <div class="fx-label">Resonance Gain <span class="value" id="val-res-gain">+6 dB</span></div>
+      <input type="range" id="res-gain" min="-20" max="20" step="1" value="6">
+    </div>
+    
+    <div class="control-group">
+      <div class="fx-label">Wet/Dry Mix <span class="value" id="val-wet">40%</span></div>
+      <input type="range" id="wet-mix" min="0" max="1" step="0.01" value="0.4">
+    </div>
+  </div>
+
+  <div class="status" id="status">Ready — toggle steps, pick notes, and hit PLAY</div>
+  <div class="polyphony-info" id="polyInfo">Active voices: 0</div>
+</div>
+
+<script>
+const SAMPLE_RATE = 44100;
+const NUM_STEPS = 8;
+
+// Note frequency lookup (A4 = 440 Hz)
+const NOTES = {
+  'C2':65.41, 'C#2':69.30, 'D2':73.42, 'D#2':77.78, 'E2':82.41, 'F2':87.31, 'F#2':92.50,
+  'G2':98.00, 'G#2':103.83, 'A2':110.00, 'A#2':116.54, 'B2':123.47,
+  'C3':130.81, 'C#3':138.59, 'D3':146.83, 'D#3':155.56, 'E3':164.81, 'F3':174.61, 'F#3':185.00,
+  'G3':196.00, 'G#3':207.65, 'A3':220.00, 'A#3':233.08, 'B3':246.94,
+  'C4':261.63, 'C#4':277.18, 'D4':293.66, 'D#4':311.13, 'E4':329.63, 'F4':349.23, 'F#4':369.99,
+  'G4':392.00, 'G#4':415.30, 'A4':440.00, 'A#4':466.16, 'B4':493.88,
+  'C5':523.25
+};
+
+// ─── State ─────────────────────────────────────────────────────────────
+let audioCtx = null;
+let activeVoices = [];
+let isPlaying = false;
+let currentStep = 0;
+let nextNoteTime = 0;
+let schedulerTimer = null;
+let stepElements = [];
+let stepStates = Array(NUM_STEPS).fill(false);
+let stepForces = Array(NUM_STEPS).fill(0.7);
+let stepPositions = Array(NUM_STEPS).fill(0.3);
+let stepNotes = Array(NUM_STEPS).fill('C3'); // per-step note
+let hasPlayedOneShot = false;
+
+// Master FX chain nodes
+let masterInputGain = null;
+let hpfNode = null;
+let delayNode = null;
+let feedbackGain = null;
+let resonanceFilter = null;
+let wetGain = null;
+let dryGain = null;
+let outputGain = null;
+
+// ─── Pink noise ────────────────────────────────────────────────────────
+function PinkNoise() {
+  this.rows = [0,0,0,0,0];
+  this.idx = 1;
+}
+PinkNoise.prototype.next = function() {
+  this.idx++;
+  let lastZero = 0;
+  let x = this.idx & (-this.idx);
+  while(x > 1) { x >>= 1; lastZero++; }
+  if(lastZero > 4) lastZero = 4;
+  this.rows[lastZero] = Math.random()*2 - 1;
+  let sum = this.rows.reduce((a,b)=>a+b,0);
+  return (sum / 5.0) * 0.5;
+};
+
+// ─── Resonator ─────────────────────────────────────────────────────────
+function Resonator(freq, decayTime) {
+  this.freq = freq;
+  this.decay = Math.max(decayTime, 0.01);
+  this.r = Math.exp(-Math.PI / (SAMPLE_RATE * this.decay));
+  if(this.r >= 0.9999) this.r = 0.9999;
+  const omega = 2.0 * Math.PI * freq / SAMPLE_RATE;
+  this.cosOmega = Math.cos(omega);
+  this.a = 2.0 * this.r * this.cosOmega;
+  this.b = -this.r * this.r;
+  this.y1 = 0;
+  this.y2 = 0;
+}
+Resonator.prototype.process = function(x) {
+  const y = this.a * this.y1 + this.b * this.y2 + x;
+  this.y2 = this.y1;
+  this.y1 = y;
+  return y;
+};
+
+// ─── Helpers ───────────────────────────────────────────────────────────
+function expFreqs(count, fmin, fmax) {
+  const out = [];
+  const logMin = Math.log(fmin), logMax = Math.log(fmax);
+  for(let i=0;i<count;i++) out.push(Math.exp(Math.random()*(logMax-logMin)+logMin));
+  return out.sort((a,b)=>a-b);
+}
+
+// ─── ADSR Envelope Generator ──────────────────────────────────────────
+function generateADSR(totalSamples, attackTime, decayTime, sustainLevel, releaseTime, curveShape) {
+  const env = new Float32Array(totalSamples);
+  const attackSamples = Math.floor(attackTime * SAMPLE_RATE);
+  const decaySamples = Math.floor(decayTime * SAMPLE_RATE);
+  const releaseSamples = Math.floor(releaseTime * SAMPLE_RATE);
+  
+  for(let i=0; i<Math.min(attackSamples, totalSamples); i++) {
+    const t = i / attackSamples;
+    env[i] = Math.pow(t, 0.5 + curveShape * 0.5);
+  }
+  
+  for(let i=attackSamples; i<Math.min(attackSamples+decaySamples, totalSamples); i++) {
+    const t = (i - attackSamples) / decaySamples;
+    const decay = Math.pow(1.0 - t, 0.5 + curveShape * 0.5);
+    env[i] = sustainLevel + (1.0 - sustainLevel) * decay;
+  }
+  
+  const sustainStart = attackSamples + decaySamples;
+  for(let i=sustainStart; i<Math.min(totalSamples - releaseSamples, totalSamples); i++) {
+    env[i] = sustainLevel;
+  }
+  
+  const releaseStart = totalSamples - releaseSamples;
+  for(let i=Math.max(releaseStart, 0); i<totalSamples; i++) {
+    const t = (i - releaseStart) / releaseSamples;
+    const rel = Math.pow(1.0 - t, 0.5 + curveShape * 0.5);
+    env[i] = sustainLevel * rel;
+  }
+  
+  return env;
+}
+
+// ─── Reverb ──────────────────────────────────────────────────────────
+function simpleReverb(input, decay, predelayMs, amount) {
+  const samples = input.length;
+  const out = new Float32Array(samples);
+  const combDelays = [Math.floor(SAMPLE_RATE*0.0297), Math.floor(SAMPLE_RATE*0.0371), Math.floor(SAMPLE_RATE*0.0411), Math.floor(SAMPLE_RATE*0.0437)];
+  const combGains = combDelays.map(d => decay**(d/SAMPLE_RATE/0.0297));
+  const combBufs = combDelays.map(d => new Float32Array(d));
+  const combIdx = [0,0,0,0];
+  const apDelay = Math.floor(SAMPLE_RATE*0.005);
+  const apBuf = new Float32Array(apDelay);
+  let apIdx = 0;
+  const apGain = 0.7;
+  const preSamps = Math.floor(predelayMs * SAMPLE_RATE / 1000);
+  const wetMix = amount * 0.3;
+
+  for(let i=0;i<samples;i++) {
+    const dry = (i >= preSamps) ? input[i] : 0;
+    let combSum = 0;
+    for(let j=0;j<4;j++) {
+      const dly = combBufs[j][combIdx[j]];
+      combBufs[j][combIdx[j]] = dry + dly * combGains[j];
+      combIdx[j] = (combIdx[j]+1) % combDelays[j];
+      combSum += dly;
+    }
+    let apOut = combSum / 4;
+    const dly2 = apBuf[apIdx];
+    apBuf[apIdx] = apOut + dly2 * apGain;
+    apOut = dly2 - apGain * apOut;
+    apIdx = (apIdx+1) % apDelay;
+    out[i] = input[i] + apOut * wetMix;
+  }
+  return out;
+}
+
+// ─── WAV encoder ───────────────────────────────────────────────────────
+function encodeWav(samples, sampleRate) {
+  const buffer = new ArrayBuffer(44 + samples.length * 2);
+  const view = new DataView(buffer);
+  const writeString = (o,s) => { for(let i=0;i<s.length;i++) view.setUint8(o+i,s.charCodeAt(i)); };
+  writeString(0,'RIFF');
+  view.setUint32(4,36+samples.length*2,true);
+  writeString(8,'WAVE');
+  writeString(12,'fmt ');
+  view.setUint32(16,16,true);
+  view.setUint16(20,1,true);
+  view.setUint16(22,2,true);
+  view.setUint32(24,sampleRate,true);
+  view.setUint32(28,sampleRate*4,true);
+  view.setUint16(32,4,true);
+  view.setUint16(34,16,true);
+  writeString(36,'data');
+  view.setUint32(40,samples.length*2,true);
+  let offset = 44;
+  for(let i=0;i<samples.length;i++) {
+    view.setInt16(offset, samples[i], true);
+    offset += 2;
+  }
+  return new Blob([buffer], {type:'audio/wav'});
+}
+
+// ─── Main Synthesis ────────────────────────────────────────────────────
+function synthesizeGong(params) {
+  const samples = Math.floor(params.duration * SAMPLE_RATE);
+  
+  // Base frequency from note — size shifts the range around it
+  const baseFreq = params.rootFreq;
+  const fmin = baseFreq * (0.5 + params.gongSize * 0.5);
+  const fmax = baseFreq * (20 + params.gongSize * 40);
+  
+  const sustainMult = params.sustain ? 5.0 : 1.0;
+  const decayLow = (6 + params.material * 4) * sustainMult;
+  const decayHigh = (1 + params.material) * sustainMult;
+  
+  const thwackAmp = 0.05 + params.strikeForce * 0.25;
+  const driverAmp = 0.05 + params.strikeForce * 0.1;
+  const shimmerAmp = 0.1 + params.strikePosition * 0.3;
+  const freqShift = 1 + params.strikePosition * 0.5;
+  const actualFmin = fmin * freqShift;
+  const actualFmax = fmax * freqShift;
+
+  const freqs = expFreqs(params.numResonators, actualFmin, actualFmax);
+  const resonators = freqs.map(f => new Resonator(f, Math.max(decayLow * (1 - (Math.log(f)-Math.log(actualFmin))/(Math.log(actualFmax)-Math.log(actualFmin)+1e-10)*(1-decayHigh/decayLow)), 0.01)));
+  
+  const pans = freqs.map(f => {
+    const ratio = (Math.log(f)-Math.log(actualFmin)) / (Math.log(actualFmax)-Math.log(actualFmin)+1e-10);
+    return (Math.random()-0.5) * 2.0 * params.stereoWidth * ratio;
+  });
+
+  const pink = new PinkNoise();
+  const driver = new Float32Array(samples);
+  let y = 0;
+  for(let i=0;i<samples;i++) {
+    const cutoff = 10 + (i/samples)*19990;
+    const rc = 1.0/(2.0*Math.PI*Math.max(cutoff,1));
+    const alpha = 1.0/(1.0+rc*SAMPLE_RATE);
+    const x = pink.next() * driverAmp;
+    y = alpha*x + (1.0-alpha)*y;
+    driver[i] = y;
+  }
+
+  const shimmerEnvLen = Math.min(samples, Math.floor((2.0+params.strikePosition*2.0)*SAMPLE_RATE));
+  const shimmer = new Float32Array(samples);
+  for(let i=0;i<shimmerEnvLen;i++) {
+    const env = Math.exp(-i/(shimmerEnvLen*0.3));
+    shimmer[i] = (Math.random()*2-1)*env*shimmerAmp;
+  }
+
+  const thwack = new Float32Array(samples);
+  const twLen = Math.max(1, Math.floor(0.002*SAMPLE_RATE));
+  for(let i=0;i<Math.min(twLen,samples);i++) {
+    const e = Math.exp(-i/(twLen*0.3));
+    thwack[i] = (Math.random()*2-1)*e*thwackAmp;
+  }
+
+  const mixed = new Float32Array(samples);
+  for(let i=0;i<samples;i++) mixed[i] = driver[i] + shimmer[i] + thwack[i];
+
+  const left = new Float32Array(samples);
+  const right = new Float32Array(samples);
+  for(let r=0;r<resonators.length;r++) {
+    const res = resonators[r];
+    const pan = pans[r];
+    const lg = (1.0-pan)/2.0;
+    const rg = (1.0+pan)/2.0;
+    for(let i=0;i<samples;i++) {
+      const y = res.process(mixed[i]);
+      left[i] += y * lg;
+      right[i] += y * rg;
+    }
+  }
+
+  let peak = 0;
+  for(let i=0;i<samples;i++) {
+    peak = Math.max(peak, Math.abs(left[i]), Math.abs(right[i]));
+  }
+  if(peak > 0) {
+    const s = 0.95/peak;
+    for(let i=0;i<samples;i++) { left[i]*=s; right[i]*=s; }
+  }
+
+  // Apply ADSR envelope
+  const adsr = generateADSR(samples, params.attack, params.decayTime, params.sustainLevel, params.release, params.curveShape);
+  for(let i=0;i<samples;i++) {
+    left[i] *= adsr[i];
+    right[i] *= adsr[i];
+  }
+
+  // Per-voice reverb (pre-master FX)
+  if(params.reverbAmount > 0.01) {
+    const wetL = simpleReverb(left, params.reverbDecay, 30, params.reverbAmount);
+    const wetR = simpleReverb(right, params.reverbDecay, 30, params.reverbAmount);
+    for(let i=0;i<samples;i++) {
+      left[i] = left[i]*(1-params.reverbAmount) + wetL[i]*params.reverbAmount;
+      right[i] = right[i]*(1-params.reverbAmount) + wetR[i]*params.reverbAmount;
+    }
+  }
+
+  const interleaved = new Int16Array(samples * 2);
+  for(let i=0;i<samples;i++) {
+    interleaved[i*2] = Math.max(-32768, Math.min(32767, Math.floor(left[i]*32767)));
+    interleaved[i*2+1] = Math.max(-32768, Math.min(32767, Math.floor(right[i]*32767)));
+  }
+
+  return interleaved;
+}
+
+// ─── UI ────────────────────────────────────────────────────────────────
+const $ = id => document.getElementById(id);
+
+function getGlobalParams() {
+  return {
+    duration: parseFloat($('duration').value),
+    gongSize: parseFloat($('size').value),
+    material: parseFloat($('material').value),
+    stereoWidth: parseFloat($('stereo').value),
+    reverbAmount: parseFloat($('reverb').value),
+    reverbDecay: parseFloat($('reverb-decay').value),
+    numResonators: parseInt($('resonators').value),
+    sustain: $('sustainToggle').checked,
+    attack: parseFloat($('attack').value),
+    decayTime: parseFloat($('decay-time').value),
+    sustainLevel: parseFloat($('sustain-level').value),
+    release: parseFloat($('release').value),
+    curveShape: parseFloat($('curve').value)
+  };
+}
+
+function updateLabels() {
+  $('val-bpm').textContent = $('bpm').value;
+  $('val-duration').textContent = $('duration').value + 's';
+  const sz = parseFloat($('size').value);
+  $('val-size').textContent = sz < 0.33 ? 'Small' : sz < 0.66 ? 'Medium' : 'Large';
+  const mat = parseFloat($('material').value);
+  $('val-material').textContent = mat < 0.33 ? 'Soft Bronze' : mat < 0.66 ? 'Brass' : 'Steel';
+  $('val-stereo').textContent = Math.round($('stereo').value*100) + '%';
+  $('val-reverb').textContent = Math.round($('reverb').value*100) + '%';
+  $('val-reverb-decay').textContent = $('reverb-decay').value + 's';
+  $('val-resonators').textContent = $('resonators').value;
+  
+  // FX labels
+  $('val-hpf').textContent = $('hpf-cutoff').value + ' Hz';
+  $('val-delay-len').textContent = $('delay-len').value + 's';
+  $('val-feedback').textContent = Math.round($('feedback').value*100) + '%';
+  $('val-res-freq').textContent = $('res-freq').value + ' Hz';
+  $('val-res-q').textContent = $('res-q').value;
+  $('val-res-gain').textContent = ($('res-gain').value > 0 ? '+' : '') + $('res-gain').value + ' dB';
+  $('val-wet').textContent = Math.round($('wet-mix').value*100) + '%';
+  
+  // ADSR labels
+  $('val-attack').textContent = Math.round($('attack').value*1000) + 'ms';
+  $('val-decay-time').textContent = $('decay-time').value + 's';
+  $('val-sustain-level').textContent = Math.round($('sustain-level').value*100) + '%';
+  $('val-release').textContent = $('release').value + 's';
+  const c = parseFloat($('curve').value);
+  $('val-curve').textContent = c < 0.33 ? 'Logarithmic' : c < 0.66 ? 'Exponential' : 'Linear';
+}
+
+// ─── Step Sequencer UI with Note Selectors ────────────────────────────
+function createStepUI() {
+  const strip = $('stepStrip');
+  strip.innerHTML = '';
+  stepElements = [];
+  
+  // Build note options HTML once
+  const noteOptions = Object.keys(NOTES).map(n => `<option value="${n}"${n==='C3'?' selected':''}>${n}</option>`).join('');
+  
+  for(let i=0;i<NUM_STEPS;i++) {
+    const step = document.createElement('div');
+    step.className = 'step' + (stepStates[i] ? ' on' : '');
+    step.dataset.idx = i;
+    
+    step.innerHTML = `
+      <span class="step-num">${i+1}</span>
+      <button class="step-toggle" title="Toggle step on/off">${stepStates[i] ? '✓' : '○'}</button>
+      <span class="step-label">Note</span>
+      <select class="step-note" title="Gong tuning">${noteOptions}</select>
+      <span class="step-label">Force</span>
+      <input type="range" class="step-slider" min="0" max="1" step="0.01" value="${stepForces[i]}" title="Strike force">
+      <span class="step-val force-val">${Math.round(stepForces[i]*100)}%</span>
+      <span class="step-label">Position</span>
+      <input type="range" class="step-slider" min="0" max="1" step="0.01" value="${stepPositions[i]}" title="Strike position">
+      <span class="step-val pos-val">${stepPositions[i] < 0.33 ? 'Center' : stepPositions[i] < 0.66 ? 'Mid' : 'Rim'}</span>
+    `;
+    
+    // Set initial note value
+    const noteSelect = step.querySelector('.step-note');
+    noteSelect.value = stepNotes[i] || 'C3';
+    
+    // Toggle on/off
+    const toggleBtn = step.querySelector('.step-toggle');
+    toggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      stepStates[i] = !stepStates[i];
+      step.classList.toggle('on', stepStates[i]);
+      toggleBtn.textContent = stepStates[i] ? '✓' : '○';
+    });
+    
+    // Note selector
+    noteSelect.addEventListener('change', () => {
+      stepNotes[i] = noteSelect.value;
+    });
+    
+    // Force slider
+    const forceSlider = step.querySelectorAll('.step-slider')[0];
+    const forceVal = step.querySelector('.force-val');
+    forceSlider.addEventListener('input', () => {
+      stepForces[i] = parseFloat(forceSlider.value);
+      forceVal.textContent = Math.round(stepForces[i]*100) + '%';
+    });
+    
+    // Position slider
+    const posSlider = step.querySelectorAll('.step-slider')[1];
+    const posVal = step.querySelector('.pos-val');
+    posSlider.addEventListener('input', () => {
+      stepPositions[i] = parseFloat(posSlider.value);
+      const p = stepPositions[i];
+      posVal.textContent = p < 0.33 ? 'Center' : p < 0.66 ? 'Mid' : 'Rim';
+    });
+    
+    strip.appendChild(step);
+    stepElements.push(step);
+  }
+}
+createStepUI();
+
+// ─── Visual step indicator ────────────────────────────────────────────
+function highlightCurrentStep(idx) {
+  stepElements.forEach((el, i) => el.classList.toggle('current', i === idx));
+}
+function clearStepHighlights() {
+  stepElements.forEach(el => el.classList.remove('current'));
+}
+
+// ─── Master FX Chain Setup ────────────────────────────────────────────
+function createMasterFXChain() {
+  if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  
+  if(masterInputGain) { try { masterInputGain.disconnect(); } catch(e){} }
+  if(hpfNode) { try { hpfNode.disconnect(); } catch(e){} }
+  if(delayNode) { try { delayNode.disconnect(); } catch(e){} }
+  if(feedbackGain) { try { feedbackGain.disconnect(); } catch(e){} }
+  if(resonanceFilter) { try { resonanceFilter.disconnect(); } catch(e){} }
+  if(wetGain) { try { wetGain.disconnect(); } catch(e){} }
+  if(dryGain) { try { dryGain.disconnect(); } catch(e){} }
+  if(outputGain) { try { outputGain.disconnect(); } catch(e){} }
+  
+  masterInputGain = audioCtx.createGain();
+  masterInputGain.gain.value = 0.95;
+  
+  hpfNode = audioCtx.createBiquadFilter();
+  hpfNode.type = 'highpass';
+  hpfNode.frequency.value = parseFloat($('hpf-cutoff').value);
+  hpfNode.Q.value = 0.7;
+  
+  delayNode = audioCtx.createDelay(5.0);
+  delayNode.delayTime.value = parseFloat($('delay-len').value);
+  
+  resonanceFilter = audioCtx.createBiquadFilter();
+  resonanceFilter.type = 'peaking';
+  resonanceFilter.frequency.value = parseFloat($('res-freq').value);
+  resonanceFilter.Q.value = parseFloat($('res-q').value);
+  resonanceFilter.gain.value = parseFloat($('res-gain').value);
+  
+  feedbackGain = audioCtx.createGain();
+  feedbackGain.gain.value = parseFloat($('feedback').value);
+  
+  wetGain = audioCtx.createGain();
+  wetGain.gain.value = parseFloat($('wet-mix').value);
+  
+  dryGain = audioCtx.createGain();
+  dryGain.gain.value = 1.0 - parseFloat($('wet-mix').value);
+  
+  outputGain = audioCtx.createGain();
+  outputGain.gain.value = 0.95;
+  
+  // Signal routing
+  masterInputGain.connect(hpfNode);
+  
+  hpfNode.connect(dryGain);
+  dryGain.connect(outputGain);
+  
+  hpfNode.connect(delayNode);
+  delayNode.connect(resonanceFilter);
+  resonanceFilter.connect(feedbackGain);
+  feedbackGain.connect(delayNode);
+  delayNode.connect(wetGain);
+  wetGain.connect(outputGain);
+  
+  outputGain.connect(audioCtx.destination);
+}
+
+function updateFXParams() {
+  if(!hpfNode || !delayNode || !feedbackGain || !resonanceFilter || !wetGain || !dryGain) return;
+  
+  const now = audioCtx.currentTime;
+  
+  hpfNode.frequency.setTargetAtTime(parseFloat($('hpf-cutoff').value), now, 0.01);
+  hpfNode.Q.setTargetAtTime(0.7, now, 0.01);
+  
+  delayNode.delayTime.setTargetAtTime(parseFloat($('delay-len').value), now, 0.01);
+  
+  feedbackGain.gain.setTargetAtTime(parseFloat($('feedback').value), now, 0.01);
+  
+  resonanceFilter.frequency.setTargetAtTime(parseFloat($('res-freq').value), now, 0.01);
+  resonanceFilter.Q.setTargetAtTime(parseFloat($('res-q').value), now, 0.01);
+  resonanceFilter.gain.setTargetAtTime(parseFloat($('res-gain').value), now, 0.01);
+  
+  const wet = parseFloat($('wet-mix').value);
+  wetGain.gain.setTargetAtTime(wet, now, 0.01);
+  dryGain.gain.setTargetAtTime(1.0 - wet, now, 0.01);
+}
+
+// ─── Audio Scheduling ────────────────────────────────────────────────
+function getBpmInterval() {
+  const bpm = parseFloat($('bpm').value);
+  return 60.0 / bpm;
+}
+
+function triggerStrike(stepIdx) {
+  const params = getGlobalParams();
+  params.strikeForce = stepForces[stepIdx];
+  params.strikePosition = stepPositions[stepIdx];
+  params.rootFreq = NOTES[stepNotes[stepIdx]] || 130.81;
+  
+  const visual = $('gongVisual');
+  visual.classList.add('striking');
+  setTimeout(()=>visual.classList.remove('striking'), 300);
+
+  const pcm = synthesizeGong(params);
+  const wavBlob = encodeWav(pcm, SAMPLE_RATE);
+  const url = URL.createObjectURL(wavBlob);
+
+  if(!audioCtx) createMasterFXChain();
+  if(audioCtx.state === 'suspended') audioCtx.resume();
+  
+  updateFXParams();
+
+  fetch(url).then(r => r.arrayBuffer()).then(arrayBuf => {
+    audioCtx.decodeAudioData(arrayBuf).then(audioBuf => {
+      const source = audioCtx.createBufferSource();
+      source.buffer = audioBuf;
+      
+      if(!masterInputGain) createMasterFXChain();
+      source.connect(masterInputGain);
+      source.start();
+      
+      const voice = { source, startTime: audioCtx.currentTime, url };
+      activeVoices.push(voice);
+      
+      source.onended = () => {
+        const idx = activeVoices.indexOf(voice);
+        if(idx > -1) activeVoices.splice(idx, 1);
+        URL.revokeObjectURL(url);
+        updatePolyphonyDisplay();
+      };
+      
+      updatePolyphonyDisplay();
+    });
+  });
+}
+
+function updatePolyphonyDisplay() {
+  $('polyInfo').textContent = `Active voices: ${activeVoices.length}`;
+}
+
+function stopAllSounds() {
+  activeVoices.forEach(v => {
+    try { v.source.stop(); } catch(e) {}
+    try { v.source.disconnect(); } catch(e) {}
+    URL.revokeObjectURL(v.url);
+  });
+  activeVoices = [];
+  updatePolyphonyDisplay();
+  
+  if(audioCtx) {
+    try { audioCtx.suspend(); } catch(e) {}
+    setTimeout(() => {
+      try { audioCtx.resume(); } catch(e) {}
+    }, 100);
+  }
+  
+  $('status').textContent = 'All sounds stopped';
+  $('status').classList.remove('active');
+}
+
+// ─── Sequencer Loop ──────────────────────────────────────────────────
+function scheduler() {
+  if(!isPlaying) return;
+  
+  const now = audioCtx ? audioCtx.currentTime : 0;
+  const beatInterval = getBpmInterval();
+  
+  while(nextNoteTime < now + 0.1) {
+    if(!$('latchToggle').checked && hasPlayedOneShot && currentStep === 0) {
+      stopSequencer();
+      $('status').textContent = 'One-shot complete — stopped';
+      return;
+    }
+    
+    if(currentStep === 0) hasPlayedOneShot = true;
+    
+    highlightCurrentStep(currentStep);
+    
+    if(stepStates[currentStep]) {
+      triggerStrike(currentStep);
+    }
+    
+    nextNoteTime += beatInterval;
+    currentStep = (currentStep + 1) % NUM_STEPS;
+  }
+}
+
+function startSequencer() {
+  if(!audioCtx) createMasterFXChain();
+  if(audioCtx.state === 'suspended') audioCtx.resume();
+  
+  isPlaying = true;
+  currentStep = 0;
+  hasPlayedOneShot = false;
+  nextNoteTime = audioCtx.currentTime + 0.05;
+  
+  $('playBtn').textContent = '⏸ PAUSE';
+  $('status').textContent = $('latchToggle').checked ? 'Sequencer running (latched)...' : 'Sequencer running (one-shot)...';
+  $('status').classList.add('active');
+  
+  schedulerTimer = setInterval(scheduler, 25);
+}
+
+function stopSequencer() {
+  isPlaying = false;
+  if(schedulerTimer) {
+    clearInterval(schedulerTimer);
+    schedulerTimer = null;
+  }
+  clearStepHighlights();
+  $('playBtn').textContent = '▶ PLAY';
+  $('status').textContent = 'Paused';
+  $('status').classList.remove('active');
+}
+
+// ─── Event Listeners ─────────────────────────────────────────────────
+$('playBtn').addEventListener('click', () => {
+  if(isPlaying) stopSequencer();
+  else startSequencer();
+});
+
+$('stopBtn').addEventListener('click', () => {
+  stopSequencer();
+  stopAllSounds();
+});
+
+['bpm','duration','size','material','stereo','reverb','reverb-decay','resonators',
+ 'hpf-cutoff','delay-len','feedback','res-freq','res-q','res-gain','wet-mix',
+ 'attack','decay-time','sustain-level','release','curve'].forEach(id => {
+  if($(id)) $(id).addEventListener('input', updateLabels);
+});
+
+// FX sliders update live params
+['hpf-cutoff','delay-len','feedback','res-freq','res-q','res-gain','wet-mix'].forEach(id => {
+  if($(id)) $(id).addEventListener('input', () => {
+    updateLabels();
+    updateFXParams();
+  });
+});
+
+$('sustainToggle').addEventListener('change', () => {
+  if(isPlaying) $('status').textContent = 'Sustain mode changed';
+});
+
+$('latchToggle').addEventListener('change', () => {
+  if(isPlaying) {
+    $('status').textContent = $('latchToggle').checked ? 'Sequencer running (latched)...' : 'Sequencer running (one-shot)...';
+  }
+});
+
+updateLabels();
+</script>
+</body>
+</html>
