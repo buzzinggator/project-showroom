@@ -19,21 +19,23 @@ const controls = new PointerLockControls(camera, document.body);
 const blocker = document.getElementById('blocker');
 const instructions = document.getElementById('instructions');
 
-function lockControls() {
-  controls.lock();
+function updatePointerLockUI() {
+  if (document.pointerLockElement === document.body) {
+    blocker.style.display = 'none';
+  } else if (!overlayOpen) {
+    blocker.style.display = 'flex';
+  }
 }
 
-document.body.addEventListener('click', () => {
-  if (!controls.isLocked && !overlayOpen) {
-    controls.lock();
+document.addEventListener('pointerlockchange', updatePointerLockUI);
+
+blocker.addEventListener('click', () => {
+  if (!overlayOpen && document.pointerLockElement !== document.body) {
+    document.body.requestPointerLock();
   }
 });
-blocker.addEventListener('click', (e) => {
-  e.stopPropagation();
-  controls.lock();
-});
-controls.addEventListener('lock', () => blocker.style.display = 'none');
-controls.addEventListener('unlock', () => { if (!overlayOpen) blocker.style.display = 'flex'; });
+
+// Fallback: if something else grabs pointer lock (like an iframe), release it when overlay closes is handled by pointerlockchange.
 
 // Movement
 const keys = { w: false, a: false, s: false, d: false };
@@ -84,9 +86,15 @@ function closeOverlay() {
   overlay.classList.add('hidden');
   overlayFrame.src = 'about:blank';
   overlayOpen = false;
-  blocker.style.display = 'flex';
+  window.focus();
+  document.body.focus();
+  updatePointerLockUI();
 }
-overlayClose.addEventListener('click', closeOverlay);
+overlayClose.addEventListener('click', (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  closeOverlay();
+});
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && overlayOpen) closeOverlay(); });
 
 function openProject(project) {
@@ -163,20 +171,19 @@ function createDisplayCase(project, x, z) {
 }
 
 // Raycasting for clicks
-const raycaster = new THREE.Raycaster();
-const mouse = new THREE.Vector2();
 document.addEventListener('mousedown', (event) => {
-  if (!controls.isLocked || overlayOpen) return;
+  if (document.pointerLockElement !== document.body || overlayOpen) return;
+  const mouse = new THREE.Vector2();
   mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
   mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+  const raycaster = new THREE.Raycaster();
   raycaster.setFromCamera(mouse, camera);
   const intersects = raycaster.intersectObjects(projects);
   if (intersects.length > 0) {
     const hit = intersects[0].object;
     if (hit.userData.project) {
       overlayOpen = true;
-      controls.unlock();
-      blocker.style.display = 'none';
+      document.exitPointerLock();
       openProject(hit.userData.project);
     }
   }
