@@ -19,7 +19,19 @@ const controls = new PointerLockControls(camera, document.body);
 const blocker = document.getElementById('blocker');
 const instructions = document.getElementById('instructions');
 
-blocker.addEventListener('click', () => controls.lock());
+function lockControls() {
+  controls.lock();
+}
+
+document.body.addEventListener('click', () => {
+  if (!controls.isLocked && !overlayOpen) {
+    controls.lock();
+  }
+});
+blocker.addEventListener('click', (e) => {
+  e.stopPropagation();
+  controls.lock();
+});
 controls.addEventListener('lock', () => blocker.style.display = 'none');
 controls.addEventListener('unlock', () => { if (!overlayOpen) blocker.style.display = 'flex'; });
 
@@ -72,6 +84,7 @@ function closeOverlay() {
   overlay.classList.add('hidden');
   overlayFrame.src = 'about:blank';
   overlayOpen = false;
+  blocker.style.display = 'flex';
 }
 overlayClose.addEventListener('click', closeOverlay);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && overlayOpen) closeOverlay(); });
@@ -161,7 +174,9 @@ document.addEventListener('mousedown', (event) => {
   if (intersects.length > 0) {
     const hit = intersects[0].object;
     if (hit.userData.project) {
+      overlayOpen = true;
       controls.unlock();
+      blocker.style.display = 'none';
       openProject(hit.userData.project);
     }
   }
