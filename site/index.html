@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Project Trophy Room</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="blocker">
+    <div id="instructions">
+      <h1>AI Project Trophy Room</h1>
+      <p>Click to enter. Use <strong>W A S D</strong> to walk and the mouse to look around.</p>
+      <p>Walk up to a display case and click it to open the project.</p>
+    </div>
+  </div>
+
+  <div id="overlay" class="hidden">
+    <div id="overlay-header">
+      <span id="overlay-title">Project</span>
+      <button id="overlay-close">× Close</button>
+    </div>
+    <iframe id="overlay-frame" src="about:blank"></iframe>
+  </div>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
