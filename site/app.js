@@ -19,18 +19,25 @@ const controls = new PointerLockControls(camera, document.body);
 const blocker = document.getElementById('blocker');
 const instructions = document.getElementById('instructions');
 
+const statusMsg = document.getElementById('status-msg');
+
 function updatePointerLockUI() {
-  if (document.pointerLockElement === document.body) {
+  const locked = document.pointerLockElement === document.body;
+  if (locked) {
     blocker.style.display = 'none';
+    statusMsg.textContent = '';
   } else if (!overlayOpen) {
     blocker.style.display = 'flex';
+    statusMsg.textContent = 'Click anywhere to resume';
   }
 }
 
 document.addEventListener('pointerlockchange', updatePointerLockUI);
 
-blocker.addEventListener('click', () => {
-  if (!overlayOpen && document.pointerLockElement !== document.body) {
+document.body.addEventListener('click', (e) => {
+  // Ignore clicks inside overlay
+  if (overlayOpen) return;
+  if (document.pointerLockElement !== document.body) {
     document.body.requestPointerLock();
   }
 });
@@ -88,7 +95,9 @@ function closeOverlay() {
   overlayOpen = false;
   window.focus();
   document.body.focus();
-  updatePointerLockUI();
+  setTimeout(() => {
+    document.body.requestPointerLock();
+  }, 50);
 }
 overlayClose.addEventListener('click', (e) => {
   e.preventDefault();
