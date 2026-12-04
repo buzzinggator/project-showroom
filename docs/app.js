@@ -187,7 +187,7 @@ function buildCathedral() {
         triforium.receiveShadow = true;
         scene.add(triforium);
 
-        // Clerestory window (portrait goes here, not the bright window plane)
+        // Upper clerestory window
         const winW = Math.min(3.0, bayLen * 0.5);
         const winH = (VAULT_H - WALL_H) * 0.55;
         const winY = WALL_H + (VAULT_H - WALL_H) * 0.45;
@@ -222,18 +222,13 @@ function buildCathedral() {
       roof.receiveShadow = true;
       scene.add(roof);
 
-      // Side aisle outer wall with windows
-      const wallPanelH = sideAisleH;
+      // Solid outer side wall (no windows)
+      const wallPanelH = WALL_H;
       const wall = new THREE.Mesh(new THREE.PlaneGeometry(bayLen, wallPanelH), stoneMat);
       wall.position.set(side * outerX, wallPanelH / 2, zMid);
       wall.rotation.y = sideIdx === 0 ? Math.PI / 2 : -Math.PI / 2;
       wall.receiveShadow = true;
       scene.add(wall);
-
-      const win = new THREE.Mesh(new THREE.PlaneGeometry(3.5, sideAisleH * 0.55), windowMat);
-      win.position.set(sideIdx === 0 ? side * outerX + 0.1 : side * outerX - 0.1, sideAisleH * 0.6, zMid);
-      win.rotation.y = sideIdx === 0 ? Math.PI / 2 : -Math.PI / 2;
-      scene.add(win);
     });
   }
 
@@ -425,18 +420,50 @@ const PORTRAITS = [
   { name: 'Isaac Newton', file: 'portraits/Portrait of Sir Isaac Newton, 1689.jpg' },
 ];
 
-function createPortrait(x, y, z, rotY, meta, frameMat, loader) {
+function createPortrait(x, y, z, rotY, meta, frameMat, loader, scale = 1) {
   const group = new THREE.Group();
   group.position.set(x, y, z);
   group.rotation.y = rotY;
 
-  // Portrait frames and nameplates — sized for the lower side-aisle windows
-  const fw = 3.2, fh = 2.4;
+  // Portrait frames and nameplates — large, preserving source image aspect ratio.
+  const maxW = 3.6 * scale, maxH = 5.0 * scale;
+  const tex = loader.load(meta.file);
+  tex.colorSpace = THREE.SRGBColorSpace;
+
+  // Default to max height, then clamp width to aspect.
+  // Use metadata when texture image is not yet loaded.
+  let fw = maxW, fh = maxH;
+  const imageInfo = tex.image;
+  if (imageInfo && imageInfo.width && imageInfo.height) {
+    const aspect = imageInfo.width / imageInfo.height;
+    fh = maxH;
+    fw = Math.min(maxW, fh * aspect);
+  } else {
+    // rough known aspects from the source files; fall back to width-first
+    const nameLower = meta.name.toLowerCase();
+    const aspects = {
+      'alan turing': 500/666,
+      'bob moog': 500/372,
+      'daniel bernoulli': 351/432,
+      'gottfried leibniz': 500/605,
+      'john nash': 500/399,
+      'john von neumann': 500/730,
+      'langmuir': 280/396,
+      'philip k. dick': 500/791,
+      'lord kelvin': 500/720,
+      'isaac newton': 500/602
+    };
+    let aspect = 0.75;
+    for (const [key, val] of Object.entries(aspects)) {
+      if (nameLower.includes(key)) { aspect = val; break; }
+    }
+    fw = Math.min(maxW, maxH * aspect);
+    fh = maxH;
+  }
+
   const back = new THREE.Mesh(new THREE.BoxGeometry(fw + 0.2, fh + 0.2, 0.08), frameMat);
   group.add(back);
 
-  const tex = loader.load(meta.file);
-  tex.colorSpace = THREE.SRGBColorSpace;
   const img = new THREE.Mesh(
     new THREE.PlaneGeometry(fw - 0.2, fh - 0.2),
     new THREE.MeshBasicMaterial({ map: tex })
@@ -468,14 +495,14 @@ function createPortrait(x, y, z, rotY, meta, frameMat, loader) {
 async function buildPortraits() {
   const loader = new THREE.TextureLoader();
   const frameMat = new THREE.MeshStandardMaterial({ color: 0x5d4037, roughness: 0.5 });
-  // Place portraits in the lower side-aisle windows behind the curio cases.
+  // Place large portraits directly on the solid side-aisle walls.
   const portraitZ = [33, 21, 9, -3, -15];
-  const sideAisleH = WALL_H * 0.35;
-  const lowerWindowY = sideAisleH * 0.6;
+  const portraitY = 9.6;
+  const portraitScale = 0.82;
   const outerX = NAVE_W / 2 + 8;
   portraitZ.forEach((z, i) => {
-    createPortrait(-outerX + 0.12, lowerWindowY, z, Math.PI / 2, PORTRAITS[i], frameMat, loader);
-    createPortrait(outerX - 0.12, lowerWindowY, z, -Math.PI / 2, PORTRAITS[i + 5], frameMat, loader);
+    createPortrait(-outerX + 0.1, portraitY, z, Math.PI / 2, PORTRAITS[i], frameMat, loader, portraitScale);
+    createPortrait(outerX - 0.1, portraitY, z, -Math.PI / 2, PORTRAITS[i + 5], frameMat, loader, portraitScale);
   });
 }
 
