@@ -324,12 +324,12 @@ function buildAltar() {
     new THREE.PlaneGeometry(18, 2.2),
     new THREE.MeshBasicMaterial({ map: neonTex, transparent: true, side: THREE.DoubleSide })
   );
-  neonSign.position.set(0, WALL_H * 0.75, ALTAR_Z + 1.0);
+  neonSign.position.set(0, 10.5, ALTAR_Z + 1.0);
   scene.add(neonSign);
 
   // Pink neon glow on the wall behind the sign
-  const glow = new THREE.PointLight(0xff1493, 180, 40);
-  glow.position.set(0, WALL_H * 0.75, ALTAR_Z + 2);
+  const glow = new THREE.PointLight(0xff1493, 120, 22);
+  glow.position.set(0, 10.5, ALTAR_Z + 2);
   scene.add(glow);
 }
 
@@ -430,8 +430,8 @@ function createPortrait(x, y, z, rotY, meta, frameMat, loader) {
   group.position.set(x, y, z);
   group.rotation.y = rotY;
 
-  // Portrait frames and nameplates — sized for the tall clerestory windows
-  const fw = 2.6, fh = 4.0;
+  // Portrait frames and nameplates — sized for the lower side-aisle windows
+  const fw = 3.2, fh = 2.4;
   const back = new THREE.Mesh(new THREE.BoxGeometry(fw + 0.2, fh + 0.2, 0.08), frameMat);
   group.add(back);
 
@@ -445,14 +445,14 @@ function createPortrait(x, y, z, rotY, meta, frameMat, loader) {
   group.add(img);
 
   const canvas = document.createElement('canvas');
-  canvas.width = 560; canvas.height = 96;
+  canvas.width = 600; canvas.height = 96;
   const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#1a0f0a'; ctx.fillRect(0, 0, 560, 96);
-  ctx.strokeStyle = '#c5a059'; ctx.lineWidth = 5; ctx.strokeRect(3, 3, 554, 90);
+  ctx.fillStyle = '#1a0f0a'; ctx.fillRect(0, 0, 600, 96);
+  ctx.strokeStyle = '#c5a059'; ctx.lineWidth = 5; ctx.strokeRect(3, 3, 594, 90);
   ctx.fillStyle = '#c5a059';
-  ctx.font = 'bold 38px "Courier New"';
+  ctx.font = 'bold 42px "Courier New"';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(meta.name, 280, 48);
+  ctx.fillText(meta.name, 300, 48);
   const plateTex = new THREE.CanvasTexture(canvas);
   plateTex.colorSpace = THREE.SRGBColorSpace;
   const plate = new THREE.Mesh(
@@ -468,12 +468,14 @@ function createPortrait(x, y, z, rotY, meta, frameMat, loader) {
 async function buildPortraits() {
   const loader = new THREE.TextureLoader();
   const frameMat = new THREE.MeshStandardMaterial({ color: 0x5d4037, roughness: 0.5 });
-  // Place portraits in the tall white clerestory windows instead of on the arcade piers.
+  // Place portraits in the lower side-aisle windows behind the curio cases.
   const portraitZ = [33, 21, 9, -3, -15];
-  const clerestoryY = WALL_H + (VAULT_H - WALL_H) * 0.45;
+  const sideAisleH = WALL_H * 0.35;
+  const lowerWindowY = sideAisleH * 0.6;
+  const outerX = NAVE_W / 2 + 8;
   portraitZ.forEach((z, i) => {
-    createPortrait(-PIER_X + 0.1, clerestoryY, z, Math.PI / 2, PORTRAITS[i], frameMat, loader);
-    createPortrait(PIER_X - 0.1, clerestoryY, z, -Math.PI / 2, PORTRAITS[i + 5], frameMat, loader);
+    createPortrait(-outerX + 0.12, lowerWindowY, z, Math.PI / 2, PORTRAITS[i], frameMat, loader);
+    createPortrait(outerX - 0.12, lowerWindowY, z, -Math.PI / 2, PORTRAITS[i + 5], frameMat, loader);
   });
 }
 
