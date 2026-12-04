@@ -495,14 +495,14 @@ function createPortrait(x, y, z, rotY, meta, frameMat, loader, scale = 1) {
 async function buildPortraits() {
   const loader = new THREE.TextureLoader();
   const frameMat = new THREE.MeshStandardMaterial({ color: 0x5d4037, roughness: 0.5 });
-  // Mount large portraits on the inner wall panels between/above the curio cases.
+  // Large portraits mounted on the solid outer side-aisle walls, behind the curio cases.
   const portraitZ = [33, 21, 9, -3, -15];
-  const portraitY = 20.0;
-  const innerX = NAVE_W / 2 - 0.6;
-  const portraitScale = 0.72;
+  const portraitY = 9.0;
+  const outerX = NAVE_W / 2 + 8;
+  const portraitScale = 0.92;
   portraitZ.forEach((z, i) => {
-    createPortrait(-innerX + 0.12, portraitY, z, Math.PI / 2, PORTRAITS[i], frameMat, loader, portraitScale);
-    createPortrait(innerX - 0.12, portraitY, z, -Math.PI / 2, PORTRAITS[i + 5], frameMat, loader, portraitScale);
+    createPortrait(-outerX + 0.12, portraitY, z, Math.PI / 2, PORTRAITS[i], frameMat, loader, portraitScale);
+    createPortrait(outerX - 0.12, portraitY, z, -Math.PI / 2, PORTRAITS[i + 5], frameMat, loader, portraitScale);
   });
 }
 
