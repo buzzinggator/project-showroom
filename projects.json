@@ -20,9 +20,10 @@
       "id": "alternate-history",
       "name": "Alternate History Sim",
       "category": "World Simulation",
-      "source": "/home/jhd/.hermes/projects/AlternateHistory/output/index.html",
+      "source": "/home/jhd/.hermes/projects/AlternateHistory/output/",
       "display_title": "Alternate History",
-      "description": "Deterministic world sim across 15 epochs."
+      "description": "Deterministic world sim across 15 epochs.",
+      "exclude": ["events.csv", "polity_timeseries.csv", "timeseries.csv"]
     }
   ]
 }

@@ -8,22 +8,27 @@ const WALL_H = 12;
 const VAULT_H = 20;
 const SPAWN_Z = 32;
 const ALTAR_Z = -32;
+const EYE_HEIGHT = 3.0;
 const BOUNDS = { x: NAVE_W / 2 - 0.9, z: NAVE_L / 2 - 0.9 };
 
 const scene = new THREE.Scene();
 window.scene = scene;
 scene.background = new THREE.Color(0x1a1a24);
-scene.fog = new THREE.Fog(0x1a1a24, 8, 90);
+scene.fog = new THREE.Fog(0x1a1a24, 15, 110);
 
-const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 100);
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 150);
 window.camera = camera;
-camera.position.set(0, 1.7, SPAWN_Z);
-camera.lookAt(0, 1.7, ALTAR_Z);
+camera.position.set(0, EYE_HEIGHT, SPAWN_Z);
+camera.lookAt(0, EYE_HEIGHT, ALTAR_Z);
 
-const renderer = new THREE.WebGLRenderer({ antialias: true });
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 window.renderer = renderer;
 renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.9;
 document.body.appendChild(renderer.domElement);
 
 let overlayOpen = false;
@@ -54,9 +59,10 @@ const keys = { w: false, a: false, s: false, d: false };
 document.addEventListener('keydown', (e) => { if (keys.hasOwnProperty(e.key.toLowerCase())) keys[e.key.toLowerCase()] = true; });
 document.addEventListener('keyup', (e) => { if (keys.hasOwnProperty(e.key.toLowerCase())) keys[e.key.toLowerCase()] = false; });
 
-const stoneMat = new THREE.MeshStandardMaterial({ map: cathedralStoneTexture(), roughness: 0.9 });
-const marbleMat = new THREE.MeshStandardMaterial({ map: marbleTexture(), roughness: 0.4, metalness: 0.15 });
-const ceilingMat = new THREE.MeshStandardMaterial({ color: 0x1a1a20, roughness: 0.9, side: THREE.DoubleSide });
+const stoneMat = new THREE.MeshStandardMaterial({ map: cathedralStoneTexture(), roughness: 0.85 });
+const marbleMat = new THREE.MeshStandardMaterial({ map: marbleTexture(), roughness: 0.4, metalness: 0.1 });
+marbleMat.map.repeat.set(3, 10);
+const ceilingMat = new THREE.MeshStandardMaterial({ map: cathedralStoneTexture(), roughness: 0.9, side: THREE.DoubleSide });
 
 function buildCathedral() {
   const floorGeo = new THREE.PlaneGeometry(NAVE_W, NAVE_L);
@@ -90,27 +96,50 @@ function buildCathedral() {
   nearWall.receiveShadow = true;
   scene.add(nearWall);
 
-  // Vaulted ceiling: extruded half-circle profile along Z
-  const vaultShape = new THREE.Shape();
+  // --- Gothic ribbed ceiling ---
   const R = NAVE_W / 2;
+  const vaultShape = new THREE.Shape();
   vaultShape.absarc(0, 0, R, 0, Math.PI, false);
   vaultShape.lineTo(-R, 0);
-  const extrudeSettings = {
-    steps: 1, depth: NAVE_L, bevelEnabled: false,
-    extrudePath: new THREE.LineCurve3(new THREE.Vector3(0, 0, -NAVE_L / 2), new THREE.Vector3(0, 0, NAVE_L / 2))
-  };
-  // Actually use ExtrudeGeometry with depth along Z
   const vaultGeo = new THREE.ExtrudeGeometry(vaultShape, { steps: 1, depth: NAVE_L, bevelEnabled: false });
-  // Center geometry along Z and raise to wall top
   vaultGeo.translate(0, 0, -NAVE_L / 2);
   const vault = new THREE.Mesh(vaultGeo, ceilingMat);
   vault.position.set(0, WALL_H, 0);
+  vault.receiveShadow = true;
   scene.add(vault);
 
-  // Columns and transverse arches (now aligned with doubled spacing)
+  // Rib cross-section
+  const ribRadius = 0.22;
+  const ribGeo = new THREE.CylinderGeometry(ribRadius, ribRadius, 1, 12);
+  ribGeo.rotateZ(Math.PI / 2);
+
+  function addRib(points) {
+    const curve = new THREE.CatmullRomCurve3(points);
+    const tube = new THREE.TubeGeometry(curve, 64, ribRadius, 10, false);
+    const rib = new THREE.Mesh(tube, stoneMat);
+    rib.castShadow = true;
+    rib.receiveShadow = true;
+    scene.add(rib);
+  }
+
+  function boss(x, y, z) {
+    const b = new THREE.Mesh(new THREE.SphereGeometry(ribRadius * 1.8, 16, 16), stoneMat);
+    b.position.set(x, y, z);
+    b.castShadow = true;
+    scene.add(b);
+  }
+
+  // Longitudinal crown ribs
+  const crownY = WALL_H + R;
+  const halfR = R / 2;
+  addRib([new THREE.Vector3(0, crownY, -NAVE_L / 2), new THREE.Vector3(0, crownY, NAVE_L / 2)]);
+  addRib([new THREE.Vector3(-halfR, WALL_H + halfR * Math.sqrt(3), -NAVE_L / 2), new THREE.Vector3(-halfR, WALL_H + halfR * Math.sqrt(3), NAVE_L / 2)]);
+  addRib([new THREE.Vector3(halfR, WALL_H + halfR * Math.sqrt(3), -NAVE_L / 2), new THREE.Vector3(halfR, WALL_H + halfR * Math.sqrt(3), NAVE_L / 2)]);
+
+  // Columns and transverse arches with diagonal ribs
   const colZ = [30, 18, 6, -6, -18, -30];
   const colX = NAVE_W / 2 - 1.8;
-  const colGeo = new THREE.CylinderGeometry(0.5, 0.65, WALL_H, 14);
+  const colGeo = new THREE.CylinderGeometry(0.5, 0.65, WALL_H, 16);
   colZ.forEach(z => {
     [-colX, colX].forEach(x => {
       const col = new THREE.Mesh(colGeo, stoneMat);
@@ -120,14 +149,29 @@ function buildCathedral() {
       scene.add(col);
     });
 
-    const archGeo = new THREE.TorusGeometry(NAVE_W / 2 - 1.8, 0.35, 10, 32, Math.PI);
+    // Transverse arch
+    const archGeo = new THREE.TorusGeometry(NAVE_W / 2 - 1.8, ribRadius, 10, 48, Math.PI);
     const arch = new THREE.Mesh(archGeo, stoneMat);
     arch.position.set(0, WALL_H, z);
     arch.castShadow = true;
+    arch.receiveShadow = true;
     scene.add(arch);
+
+    // Diagonal ribs crossing the vault bay at this arch
+    const yTop = WALL_H + (NAVE_W / 2 - 1.8);
+    addRib([new THREE.Vector3(-colX, WALL_H, z), new THREE.Vector3(0, yTop, z)]);
+    addRib([new THREE.Vector3(colX, WALL_H, z), new THREE.Vector3(0, yTop, z)]);
+    addRib([new THREE.Vector3(-colX, WALL_H, z), new THREE.Vector3(0, crownY, z)]);
+    addRib([new THREE.Vector3(colX, WALL_H, z), new THREE.Vector3(0, crownY, z)]);
+    boss(0, yTop, z);
   });
+
+  // Bosses where longitudinal ribs meet end walls
+  boss(0, crownY, -NAVE_L / 2);
+  boss(0, crownY, NAVE_L / 2);
+
   // Soft ambient ceiling light to reveal the vault
-  const vaultLight = new THREE.PointLight(0x666688, 80, 50);
+  const vaultLight = new THREE.PointLight(0x9999aa, 100, 60);
   vaultLight.position.set(0, VAULT_H, 0);
   scene.add(vaultLight);
 }
@@ -310,10 +354,17 @@ function createPortrait(x, z, rotY, meta, frameMat, loader) {
   plate.position.set(0, -fh / 2 - 0.5, 0.06);
   group.add(plate);
 
-  const spot = new THREE.SpotLight(0xffeebb, 50, 10, Math.PI / 4, 0.5, 1);
-  spot.position.set(0, 3.6, 0.8);
+  // Portrait spotlight with warm fill
+  const spot = new THREE.SpotLight(0xffeebb, 120, 12, Math.PI / 3, 0.6, 1);
+  spot.position.set(0, 4.2, 1.2);
   spot.target = img;
+  spot.castShadow = false;
   group.add(spot);
+  group.add(spot.target);
+
+  const fill = new THREE.PointLight(0xffddaa, 25, 8);
+  fill.position.set(0, 2.5, 1.0);
+  group.add(fill);
 
   scene.add(group);
 }

@@ -1,0 +1,356 @@
+# Polities — epoch 13 (years 301–400)
+
+| Name | Kind | Government | Population | GDP | Literacy | Life exp. | Infant mort. | Cells | Techs | Religion | Slavery |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Venuia | kingdom | oligarchy | 5,488,488 | 236551250336797 | 0.99 | 63.0 | 21 | 250 | 45 | Narireada | 0.06 |
+| Ashstan | theocracy | theocracy | 2,534,807 | 150742013798966 | 0.61 | 63.0 | 21 | 57 | 45 | Ferorism | 0.00 |
+| Beland | republic | democracy | 1,544,505 | 62984808281071 | 0.87 | 63.0 | 21 | 147 | 45 | Vesaeada | 0.00 |
+| Kaovia | republic | republic | 361,442 | 19602658795721 | 0.73 | 63.0 | 21 | 80 | 45 | Draioaunwrap | 0.00 |
+| Thaliresh | republic | democracy | 129,971 | 4900895272368 | 0.99 | 63.0 | 21 | 25 | 45 | Naruearadh | 0.00 |
+| Hrolaesh | kingdom | socialism | 5,462 | 305520512448 | 0.76 | 63.0 | 21 | 84 | 45 | Khaneaeada | 0.00 |
+| Kaesh | theocracy | oligarchy | 4,141 | 116449448 | 0.69 | 63.0 | 21 | 16 | 34 | Sylenoraradh | 0.00 |
+| Dunand | kingdom | socialism | 1,933 | 10056920 | 0.69 | 63.0 | 21 | 10 | 33 | Malioorism | 0.00 |
+| Ashland | kingdom | theocracy | 1,393 | 38466 | 0.06 | 28.0 | 128 | 0 | 3 | Meraeth | 0.00 |
+| Doreiostan | kingdom | socialism | 743 | 5469915215 | 0.49 | 63.0 | 21 | 12 | 43 | Onioion | 0.00 |
+| Barraoranium | theocracy | oligarchy | 700 | 30609100 | 0.99 | 63.0 | 21 | 17 | 34 | Zephanuosophy | 0.00 |
+| Ethaeenium | tribe | democracy | 103 | 684121 | 0.69 | 55.0 | 38 | 1 | 31 | Ferada | 0.00 |
+| Ovioiresh | theocracy | republic | 100 | 850209 | 0.76 | 37.0 | 94 | 15 | 29 | Sylanaeth | 0.00 |
+| Kraium | tribe | republic | 44 | 294986 | 0.99 | 37.0 | 94 | 1 | 28 | Malaoaradh | 0.00 |
+| Svealand | tribe | theocracy | 27 | 16542 | 0.99 | 37.0 | 94 | 1 | 19 | Draism | 0.00 |
+| Fenioenstan | tribe | democracy | 20 | 13930 | 0.99 | 29.0 | 128 | 0 | 22 | Lumanion | 0.00 |
+| Ashoia | tribe | theocracy | 20 | 9950 | 0.87 | 37.0 | 94 | 0 | 20 | Ferenuesh | 0.00 |
+| Brakar | tribe | oligarchy | 20 | 4422 | 0.74 | 29.0 | 128 | 0 | 17 | Drauiraradh | 0.00 |
+| Ulenium | tribe | oligarchy | 20 | 1590 | 0.68 | 29.0 | 128 | 1 | 11 | Vesorenosophy | 0.00 |
+| Dorland | tribe | democracy | 20 | 6633 | 0.38 | 29.0 | 128 | 0 | 15 | Naririresh | 0.00 |
+| Lummark | kingdom | communism | 18 | 42891 | 0.69 | 37.0 | 94 | 13 | 25 | Oraioosophy | 0.00 |
+| Dororesh | tribe | oligarchy | 12 | 55161 | 0.49 | 63.0 | 21 | 0 | 32 | Veseorosophy | 0.00 |
+
+## New religions
+
+- **Veteth** — deities: Kelio, Daban; tenets: the harvest belongs to those who tend the earth; mercy is stronger than the sword; mercy is stronger than the sword
+- **Thaoraradh** — deities: Gweno, Been; tenets: harmony with nature is the highest virtue; sacrifice purifies the soul; all rivers meet in the sea of the afterlife
+- **Khanenunwrap** — deities: Lyi, Peran; tenets: the dead watch over the living; the dead watch over the living; the mountains are the bones of the first giant
+- **Draion** — deities: Nyo, Xanan; tenets: harmony with nature is the highest virtue; the world was spoken into being; the harvest belongs to those who tend the earth
+- **Vesunwrap** — deities: Caelae, Xani; tenets: mercy is stronger than the sword; harmony with nature is the highest virtue; mercy is stronger than the sword
+- **Lumaradh** — deities: Halir, Maen; tenets: the mountains are the bones of the first giant; the world was spoken into being; silence is the only true prayer
+- **Khanenion** — deities: Jarni, Jena; tenets: the stars foretell the fate of rulers; the mountains are the bones of the first giant; silence is the only true prayer
+- **Lumoriada** — deities: Caelir, Nicki; tenets: the dead watch over the living; mercy is stronger than the sword; the stars foretell the fate of rulers
+- **Zepheth** — deities: Taren, Lucir; tenets: silence is the only true prayer; harmony with nature is the highest virtue; the mountains are the bones of the first giant
+- **Abion** — deities: Nyan, Rola; tenets: the dead watch over the living; the stars foretell the fate of rulers; the dead watch over the living
+- **Draoreth** — deities: Quille, Tario; tenets: the dead watch over the living; the mountains are the bones of the first giant; harmony with nature is the highest virtue
+- **Lumism** — deities: Wreno, Koru; tenets: the mountains are the bones of the first giant; sacrifice purifies the soul; harmony with nature is the highest virtue
+- **Lumiounwrap** — deities: Falkir, Jarnan; tenets: all rivers meet in the sea of the afterlife; sacrifice purifies the soul; silence is the only true prayer
+- **Eshada** — deities: Maan, Gori; tenets: harmony with nature is the highest virtue; the world was spoken into being; the stars foretell the fate of rulers
+- **Onism** — deities: Ulfor, Ema; tenets: the stars foretell the fate of rulers; silence is the only true prayer; the stars foretell the fate of rulers
+- **Sulism** — deities: Emir, Stenio; tenets: the world was spoken into being; the mountains are the bones of the first giant; the dead watch over the living
+- **Vetuism** — deities: Brynu, Ulfo; tenets: mercy is stronger than the sword; all rivers meet in the sea of the afterlife; the dead watch over the living
+- **Vetoeth** — deities: Korae, Hale; tenets: the stars foretell the fate of rulers; the mountains are the bones of the first giant; silence is the only true prayer
+- **Naraosophy** — deities: Selir, Gwenio; tenets: all rivers meet in the sea of the afterlife; the mountains are the bones of the first giant; harmony with nature is the highest virtue
+- **Thaeada** — deities: Isoli, Falkio; tenets: harmony with nature is the highest virtue; the mountains are the bones of the first giant; the mountains are the bones of the first giant
+- **Khanirunwrap** — deities: Bean, Ose; tenets: sacrifice purifies the soul; the world was spoken into being; the harvest belongs to those who tend the earth
+- **Zephion** — deities: Zako, Pero; tenets: mercy is stronger than the sword; silence is the only true prayer; the mountains are the bones of the first giant
+- **Draoirosophy** — deities: Wena, Doranae; tenets: the world was spoken into being; the dead watch over the living; the mountains are the bones of the first giant
+- **Vetanoion** — deities: Elir, Core; tenets: harmony with nature is the highest virtue; sacrifice purifies the soul; harmony with nature is the highest virtue
+- **Zephenaeesh** — deities: Coran, Emi; tenets: sacrifice purifies the soul; sacrifice purifies the soul; the harvest belongs to those who tend the earth
+- **Draiioaradh** — deities: Maa, Caelo; tenets: the harvest belongs to those who tend the earth; harmony with nature is the highest virtue; all rivers meet in the sea of the afterlife
+- **Vetioeth** — deities: Stene, Role; tenets: mercy is stronger than the sword; sacrifice purifies the soul; all rivers meet in the sea of the afterlife
+- **Meriada** — deities: Wrenio, Tovee; tenets: sacrifice purifies the soul; the mountains are the bones of the first giant; the stars foretell the fate of rulers
+- **Thaaiada** — deities: Rolir, Tovean; tenets: the harvest belongs to those who tend the earth; the dead watch over the living; sacrifice purifies the soul
+- **Yoguosophy** — deities: Doranir, Yvo; tenets: the mountains are the bones of the first giant; mercy is stronger than the sword; silence is the only true prayer
+- **Vesanaeism** — deities: Yve, Bryna; tenets: the dead watch over the living; the dead watch over the living; the world was spoken into being
+- **Zurioaradh** — deities: Dabor, Xanio; tenets: the world was spoken into being; the world was spoken into being; the dead watch over the living
+- **Onoaeion** — deities: Kele, Alio; tenets: sacrifice purifies the soul; mercy is stronger than the sword; mercy is stronger than the sword
+- **Sulanada** — deities: Pellen, Pellor; tenets: the mountains are the bones of the first giant; the stars foretell the fate of rulers; mercy is stronger than the sword
+- **Lumaounwrap** — deities: Steno, Quair; tenets: the world was spoken into being; all rivers meet in the sea of the afterlife; the mountains are the bones of the first giant
+- **Syleism** — deities: Ule, Ulen; tenets: silence is the only true prayer; all rivers meet in the sea of the afterlife; sacrifice purifies the soul
+- **Zurueth** — deities: Corae, Luca; tenets: sacrifice purifies the soul; harmony with nature is the highest virtue; the mountains are the bones of the first giant
+- **Draenion** — deities: Kelo, Valu; tenets: sacrifice purifies the soul; silence is the only true prayer; all rivers meet in the sea of the afterlife
+- **Malieth** — deities: Lyo, Osio; tenets: sacrifice purifies the soul; silence is the only true prayer; mercy is stronger than the sword
+- **Onioeism** — deities: Zelir, Stenen; tenets: all rivers meet in the sea of the afterlife; silence is the only true prayer; mercy is stronger than the sword
+- **Syleth** — deities: Nyu, Mau; tenets: sacrifice purifies the soul; silence is the only true prayer; mercy is stronger than the sword
+- **Esharadh** — deities: Wrenae, Quae; tenets: silence is the only true prayer; sacrifice purifies the soul; all rivers meet in the sea of the afterlife
+- **Abesh** — deities: Ale, Pera; tenets: the harvest belongs to those who tend the earth; all rivers meet in the sea of the afterlife; all rivers meet in the sea of the afterlife
+- **Zuroiism** — deities: Wrenan, Jenan; tenets: mercy is stronger than the sword; all rivers meet in the sea of the afterlife; harmony with nature is the highest virtue
+- **Oraaorosophy** — deities: Rurika, Zelio; tenets: the stars foretell the fate of rulers; the mountains are the bones of the first giant; the dead watch over the living
+- **Eshouion** — deities: Bryni, Mirean; tenets: sacrifice purifies the soul; all rivers meet in the sea of the afterlife; mercy is stronger than the sword
+- **Abaradh** — deities: Kela, Lyen; tenets: the stars foretell the fate of rulers; the stars foretell the fate of rulers; the mountains are the bones of the first giant
+- **Yogioaradh** — deities: Elae, Ulio; tenets: harmony with nature is the highest virtue; all rivers meet in the sea of the afterlife; the dead watch over the living
+- **Itheunwrap** — deities: Ulu, Toveir; tenets: the stars foretell the fate of rulers; harmony with nature is the highest virtue; the world was spoken into being
+- **Feroism** — deities: Quao, Vala; tenets: the world was spoken into being; the harvest belongs to those who tend the earth; silence is the only true prayer
+- **Lumaism** — deities: Rolu, Zelor; tenets: mercy is stronger than the sword; harmony with nature is the highest virtue; mercy is stronger than the sword
+- **Sulesh** — deities: Isolor, Iro; tenets: the world was spoken into being; the dead watch over the living; the stars foretell the fate of rulers
+- **Narioioeth** — deities: Emae, Alor; tenets: mercy is stronger than the sword; sacrifice purifies the soul; harmony with nature is the highest virtue
+- **Draoism** — deities: Koror, Hala; tenets: the stars foretell the fate of rulers; silence is the only true prayer; the stars foretell the fate of rulers
+- **Thaiunwrap** — deities: Tarir, Viggen; tenets: sacrifice purifies the soul; the harvest belongs to those who tend the earth; all rivers meet in the sea of the afterlife
+- **Eshanuaradh** — deities: Yore, Pellan; tenets: the mountains are the bones of the first giant; the mountains are the bones of the first giant; the mountains are the bones of the first giant
+- **Naranoesh** — deities: Tare, Lye; tenets: the world was spoken into being; the stars foretell the fate of rulers; silence is the only true prayer
+- **Khanion** — deities: Mae, Zaken; tenets: the dead watch over the living; the stars foretell the fate of rulers; harmony with nature is the highest virtue
+- **Draaaearadh** — deities: Tarae, Dorano; tenets: all rivers meet in the sea of the afterlife; all rivers meet in the sea of the afterlife; harmony with nature is the highest virtue
+- **Meruanosophy** — deities: Zelo, Peru; tenets: the mountains are the bones of the first giant; the dead watch over the living; silence is the only true prayer
+- **Vesanaeosophy** — deities: Quai, Ulfio; tenets: the harvest belongs to those who tend the earth; the harvest belongs to those who tend the earth; silence is the only true prayer
+- **Zuriion** — deities: Koran, Quillor; tenets: the harvest belongs to those who tend the earth; the dead watch over the living; the mountains are the bones of the first giant
+- **Zurada** — deities: Selo, Viggir; tenets: mercy is stronger than the sword; the dead watch over the living; mercy is stronger than the sword
+- **Esheth** — deities: Falke, Alir; tenets: the mountains are the bones of the first giant; the mountains are the bones of the first giant; all rivers meet in the sea of the afterlife
+- **Sulaneunwrap** — deities: Korio, Yvio; tenets: the mountains are the bones of the first giant; the mountains are the bones of the first giant; the mountains are the bones of the first giant
+- **Malioada** — deities: Jenio, Gwenu; tenets: the world was spoken into being; the mountains are the bones of the first giant; mercy is stronger than the sword
+- **Draunwrap** — deities: Yven, Wene; tenets: the mountains are the bones of the first giant; all rivers meet in the sea of the afterlife; harmony with nature is the highest virtue
+- **Ithaeada** — deities: Ruriku, Mai; tenets: all rivers meet in the sea of the afterlife; silence is the only true prayer; the world was spoken into being
+- **Syluorada** — deities: Selor, Luce; tenets: mercy is stronger than the sword; silence is the only true prayer; mercy is stronger than the sword
+- **Vesienism** — deities: Osan, Zelae; tenets: the mountains are the bones of the first giant; harmony with nature is the highest virtue; silence is the only true prayer
+- **Draeaeism** — deities: Lucae, Yorir; tenets: all rivers meet in the sea of the afterlife; the world was spoken into being; all rivers meet in the sea of the afterlife
+- **Zuresh** — deities: Jenir, Zaki; tenets: all rivers meet in the sea of the afterlife; the dead watch over the living; the world was spoken into being
+- **Draioorada** — deities: Viggo, Isolir; tenets: the harvest belongs to those who tend the earth; mercy is stronger than the sword; silence is the only true prayer
+- **Onioeada** — deities: Xana, Elo; tenets: silence is the only true prayer; mercy is stronger than the sword; the world was spoken into being
+- **Zuriosophy** — deities: Isolan, Alae; tenets: mercy is stronger than the sword; the world was spoken into being; the stars foretell the fate of rulers
+- **Ithoenesh** — deities: Daben, Jenae; tenets: mercy is stronger than the sword; the mountains are the bones of the first giant; sacrifice purifies the soul
+- **Thaanearadh** — deities: Jeni, Perio; tenets: all rivers meet in the sea of the afterlife; the harvest belongs to those who tend the earth; the mountains are the bones of the first giant
+- **Narion** — deities: Taror, Quaan; tenets: the dead watch over the living; sacrifice purifies the soul; the mountains are the bones of the first giant
+- **Eshunwrap** — deities: Goru, Brynor; tenets: the mountains are the bones of the first giant; the dead watch over the living; the stars foretell the fate of rulers
+- **Thaoada** — deities: Kora, Eman; tenets: sacrifice purifies the soul; the world was spoken into being; all rivers meet in the sea of the afterlife
+- **Sylion** — deities: Zaku, Stena; tenets: the harvest belongs to those who tend the earth; silence is the only true prayer; harmony with nature is the highest virtue
+- **Maloion** — deities: Viggan, Osor; tenets: the harvest belongs to those who tend the earth; the world was spoken into being; the dead watch over the living
+- **Oneosophy** — deities: Finae, Nyor; tenets: silence is the only true prayer; all rivers meet in the sea of the afterlife; the world was spoken into being
+- **Orairenism** — deities: Elen, Finio; tenets: sacrifice purifies the soul; the dead watch over the living; silence is the only true prayer
+- **Fereion** — deities: Stenan, Sele; tenets: the world was spoken into being; the dead watch over the living; all rivers meet in the sea of the afterlife
+- **Oraada** — deities: Maae, Wrenen; tenets: mercy is stronger than the sword; the world was spoken into being; the stars foretell the fate of rulers
+- **Onaeada** — deities: Isolae, Selae; tenets: the dead watch over the living; harmony with nature is the highest virtue; the mountains are the bones of the first giant
+- **Sulauunwrap** — deities: Luco, Dabio; tenets: mercy is stronger than the sword; sacrifice purifies the soul; the mountains are the bones of the first giant
+- **Yogeism** — deities: Ruriko, Lucio; tenets: silence is the only true prayer; harmony with nature is the highest virtue; all rivers meet in the sea of the afterlife
+- **Veseirada** — deities: Wenir, Koro; tenets: all rivers meet in the sea of the afterlife; sacrifice purifies the soul; the stars foretell the fate of rulers
+- **Orauesh** — deities: Zakae, Lucu; tenets: the mountains are the bones of the first giant; the stars foretell the fate of rulers; all rivers meet in the sea of the afterlife
+- **Zephaeeada** — deities: Gora, Caelio; tenets: silence is the only true prayer; all rivers meet in the sea of the afterlife; the stars foretell the fate of rulers
+- **Ithesh** — deities: Wrenor, Lyio; tenets: the mountains are the bones of the first giant; harmony with nature is the highest virtue; sacrifice purifies the soul
+- **Oraeniosophy** — deities: Emu, Valae; tenets: sacrifice purifies the soul; the stars foretell the fate of rulers; the stars foretell the fate of rulers
+- **Draaradh** — deities: Alan, Nye; tenets: the harvest belongs to those who tend the earth; harmony with nature is the highest virtue; the harvest belongs to those who tend the earth
+- **Abism** — deities: Lyu, Yorae; tenets: the stars foretell the fate of rulers; the world was spoken into being; all rivers meet in the sea of the afterlife
+- **Abioosophy** — deities: Xano, Emor; tenets: sacrifice purifies the soul; the stars foretell the fate of rulers; silence is the only true prayer
+- **Meruaeunwrap** — deities: Hodor, Bryno; tenets: all rivers meet in the sea of the afterlife; harmony with nature is the highest virtue; the stars foretell the fate of rulers
+- **Vesioesh** — deities: Hodo, Jarna; tenets: mercy is stronger than the sword; the harvest belongs to those who tend the earth; the dead watch over the living
+- **Syleenesh** — deities: Irio, Hoden; tenets: mercy is stronger than the sword; silence is the only true prayer; the world was spoken into being
+- **Draeesh** — deities: Valir, Ulo; tenets: sacrifice purifies the soul; harmony with nature is the highest virtue; the dead watch over the living
+- **Yogioosophy** — deities: Valen, Hodae; tenets: all rivers meet in the sea of the afterlife; silence is the only true prayer; the world was spoken into being
+- **Draoeth** — deities: Kelan, Lucan; tenets: all rivers meet in the sea of the afterlife; silence is the only true prayer; silence is the only true prayer
+- **Yogioeth** — deities: Nyio, Ela; tenets: mercy is stronger than the sword; mercy is stronger than the sword; sacrifice purifies the soul
+- **Abosophy** — deities: Goren, Gorio; tenets: the dead watch over the living; the dead watch over the living; all rivers meet in the sea of the afterlife
+- **Khaniunwrap** — deities: Irae, Iru; tenets: mercy is stronger than the sword; sacrifice purifies the soul; the mountains are the bones of the first giant
+- **Ithiosophy** — deities: Quillen, Finen; tenets: silence is the only true prayer; harmony with nature is the highest virtue; harmony with nature is the highest virtue
+- **Oraioreth** — deities: Wenan, Kelu; tenets: all rivers meet in the sea of the afterlife; mercy is stronger than the sword; mercy is stronger than the sword
+- **Vetuosophy** — deities: Osa, Pellir; tenets: all rivers meet in the sea of the afterlife; sacrifice purifies the soul; harmony with nature is the highest virtue
+- **Lumunwrap** — deities: Falku, Doranu; tenets: the world was spoken into being; all rivers meet in the sea of the afterlife; the mountains are the bones of the first giant
+- **Zephieth** — deities: Perae, Oso; tenets: the world was spoken into being; all rivers meet in the sea of the afterlife; harmony with nature is the highest virtue
+- **Abanaeth** — deities: Zelan, Zakir; tenets: the world was spoken into being; the stars foretell the fate of rulers; mercy is stronger than the sword
+- **Abuiresh** — deities: Ulfu, Lya; tenets: the stars foretell the fate of rulers; the harvest belongs to those who tend the earth; the mountains are the bones of the first giant
+- **Onioesh** — deities: Rolo, Rolen; tenets: the mountains are the bones of the first giant; mercy is stronger than the sword; silence is the only true prayer
+- **Fereunwrap** — deities: Emo, Falka; tenets: sacrifice purifies the soul; mercy is stronger than the sword; the stars foretell the fate of rulers
+- **Sulion** — deities: Pellae, Corio; tenets: the stars foretell the fate of rulers; the stars foretell the fate of rulers; mercy is stronger than the sword
+- **Yogoroaradh** — deities: Hodan, Vigge; tenets: the harvest belongs to those who tend the earth; the harvest belongs to those who tend the earth; harmony with nature is the highest virtue
+- **Merirunwrap** — deities: Jenu, Falkae; tenets: mercy is stronger than the sword; all rivers meet in the sea of the afterlife; the dead watch over the living
+- **Vetada** — deities: Lyae, Kori; tenets: the harvest belongs to those who tend the earth; the harvest belongs to those who tend the earth; the stars foretell the fate of rulers
+- **Malosophy** — deities: Osen, Peren; tenets: silence is the only true prayer; sacrifice purifies the soul; the world was spoken into being
+- **Thaeeion** — deities: Isolo, Hodio; tenets: the stars foretell the fate of rulers; the stars foretell the fate of rulers; silence is the only true prayer
+- **Sylioion** — deities: Zele, Valio; tenets: silence is the only true prayer; the harvest belongs to those who tend the earth; harmony with nature is the highest virtue
+- **Khanuion** — deities: Miree, Coro; tenets: mercy is stronger than the sword; the mountains are the bones of the first giant; the dead watch over the living
+- **Merion** — deities: Nyen, Ulfa; tenets: the world was spoken into being; mercy is stronger than the sword; the mountains are the bones of the first giant
+- **Sulaion** — deities: Quaae, Osu; tenets: all rivers meet in the sea of the afterlife; mercy is stronger than the sword; the stars foretell the fate of rulers
+- **Khanism** — deities: Wenio, Peri; tenets: mercy is stronger than the sword; the mountains are the bones of the first giant; the stars foretell the fate of rulers
+- **Ferirism** — deities: Mireor, Goror; tenets: sacrifice purifies the soul; the mountains are the bones of the first giant; sacrifice purifies the soul
+- **Meraearadh** — deities: Kelo2, Jarno; tenets: the stars foretell the fate of rulers; the dead watch over the living; mercy is stronger than the sword
+- **Khanaradh** — deities: Roli2, Caela2; tenets: harmony with nature is the highest virtue; the mountains are the bones of the first giant; the harvest belongs to those who tend the earth
+- **Zurism** — deities: Vigga2, Doranen; tenets: all rivers meet in the sea of the afterlife; the harvest belongs to those who tend the earth; the dead watch over the living
+- **Vesosophy** — deities: Hodo2, Finu2; tenets: sacrifice purifies the soul; the world was spoken into being; harmony with nature is the highest virtue
+- **Thauaeion** — deities: Tovean2, Isolae2; tenets: harmony with nature is the highest virtue; harmony with nature is the highest virtue; the dead watch over the living
+- **Zephada** — deities: Nickan2, Roli3; tenets: the dead watch over the living; harmony with nature is the highest virtue; the stars foretell the fate of rulers
+- **Ithaeesh** — deities: Rolo2, Luce2; tenets: the world was spoken into being; sacrifice purifies the soul; the stars foretell the fate of rulers
+- **Merenaradh** — deities: Ula2, Zela3; tenets: sacrifice purifies the soul; the world was spoken into being; the harvest belongs to those who tend the earth
+- **Vesaradh** — deities: Falke2, Halan2; tenets: the mountains are the bones of the first giant; the stars foretell the fate of rulers; all rivers meet in the sea of the afterlife
+- **Aboriism** — deities: Isoli2, Lyu3; tenets: mercy is stronger than the sword; silence is the only true prayer; the mountains are the bones of the first giant
+- **Ithaeosophy** — deities: Yoro2, Ulfae2; tenets: the dead watch over the living; the harvest belongs to those who tend the earth; the harvest belongs to those who tend the earth
+- **Sulenoesh** — deities: Quaor2, Lyio2; tenets: the stars foretell the fate of rulers; silence is the only true prayer; the world was spoken into being
+- **Yogeesh** — deities: Valor2, Osio3; tenets: the stars foretell the fate of rulers; the world was spoken into being; all rivers meet in the sea of the afterlife
+- **Lumiunwrap** — deities: Elio2, Wrenor2; tenets: the harvest belongs to those who tend the earth; the mountains are the bones of the first giant; the world was spoken into being
+- **Malairism** — deities: Isole2, Ulfan2; tenets: all rivers meet in the sea of the afterlife; the mountains are the bones of the first giant; the stars foretell the fate of rulers
+- **Draeth** — deities: Rurikor2, Irio2; tenets: the stars foretell the fate of rulers; the harvest belongs to those who tend the earth; sacrifice purifies the soul
+- **Malism** — deities: Iror2, Koren2; tenets: the mountains are the bones of the first giant; the mountains are the bones of the first giant; the harvest belongs to those who tend the earth
+- **Ithiism** — deities: Daban2, Coro2; tenets: mercy is stronger than the sword; the stars foretell the fate of rulers; mercy is stronger than the sword
+- **Zephoioada** — deities: Emo2, Hodo3; tenets: the harvest belongs to those who tend the earth; the stars foretell the fate of rulers; the stars foretell the fate of rulers
+- **Vetorosophy** — deities: Doranor2, Quai2; tenets: silence is the only true prayer; all rivers meet in the sea of the afterlife; all rivers meet in the sea of the afterlife
+- **Onosophy** — deities: Ulfo2, Ulfen2; tenets: harmony with nature is the highest virtue; harmony with nature is the highest virtue; sacrifice purifies the soul
+- **Khaniooosophy** — deities: Finen2, Jarnen2; tenets: the harvest belongs to those who tend the earth; mercy is stronger than the sword; the stars foretell the fate of rulers
+- **Zuraaneth** — deities: Selir2, Quaa2; tenets: harmony with nature is the highest virtue; all rivers meet in the sea of the afterlife; the harvest belongs to those who tend the earth
+- **Thaiion** — deities: Zakio2, Perir2; tenets: the harvest belongs to those who tend the earth; the dead watch over the living; the mountains are the bones of the first giant
+- **Zuraioeth** — deities: Ela2, Osa2; tenets: all rivers meet in the sea of the afterlife; mercy is stronger than the sword; the harvest belongs to those who tend the earth
+- **Draaeada** — deities: Sele2, Wrenio3; tenets: silence is the only true prayer; harmony with nature is the highest virtue; the harvest belongs to those who tend the earth
+- **Vetesh** — deities: Emo3, Halir2; tenets: the dead watch over the living; the stars foretell the fate of rulers; the dead watch over the living
+- **Zephaneion** — deities: Brynae2, Quilla2; tenets: all rivers meet in the sea of the afterlife; the stars foretell the fate of rulers; all rivers meet in the sea of the afterlife
+- **Zuraradh** — deities: Rola2, Iru2; tenets: the world was spoken into being; all rivers meet in the sea of the afterlife; the world was spoken into being
+- **Naroiunwrap** — deities: Nickan3, Cora3; tenets: harmony with nature is the highest virtue; silence is the only true prayer; silence is the only true prayer
+- **Oraiaaradh** — deities: Jarna2, Daba2; tenets: the dead watch over the living; all rivers meet in the sea of the afterlife; harmony with nature is the highest virtue
+- **Khanaeion** — deities: Dabo2, Taren4; tenets: the harvest belongs to those who tend the earth; the stars foretell the fate of rulers; mercy is stronger than the sword
+- **Khaneoada** — deities: Xano2, Emen3; tenets: the dead watch over the living; the world was spoken into being; harmony with nature is the highest virtue
+- **Lumiesh** — deities: Valan2, Dabir2; tenets: the dead watch over the living; silence is the only true prayer; the stars foretell the fate of rulers
+- **Zephioosophy** — deities: Jenio2, Emi2; tenets: harmony with nature is the highest virtue; harmony with nature is the highest virtue; sacrifice purifies the soul
+- **Thairaradh** — deities: Falke3, Pelle2; tenets: sacrifice purifies the soul; the stars foretell the fate of rulers; all rivers meet in the sea of the afterlife
+- **Vetunwrap** — deities: Gora2, Rurikir2; tenets: the harvest belongs to those who tend the earth; all rivers meet in the sea of the afterlife; mercy is stronger than the sword
+- **Vesiroeth** — deities: Halae3, Wrenio4; tenets: silence is the only true prayer; the harvest belongs to those who tend the earth; all rivers meet in the sea of the afterlife
+- **Sylioeion** — deities: Lyen2, Falken2; tenets: the world was spoken into being; harmony with nature is the highest virtue; the mountains are the bones of the first giant
+- **Eshenuunwrap** — deities: Yvio2, Hodor2; tenets: harmony with nature is the highest virtue; the dead watch over the living; the mountains are the bones of the first giant
+- **Orairesh** — deities: Wenen2, Wrenir2; tenets: the mountains are the bones of the first giant; silence is the only true prayer; the stars foretell the fate of rulers
+- **Malenioion** — deities: Daba3, Lyan3; tenets: sacrifice purifies the soul; the world was spoken into being; the dead watch over the living
+- **Sylorounwrap** — deities: Jarna3, Zaken2; tenets: sacrifice purifies the soul; all rivers meet in the sea of the afterlife; silence is the only true prayer
+- **Abiriounwrap** — deities: Wenio2, Jenan2; tenets: the dead watch over the living; the mountains are the bones of the first giant; all rivers meet in the sea of the afterlife
+- **Yoganunwrap** — deities: Nicku2, Mireu2; tenets: the stars foretell the fate of rulers; the harvest belongs to those who tend the earth; silence is the only true prayer
+- **Malaeosophy** — deities: Vigge2, Yva2; tenets: sacrifice purifies the soul; harmony with nature is the highest virtue; silence is the only true prayer
+- **Khanesh** — deities: Selae2, Selen2; tenets: the dead watch over the living; the dead watch over the living; silence is the only true prayer
+- **Vetism** — deities: Elor2, Iren2; tenets: the stars foretell the fate of rulers; all rivers meet in the sea of the afterlife; the mountains are the bones of the first giant
+- **Onunwrap** — deities: Peri2, Mirea2; tenets: sacrifice purifies the soul; all rivers meet in the sea of the afterlife; silence is the only true prayer
+- **Feruion** — deities: Peren2, Xanio2; tenets: the mountains are the bones of the first giant; the harvest belongs to those who tend the earth; sacrifice purifies the soul
+- **Zuranirism** — deities: Lyio3, Yvi2; tenets: mercy is stronger than the sword; the dead watch over the living; sacrifice purifies the soul
+- **Thaosophy** — deities: Stene2, Quillo4; tenets: the world was spoken into being; all rivers meet in the sea of the afterlife; the stars foretell the fate of rulers
+- **Eshanaeosophy** — deities: Viggen3, Fine3; tenets: all rivers meet in the sea of the afterlife; the mountains are the bones of the first giant; the stars foretell the fate of rulers
+- **Lumoeth** — deities: Nickan4, Goror2; tenets: harmony with nature is the highest virtue; silence is the only true prayer; harmony with nature is the highest virtue
+- **Ferenunwrap** — deities: Dabu2, Yvor2; tenets: the mountains are the bones of the first giant; the stars foretell the fate of rulers; sacrifice purifies the soul
+- **Vetorioion** — deities: Tarir2, Selae3; tenets: mercy is stronger than the sword; the dead watch over the living; sacrifice purifies the soul
+- **Vesuiion** — deities: Caelio2, Hodu2; tenets: silence is the only true prayer; the harvest belongs to those who tend the earth; the mountains are the bones of the first giant
+- **Yogiounwrap** — deities: Wenae2, Yorae2; tenets: silence is the only true prayer; sacrifice purifies the soul; the harvest belongs to those who tend the earth
+- **Nareada** — deities: Falko4, Ulfae3; tenets: the world was spoken into being; the stars foretell the fate of rulers; harmony with nature is the highest virtue
+- **Sylaniaradh** — deities: Mireor3, Finu3; tenets: the dead watch over the living; all rivers meet in the sea of the afterlife; sacrifice purifies the soul
+- **Fereneunwrap** — deities: Goror3, Stenae2; tenets: sacrifice purifies the soul; the dead watch over the living; the mountains are the bones of the first giant
+- **Khaneth** — deities: Dabi2, Alio2; tenets: the harvest belongs to those who tend the earth; sacrifice purifies the soul; the mountains are the bones of the first giant
+- **Ithioioeth** — deities: Maae2, Quille2; tenets: mercy is stronger than the sword; harmony with nature is the highest virtue; the world was spoken into being
+- **Merenion** — deities: Caelen2, Bryno2; tenets: harmony with nature is the highest virtue; sacrifice purifies the soul; sacrifice purifies the soul
+- **Eshoaeunwrap** — deities: Zelor2, Nicka2; tenets: the dead watch over the living; harmony with nature is the highest virtue; mercy is stronger than the sword
+- **Vesiooosophy** — deities: Lyio4, Kelir2; tenets: the dead watch over the living; the stars foretell the fate of rulers; all rivers meet in the sea of the afterlife
+- **Ferioioaradh** — deities: Ulfa4, Caele2; tenets: the world was spoken into being; the stars foretell the fate of rulers; the mountains are the bones of the first giant
+- **Eshanoism** — deities: Zeli2, Nickir2; tenets: the world was spoken into being; all rivers meet in the sea of the afterlife; sacrifice purifies the soul
+- **Lumueth** — deities: Selu2, Ulfor2; tenets: the mountains are the bones of the first giant; the dead watch over the living; silence is the only true prayer
+- **Khaneueth** — deities: Kora2, Taro3; tenets: the dead watch over the living; the dead watch over the living; the world was spoken into being
+- **Lumanaradh** — deities: Zake2, Zelu4; tenets: harmony with nature is the highest virtue; sacrifice purifies the soul; silence is the only true prayer
+- **Malesh** — deities: Jene2, Elu2; tenets: silence is the only true prayer; the dead watch over the living; harmony with nature is the highest virtue
+- **Lumioism** — deities: Caele3, Ali2; tenets: the harvest belongs to those who tend the earth; the mountains are the bones of the first giant; the dead watch over the living
+- **Merouaradh** — deities: Doranan2, Mireae2; tenets: the dead watch over the living; silence is the only true prayer; the world was spoken into being
+- **Thaaradh** — deities: Ulfir2, Osen3; tenets: all rivers meet in the sea of the afterlife; all rivers meet in the sea of the afterlife; silence is the only true prayer
+- **Zephaeosophy** — deities: Yore2, Wrenir4; tenets: the dead watch over the living; harmony with nature is the highest virtue; the harvest belongs to those who tend the earth
+- **Suluoism** — deities: Selir3, Emo4; tenets: sacrifice purifies the soul; the dead watch over the living; the stars foretell the fate of rulers
+- **Zephanaeism** — deities: Xanio3, Kelo3; tenets: the stars foretell the fate of rulers; the dead watch over the living; harmony with nature is the highest virtue
+- **Sulirunwrap** — deities: Stenio2, Brynan2; tenets: sacrifice purifies the soul; silence is the only true prayer; the harvest belongs to those who tend the earth
+- **Abanada** — deities: Mirea3, Emi3; tenets: harmony with nature is the highest virtue; the harvest belongs to those who tend the earth; harmony with nature is the highest virtue
+- **Onueism** — deities: Caelio3, Ule2; tenets: the world was spoken into being; the mountains are the bones of the first giant; the harvest belongs to those who tend the earth
+- **Vesoreth** — deities: Jarnir3, Tara2; tenets: the stars foretell the fate of rulers; the world was spoken into being; sacrifice purifies the soul
+- **Vetaeesh** — deities: Eli3, Gwene2; tenets: the stars foretell the fate of rulers; the world was spoken into being; the world was spoken into being
+- **Sylism** — deities: Ela3, Coro3; tenets: the mountains are the bones of the first giant; harmony with nature is the highest virtue; the dead watch over the living
+- **Vetanaion** — deities: Stenen2, Koro2; tenets: silence is the only true prayer; all rivers meet in the sea of the afterlife; the harvest belongs to those who tend the earth
+- **Malunwrap** — deities: Alo2, Jenu2; tenets: harmony with nature is the highest virtue; all rivers meet in the sea of the afterlife; the harvest belongs to those who tend the earth
+- **Abanism** — deities: Zele2, Osu2; tenets: the mountains are the bones of the first giant; harmony with nature is the highest virtue; sacrifice purifies the soul
+- **Ithunwrap** — deities: Mau2, Ira2; tenets: the world was spoken into being; the harvest belongs to those who tend the earth; mercy is stronger than the sword
+- **Meriraradh** — deities: Stenio3, Hodae2; tenets: the harvest belongs to those who tend the earth; the mountains are the bones of the first giant; the world was spoken into being
+- **Ferearadh** — deities: Elen2, Caela4; tenets: the dead watch over the living; the harvest belongs to those who tend the earth; sacrifice purifies the soul
+- **Onaeuada** — deities: Elu3, Stenen3; tenets: the world was spoken into being; the dead watch over the living; harmony with nature is the highest virtue
+- **Ferioesh** — deities: Quillio2, Gori2; tenets: harmony with nature is the highest virtue; the mountains are the bones of the first giant; silence is the only true prayer
+- **Draiosophy** — deities: Luca2, Brynan3; tenets: mercy is stronger than the sword; the stars foretell the fate of rulers; sacrifice purifies the soul
+- **Sylaradh** — deities: Korio4, Ulu3; tenets: harmony with nature is the highest virtue; harmony with nature is the highest virtue; the stars foretell the fate of rulers
+- **Sulunwrap** — deities: Gwenen2, Zaken3; tenets: mercy is stronger than the sword; the mountains are the bones of the first giant; mercy is stronger than the sword
+- **Zephoosophy** — deities: Yoran2, Brynio4; tenets: silence is the only true prayer; harmony with nature is the highest virtue; mercy is stronger than the sword
+- **Yogeaeada** — deities: Luca4, Koran4; tenets: the stars foretell the fate of rulers; the stars foretell the fate of rulers; the dead watch over the living
+- **Onaaaradh** — deities: Quae2, Gwenor2; tenets: the dead watch over the living; sacrifice purifies the soul; silence is the only true prayer
+- **Vesada** — deities: Lyir2, Gweni2; tenets: all rivers meet in the sea of the afterlife; the mountains are the bones of the first giant; the harvest belongs to those who tend the earth
+- **Draada** — deities: Doranen2, Doranae3; tenets: the harvest belongs to those who tend the earth; harmony with nature is the highest virtue; silence is the only true prayer
+- **Sulanorunwrap** — deities: Nyor2, Gora3; tenets: mercy is stronger than the sword; the dead watch over the living; sacrifice purifies the soul
+- **Malaireth** — deities: Gwenu2, Quillu2; tenets: mercy is stronger than the sword; the dead watch over the living; mercy is stronger than the sword
+- **Ithism** — deities: Yvir3, Doranan3; tenets: all rivers meet in the sea of the afterlife; the mountains are the bones of the first giant; harmony with nature is the highest virtue
+- **Meraradh** — deities: Quillo5, Wrenen2; tenets: the harvest belongs to those who tend the earth; silence is the only true prayer; silence is the only true prayer
+- **Feraism** — deities: Ira3, Osan2; tenets: harmony with nature is the highest virtue; the mountains are the bones of the first giant; the mountains are the bones of the first giant
+- **Meruunwrap** — deities: Ele2, Jarni2; tenets: all rivers meet in the sea of the afterlife; silence is the only true prayer; mercy is stronger than the sword
+- **Vetaradh** — deities: Nicku3, Emo5; tenets: silence is the only true prayer; all rivers meet in the sea of the afterlife; the mountains are the bones of the first giant
+- **Vesoraada** — deities: Zelor3, Caela5; tenets: the mountains are the bones of the first giant; the dead watch over the living; all rivers meet in the sea of the afterlife
+- **Zephiraradh** — deities: Zake3, Falkae2; tenets: the harvest belongs to those who tend the earth; the dead watch over the living; harmony with nature is the highest virtue
+- **Vesaeism** — deities: Falki3, Lucir2; tenets: the harvest belongs to those who tend the earth; silence is the only true prayer; the dead watch over the living
+- **Zuroism** — deities: Ulae2, Corio2; tenets: mercy is stronger than the sword; sacrifice purifies the soul; sacrifice purifies the soul
+- **Thaaeion** — deities: Caelan2, Ulae3; tenets: sacrifice purifies the soul; the harvest belongs to those who tend the earth; the world was spoken into being
+- **Ithaeorism** — deities: Mirean2, Yvo2; tenets: the world was spoken into being; harmony with nature is the highest virtue; sacrifice purifies the soul
+- **Meraeaion** — deities: Finu4, Nickio2; tenets: silence is the only true prayer; the harvest belongs to those who tend the earth; all rivers meet in the sea of the afterlife
+- **Malaradh** — deities: Hodan3, Viggen4; tenets: mercy is stronger than the sword; all rivers meet in the sea of the afterlife; the harvest belongs to those who tend the earth
+- **Draesh** — deities: Nyae4, Wrenir5; tenets: all rivers meet in the sea of the afterlife; mercy is stronger than the sword; sacrifice purifies the soul
+- **Abuaradh** — deities: Dorana2, Toveio5; tenets: the world was spoken into being; the mountains are the bones of the first giant; all rivers meet in the sea of the afterlife
+- **Thairosophy** — deities: Nyor3, Zela4; tenets: all rivers meet in the sea of the afterlife; the dead watch over the living; the dead watch over the living
+- **Yogosophy** — deities: Hoda2, Jarnor3; tenets: sacrifice purifies the soul; the stars foretell the fate of rulers; the harvest belongs to those who tend the earth
+- **Zephaearadh** — deities: Irir2, Finu5; tenets: harmony with nature is the highest virtue; the harvest belongs to those who tend the earth; harmony with nature is the highest virtue
+- **Lumoeeth** — deities: Tare2, Ulu4; tenets: all rivers meet in the sea of the afterlife; the harvest belongs to those who tend the earth; silence is the only true prayer
+- **Narienism** — deities: Elo3, Wenir2; tenets: the harvest belongs to those who tend the earth; the world was spoken into being; silence is the only true prayer
+- **Suliraeion** — deities: Caelu2, Nyo3; tenets: the harvest belongs to those who tend the earth; mercy is stronger than the sword; sacrifice purifies the soul
+- **Vesuenism** — deities: Nickir3, Corio3; tenets: the dead watch over the living; the dead watch over the living; the stars foretell the fate of rulers
+- **Oraoioeth** — deities: Gweni3, Rurika2; tenets: the mountains are the bones of the first giant; the dead watch over the living; mercy is stronger than the sword
+- **Sylirosophy** — deities: Yora3, Tario3; tenets: all rivers meet in the sea of the afterlife; the world was spoken into being; the mountains are the bones of the first giant
+- **Draeeism** — deities: Kelen2, Ruriku2; tenets: the mountains are the bones of the first giant; the harvest belongs to those who tend the earth; sacrifice purifies the soul
+- **Yogireesh** — deities: Quilla3, Falki4; tenets: the world was spoken into being; the dead watch over the living; the stars foretell the fate of rulers
+- **Feraeenosophy** — deities: Quaae2, Ruriken2; tenets: the dead watch over the living; the mountains are the bones of the first giant; sacrifice purifies the soul
+- **Lumenuosophy** — deities: Lucir3, Ulan2; tenets: the harvest belongs to those who tend the earth; sacrifice purifies the soul; the harvest belongs to those who tend the earth
+- **Yogioiounwrap** — deities: Sela2, Steni2; tenets: harmony with nature is the highest virtue; silence is the only true prayer; mercy is stronger than the sword
+- **Narirunwrap** — deities: Jenan5, Weno4; tenets: the dead watch over the living; the world was spoken into being; harmony with nature is the highest virtue
+- **Onanioaradh** — deities: Yore4, Zaki2; tenets: the harvest belongs to those who tend the earth; the harvest belongs to those who tend the earth; mercy is stronger than the sword
+- **Naraneion** — deities: Pello2, Rurikor3; tenets: the mountains are the bones of the first giant; the world was spoken into being; harmony with nature is the highest virtue
+- **Zuraioism** — deities: Finan2, Goror4; tenets: mercy is stronger than the sword; the stars foretell the fate of rulers; harmony with nature is the highest virtue
+- **Yogaaesh** — deities: Xanae2, Quai4; tenets: the mountains are the bones of the first giant; the world was spoken into being; the dead watch over the living
+- **Zurenion** — deities: Caelae2, Gorir3; tenets: harmony with nature is the highest virtue; all rivers meet in the sea of the afterlife; the harvest belongs to those who tend the earth
+- **Vetaion** — deities: Nyan4, Iru3; tenets: the mountains are the bones of the first giant; the mountains are the bones of the first giant; silence is the only true prayer
+- **Oraaeism** — deities: Yvu2, Vale3; tenets: the world was spoken into being; the mountains are the bones of the first giant; the mountains are the bones of the first giant
+- **Eshiiosophy** — deities: Eme3, Hodio4; tenets: silence is the only true prayer; the stars foretell the fate of rulers; the world was spoken into being
+- **Sulaorunwrap** — deities: Valio2, Viggo3; tenets: all rivers meet in the sea of the afterlife; the mountains are the bones of the first giant; harmony with nature is the highest virtue
+- **Yogoraradh** — deities: Emen5, Gwene3; tenets: the mountains are the bones of the first giant; the world was spoken into being; silence is the only true prayer
+- **Yogeion** — deities: Ulfor3, Pellae3; tenets: harmony with nature is the highest virtue; mercy is stronger than the sword; the world was spoken into being
+- **Yogaiaradh** — deities: Tari3, Kele3; tenets: the harvest belongs to those who tend the earth; mercy is stronger than the sword; the mountains are the bones of the first giant
+- **Zurenuism** — deities: Rurikio4, Finir3; tenets: mercy is stronger than the sword; sacrifice purifies the soul; the harvest belongs to those who tend the earth
+- **Malaanesh** — deities: Ulor3, Oso2; tenets: sacrifice purifies the soul; the world was spoken into being; mercy is stronger than the sword
+- **Drauiraradh** — deities: Kelen3, Ulio2; tenets: the stars foretell the fate of rulers; the world was spoken into being; all rivers meet in the sea of the afterlife
+- **Vesesh** — deities: Kela2, Coro4; tenets: the dead watch over the living; mercy is stronger than the sword; the stars foretell the fate of rulers
+- **Abiosophy** — deities: Wrenor4, Nyi2; tenets: silence is the only true prayer; mercy is stronger than the sword; the world was spoken into being
+- **Zuriroraradh** — deities: Alen2, Wrenor5; tenets: the dead watch over the living; the mountains are the bones of the first giant; the stars foretell the fate of rulers
+- **Oraearadh** — deities: Perae4, Perae5; tenets: silence is the only true prayer; sacrifice purifies the soul; harmony with nature is the highest virtue
+- **Eshism** — deities: Nicki3, Finae2; tenets: silence is the only true prayer; all rivers meet in the sea of the afterlife; sacrifice purifies the soul
+- **Itharadh** — deities: Peren3, Falken3; tenets: mercy is stronger than the sword; the harvest belongs to those who tend the earth; sacrifice purifies the soul
+- **Suluiounwrap** — deities: Zaken4, Zaku4; tenets: the harvest belongs to those who tend the earth; all rivers meet in the sea of the afterlife; sacrifice purifies the soul
+- **Drauada** — deities: Wrenio6, Falkan3; tenets: the harvest belongs to those who tend the earth; the world was spoken into being; silence is the only true prayer
+- **Zephoieth** — deities: Maan3, Vala3; tenets: the world was spoken into being; sacrifice purifies the soul; all rivers meet in the sea of the afterlife
+- **Maleion** — deities: Emu3, Lyor3; tenets: harmony with nature is the highest virtue; the stars foretell the fate of rulers; the mountains are the bones of the first giant
+- **Vetueunwrap** — deities: Maor2, Wenu5; tenets: the world was spoken into being; all rivers meet in the sea of the afterlife; sacrifice purifies the soul
+- **Sylosophy** — deities: Wrenen5, Yoror2; tenets: all rivers meet in the sea of the afterlife; sacrifice purifies the soul; the world was spoken into being
+- **Thaaearadh** — deities: Daben2, Perir3; tenets: the mountains are the bones of the first giant; the mountains are the bones of the first giant; harmony with nature is the highest virtue
+- **Vetaaradh** — deities: Selio3, Finir4; tenets: the mountains are the bones of the first giant; silence is the only true prayer; the stars foretell the fate of rulers
+- **Orauueth** — deities: Tario4, Halo2; tenets: the stars foretell the fate of rulers; mercy is stronger than the sword; the mountains are the bones of the first giant
+- **Oraioosophy** — deities: Pellae5, Bryno4; tenets: harmony with nature is the highest virtue; the world was spoken into being; the dead watch over the living
+- **Onireth** — deities: Korae2, Gora4; tenets: the stars foretell the fate of rulers; harmony with nature is the highest virtue; mercy is stronger than the sword
+- **Oneth** — deities: Brynan4, Elen4; tenets: the stars foretell the fate of rulers; all rivers meet in the sea of the afterlife; the dead watch over the living
+- **Sulaeueth** — deities: Gori3, Halan4; tenets: the stars foretell the fate of rulers; the harvest belongs to those who tend the earth; the mountains are the bones of the first giant
+- **Malioorism** — deities: Nickae2, Caelir3; tenets: sacrifice purifies the soul; the dead watch over the living; the mountains are the bones of the first giant
+- **Zurirosophy** — deities: Brynu2, Koror4; tenets: the world was spoken into being; the stars foretell the fate of rulers; silence is the only true prayer
+- **Sylanaeth** — deities: Yva4, Quillo6; tenets: sacrifice purifies the soul; the world was spoken into being; sacrifice purifies the soul
+- **Draenesh** — deities: Taro4, Doranio3; tenets: the harvest belongs to those who tend the earth; mercy is stronger than the sword; the stars foretell the fate of rulers
+- **Malounwrap** — deities: Mireor4, Cora4; tenets: harmony with nature is the highest virtue; silence is the only true prayer; silence is the only true prayer
+- **Ferorism** — deities: Perae6, Rolan2; tenets: sacrifice purifies the soul; silence is the only true prayer; the dead watch over the living
+- **Vesorenosophy** — deities: Jenio4, Wenor2; tenets: harmony with nature is the highest virtue; the world was spoken into being; the dead watch over the living
+- **Abaaeesh** — deities: Daba4, Pero2; tenets: the harvest belongs to those who tend the earth; the world was spoken into being; the stars foretell the fate of rulers
+- **Malaoaradh** — deities: Selan2, Selan3; tenets: the stars foretell the fate of rulers; sacrifice purifies the soul; harmony with nature is the highest virtue
+- **Naruearadh** — deities: Kori3, Corio4; tenets: the dead watch over the living; harmony with nature is the highest virtue; silence is the only true prayer
+- **Meranosophy** — deities: Perio2, Ula5; tenets: silence is the only true prayer; the harvest belongs to those who tend the earth; the stars foretell the fate of rulers
+- **Draism** — deities: Zaken6, Viggi5; tenets: the dead watch over the living; the world was spoken into being; the world was spoken into being
+- **Maleth** — deities: Daben3, Kora3; tenets: the world was spoken into being; all rivers meet in the sea of the afterlife; sacrifice purifies the soul
+- **Itheeth** — deities: Jarnu3, Koror5; tenets: the dead watch over the living; silence is the only true prayer; mercy is stronger than the sword
+- **Meranunwrap** — deities: Dabae2, Lye2; tenets: all rivers meet in the sea of the afterlife; the harvest belongs to those who tend the earth; sacrifice purifies the soul
+- **Thaoresh** — deities: Lyir3, Quai5; tenets: the world was spoken into being; the dead watch over the living; mercy is stronger than the sword
+- **Onorism** — deities: Lyir4, Elor5; tenets: the mountains are the bones of the first giant; harmony with nature is the highest virtue; the mountains are the bones of the first giant
+- **Ferada** — deities: Gori4, Jarnu4; tenets: harmony with nature is the highest virtue; the mountains are the bones of the first giant; the dead watch over the living
+- **Naririresh** — deities: Pera2, Luco3; tenets: mercy is stronger than the sword; the world was spoken into being; the stars foretell the fate of rulers
+- **Zephanuosophy** — deities: Caelan4, Toveen2; tenets: all rivers meet in the sea of the afterlife; mercy is stronger than the sword; mercy is stronger than the sword
+- **Sylenoraradh** — deities: Quaan3, Ulfu4; tenets: the mountains are the bones of the first giant; the dead watch over the living; the mountains are the bones of the first giant
+- **Ferenuesh** — deities: Isolan2, Lucen2; tenets: the dead watch over the living; the mountains are the bones of the first giant; harmony with nature is the highest virtue
+- **Khaneaeada** — deities: Jarnae3, Tovean4; tenets: the mountains are the bones of the first giant; silence is the only true prayer; silence is the only true prayer
+- **Meraeth** — deities: Jarnor4, Pellir3; tenets: the stars foretell the fate of rulers; the stars foretell the fate of rulers; all rivers meet in the sea of the afterlife
+- **Veseorosophy** — deities: Irio3, Zelor4; tenets: the mountains are the bones of the first giant; silence is the only true prayer; the stars foretell the fate of rulers
+- **Onioion** — deities: Ala2, Ulfan4; tenets: the harvest belongs to those who tend the earth; silence is the only true prayer; the harvest belongs to those who tend the earth
+- **Ferananion** — deities: Quaae3, Oso3; tenets: the stars foretell the fate of rulers; the stars foretell the fate of rulers; all rivers meet in the sea of the afterlife
+- **Thaaunwrap** — deities: Valio4, Viggan3; tenets: silence is the only true prayer; mercy is stronger than the sword; the world was spoken into being
+- **Yogoroion** — deities: Halio2, Lyae3; tenets: the harvest belongs to those who tend the earth; all rivers meet in the sea of the afterlife; the harvest belongs to those who tend the earth
+- **Lumanion** — deities: Quai6, Mireen3; tenets: silence is the only true prayer; mercy is stronger than the sword; silence is the only true prayer
+- **Feruunwrap** — deities: Mireor5, Xanir3; tenets: all rivers meet in the sea of the afterlife; harmony with nature is the highest virtue; silence is the only true prayer
+- **Vesaeada** — deities: Ulan4, Bei3; tenets: the mountains are the bones of the first giant; sacrifice purifies the soul; the world was spoken into being
+- **Draioaunwrap** — deities: Lyan4, Taror2; tenets: the mountains are the bones of the first giant; all rivers meet in the sea of the afterlife; mercy is stronger than the sword
+- **Narireada** — deities: Jarne2, Quao2; tenets: mercy is stronger than the sword; the stars foretell the fate of rulers; the dead watch over the living

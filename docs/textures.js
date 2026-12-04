@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-export function createTexture(width, height, drawFn) {
+export function createTexture(width, height, drawFn, linear = true) {
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
@@ -8,8 +8,9 @@ export function createTexture(width, height, drawFn) {
   drawFn(ctx, width, height);
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.magFilter = THREE.NearestFilter;
-  tex.minFilter = THREE.NearestFilter;
+  tex.magFilter = linear ? THREE.LinearFilter : THREE.NearestFilter;
+  tex.minFilter = linear ? THREE.LinearMipmapLinearFilter : THREE.NearestFilter;
+  tex.generateMipmaps = linear;
   tex.wrapS = THREE.RepeatWrapping;
   tex.wrapT = THREE.RepeatWrapping;
   return tex;
@@ -36,54 +37,56 @@ export function brickTexture() {
 export function stoneTexture() { return brickTexture(); }
 
 export function cathedralStoneTexture() {
-  return createTexture(512, 512, (ctx, w, h) => {
-    ctx.fillStyle = '#4a4a52';
+  return createTexture(1024, 1024, (ctx, w, h) => {
+    ctx.fillStyle = '#5a5a64';
     ctx.fillRect(0, 0, w, h);
-    const rows = 8, cols = 4, bh = h / rows, bw = w / cols;
+    const rows = 16, cols = 8, bh = h / rows, bw = w / cols;
     for (let y = 0; y < rows; y++) {
       const offset = (y % 2) * (bw / 2);
       for (let x = -1; x < cols + 1; x++) {
-        const shade = 45 + Math.random() * 25;
-        ctx.fillStyle = `hsl(220, 6%, ${shade}%)`;
+        const shade = 50 + Math.random() * 25;
+        ctx.fillStyle = `hsl(225, 8%, ${shade}%)`;
         ctx.fillRect(x * bw + offset + 3, y * bh + 3, bw - 6, bh - 6);
       }
     }
-    ctx.strokeStyle = '#222';
-    ctx.lineWidth = 4;
+    ctx.strokeStyle = '#2a2a30';
+    ctx.lineWidth = 6;
     for (let y = 0; y < rows; y++) {
       const offset = (y % 2) * (bw / 2);
       for (let x = -1; x < cols + 1; x++) {
         ctx.strokeRect(x * bw + offset, y * bh, bw, bh);
       }
     }
-    // speckle
-    for (let i = 0; i < 300; i++) {
-      ctx.fillStyle = `rgba(0,0,0,${0.1 + Math.random() * 0.2})`;
+    // weathering
+    for (let i = 0; i < 600; i++) {
+      ctx.fillStyle = `rgba(0,0,0,${0.08 + Math.random() * 0.12})`;
       ctx.fillRect(Math.random() * w, Math.random() * h, 2, 2);
     }
   });
 }
 
 export function marbleTexture() {
-  return createTexture(512, 512, (ctx, w, h) => {
-    ctx.fillStyle = '#0a0a0e';
+  return createTexture(1024, 1024, (ctx, w, h) => {
+    // Light cream marble base
+    ctx.fillStyle = '#f0ece2';
     ctx.fillRect(0, 0, w, h);
-    for (let i = 0; i < 40; i++) {
-      ctx.strokeStyle = `rgba(180,180,190,${0.03 + Math.random() * 0.06})`;
-      ctx.lineWidth = 1 + Math.random() * 3;
+    // subtle cloudy veins
+    for (let i = 0; i < 60; i++) {
+      ctx.strokeStyle = `rgba(120,120,130,${0.08 + Math.random() * 0.12})`;
+      ctx.lineWidth = 1 + Math.random() * 4;
       ctx.beginPath();
       let x = Math.random() * w;
       let y = Math.random() * h;
       ctx.moveTo(x, y);
-      for (let j = 0; j < 5; j++) {
-        x += (Math.random() - 0.5) * 160;
-        y += (Math.random() - 0.5) * 160;
+      for (let j = 0; j < 6; j++) {
+        x += (Math.random() - 0.5) * 240;
+        y += (Math.random() - 0.5) * 240;
         ctx.lineTo(x, y);
       }
       ctx.stroke();
     }
-    // tile grout
-    ctx.strokeStyle = '#0a0a0a';
+    // faint tile grout
+    ctx.strokeStyle = 'rgba(100,90,80,0.15)';
     ctx.lineWidth = 2;
     const tiles = 8, ts = w / tiles;
     for (let y = 0; y <= tiles; y++) {
