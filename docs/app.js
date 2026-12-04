@@ -1,22 +1,34 @@
 import * as THREE from 'three';
 import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
-import { stoneTexture, marbleTexture, glassTexture } from './textures.js';
+import { cathedralStoneTexture, marbleTexture, glassTexture } from './textures.js';
+
+const NAVE_W = 21;
+const NAVE_L = 72;
+const WALL_H = 12;
+const VAULT_H = 20;
+const SPAWN_Z = 32;
+const ALTAR_Z = -32;
+const BOUNDS = { x: NAVE_W / 2 - 0.9, z: NAVE_L / 2 - 0.9 };
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x050508);
-scene.fog = new THREE.Fog(0x050508, 4, 55);
+window.scene = scene;
+scene.background = new THREE.Color(0x1a1a24);
+scene.fog = new THREE.Fog(0x1a1a24, 8, 90);
 
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 100);
-camera.position.set(0, 1.7, 21);
-camera.lookAt(0, 1.7, -21);
+window.camera = camera;
+camera.position.set(0, 1.7, SPAWN_Z);
+camera.lookAt(0, 1.7, ALTAR_Z);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
+window.renderer = renderer;
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
 document.body.appendChild(renderer.domElement);
 
 let overlayOpen = false;
 const controls = new PointerLockControls(camera, document.body);
+window.controls = controls;
 const blocker = document.getElementById('blocker');
 const statusMsg = document.getElementById('status-msg');
 const instructions = document.getElementById('instructions');
@@ -42,15 +54,7 @@ const keys = { w: false, a: false, s: false, d: false };
 document.addEventListener('keydown', (e) => { if (keys.hasOwnProperty(e.key.toLowerCase())) keys[e.key.toLowerCase()] = true; });
 document.addEventListener('keyup', (e) => { if (keys.hasOwnProperty(e.key.toLowerCase())) keys[e.key.toLowerCase()] = false; });
 
-const NAVE_W = 14;
-const NAVE_L = 48;
-const WALL_H = 8;
-const VAULT_H = 13.5;
-const SPAWN_Z = 21;
-const ALTAR_Z = -21;
-const BOUNDS = { x: NAVE_W / 2 - 0.6, z: NAVE_L / 2 - 0.6 };
-
-const stoneMat = new THREE.MeshStandardMaterial({ map: stoneTexture(), roughness: 0.9 });
+const stoneMat = new THREE.MeshStandardMaterial({ map: cathedralStoneTexture(), roughness: 0.9 });
 const marbleMat = new THREE.MeshStandardMaterial({ map: marbleTexture(), roughness: 0.4, metalness: 0.15 });
 const ceilingMat = new THREE.MeshStandardMaterial({ color: 0x1a1a20, roughness: 0.9, side: THREE.DoubleSide });
 
@@ -86,17 +90,27 @@ function buildCathedral() {
   nearWall.receiveShadow = true;
   scene.add(nearWall);
 
-  // Barrel vault
-  const vaultGeo = new THREE.CylinderGeometry(NAVE_W / 2, NAVE_W / 2, NAVE_L, 24, 1, true, 0, Math.PI);
+  // Vaulted ceiling: extruded half-circle profile along Z
+  const vaultShape = new THREE.Shape();
+  const R = NAVE_W / 2;
+  vaultShape.absarc(0, 0, R, 0, Math.PI, false);
+  vaultShape.lineTo(-R, 0);
+  const extrudeSettings = {
+    steps: 1, depth: NAVE_L, bevelEnabled: false,
+    extrudePath: new THREE.LineCurve3(new THREE.Vector3(0, 0, -NAVE_L / 2), new THREE.Vector3(0, 0, NAVE_L / 2))
+  };
+  // Actually use ExtrudeGeometry with depth along Z
+  const vaultGeo = new THREE.ExtrudeGeometry(vaultShape, { steps: 1, depth: NAVE_L, bevelEnabled: false });
+  // Center geometry along Z and raise to wall top
+  vaultGeo.translate(0, 0, -NAVE_L / 2);
   const vault = new THREE.Mesh(vaultGeo, ceilingMat);
-  vault.rotation.x = Math.PI / 2;
-  vault.position.set(0, VAULT_H, 0);
+  vault.position.set(0, WALL_H, 0);
   scene.add(vault);
 
-  // Columns and transverse arches
-  const colZ = [20, 12, 4, -4, -12, -20];
-  const colX = NAVE_W / 2 - 1.2;
-  const colGeo = new THREE.CylinderGeometry(0.35, 0.45, WALL_H, 12);
+  // Columns and transverse arches (now aligned with doubled spacing)
+  const colZ = [30, 18, 6, -6, -18, -30];
+  const colX = NAVE_W / 2 - 1.8;
+  const colGeo = new THREE.CylinderGeometry(0.5, 0.65, WALL_H, 14);
   colZ.forEach(z => {
     [-colX, colX].forEach(x => {
       const col = new THREE.Mesh(colGeo, stoneMat);
@@ -106,62 +120,74 @@ function buildCathedral() {
       scene.add(col);
     });
 
-    const archGeo = new THREE.TorusGeometry(NAVE_W / 2 - 1.2, 0.25, 8, 24, Math.PI);
+    const archGeo = new THREE.TorusGeometry(NAVE_W / 2 - 1.8, 0.35, 10, 32, Math.PI);
     const arch = new THREE.Mesh(archGeo, stoneMat);
     arch.position.set(0, WALL_H, z);
     arch.castShadow = true;
     scene.add(arch);
   });
+  // Soft ambient ceiling light to reveal the vault
+  const vaultLight = new THREE.PointLight(0x666688, 80, 50);
+  vaultLight.position.set(0, VAULT_H, 0);
+  scene.add(vaultLight);
 }
 
 function buildAltar() {
-  const platform = new THREE.Mesh(new THREE.BoxGeometry(6, 1.2, 3), stoneMat);
-  platform.position.set(0, 0.6, ALTAR_Z);
+  const platform = new THREE.Mesh(new THREE.BoxGeometry(9, 1.8, 4.5), stoneMat);
+  platform.position.set(0, 0.9, ALTAR_Z);
   platform.castShadow = true;
   platform.receiveShadow = true;
   scene.add(platform);
 
   for (let i = 1; i <= 2; i++) {
-    const step = new THREE.Mesh(new THREE.BoxGeometry(6 + i, 0.2, 1), stoneMat);
-    step.position.set(0, 0.1, ALTAR_Z + 1.5 + i * 0.6);
+    const step = new THREE.Mesh(new THREE.BoxGeometry(9 + i * 0.8, 0.3, 1.5), stoneMat);
+    step.position.set(0, 0.15, ALTAR_Z + 2.25 + i * 0.9);
     step.receiveShadow = true;
     scene.add(step);
   }
 
-  const canvas = document.createElement('canvas');
-  canvas.width = 1024;
-  canvas.height = 128;
-  const ctx = canvas.getContext('2d');
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.shadowColor = '#ff00aa';
-  ctx.shadowBlur = 30;
-  ctx.fillStyle = '#ff69b4';
-  ctx.font = 'bold 64px "Courier New", monospace';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('Accumulation = In - Out + Generation - Consumption', canvas.width / 2, canvas.height / 2);
-  const neonTex = new THREE.CanvasTexture(canvas);
+  // Neon sign mounted on the far wall above the altar
+  const neonCanvas = document.createElement('canvas');
+  neonCanvas.width = 4096;
+  neonCanvas.height = 260;
+  const nc = neonCanvas.getContext('2d');
+  nc.clearRect(0, 0, neonCanvas.width, neonCanvas.height);
+  // Dark backing for contrast
+  nc.fillStyle = 'rgba(10, 0, 10, 0.55)';
+  nc.fillRect(40, 20, neonCanvas.width - 80, neonCanvas.height - 40);
+  nc.strokeStyle = '#ff1493';
+  nc.lineWidth = 8;
+  nc.strokeRect(40, 20, neonCanvas.width - 80, neonCanvas.height - 40);
+  nc.shadowColor = '#ff00aa';
+  nc.shadowBlur = 50;
+  nc.fillStyle = '#ff69b4';
+  nc.font = 'bold 120px "Courier New", monospace';
+  nc.textAlign = 'center';
+  nc.textBaseline = 'middle';
+  nc.fillText('Accumulation = In - Out + Generation - Consumption', neonCanvas.width / 2, neonCanvas.height / 2);
+  const neonTex = new THREE.CanvasTexture(neonCanvas);
   neonTex.colorSpace = THREE.SRGBColorSpace;
 
-  const sign = new THREE.Mesh(
-    new THREE.PlaneGeometry(12, 1.6),
+  const neonSign = new THREE.Mesh(
+    new THREE.PlaneGeometry(18, 2.2),
     new THREE.MeshBasicMaterial({ map: neonTex, transparent: true, side: THREE.DoubleSide })
   );
-  sign.position.set(0, 10.5, ALTAR_Z - 0.5);
-  scene.add(sign);
+  neonSign.position.set(0, 10.5, ALTAR_Z + 1.0);
+  scene.add(neonSign);
 
-  const glow = new THREE.PointLight(0xff1493, 200, 20);
-  glow.position.set(0, 10.5, ALTAR_Z - 1);
+  // Pink neon glow on the wall behind the sign
+  const glow = new THREE.PointLight(0xff1493, 120, 22);
+  glow.position.set(0, 10.5, ALTAR_Z + 2);
   scene.add(glow);
 }
 
 const caseMeshes = [];
-const caseZ = [18, 10, 2, -6];
-const caseX = NAVE_W / 2 - 1.8;
+const caseZ = [26, 14, 2, -10];
+const caseX = NAVE_W / 2 - 2.7;
 const projectAssignment = [
-  { side: -1, z: 18, index: 0 },
-  { side: 1, z: 18, index: 1 },
-  { side: -1, z: 10, index: 2 },
+  { side: -1, z: 26, index: 0 },
+  { side: 1, z: 26, index: 1 },
+  { side: -1, z: 14, index: 2 },
 ];
 
 function buildDisplayCases(projects) {
@@ -182,51 +208,51 @@ function buildDisplayCases(projects) {
       group.position.set(x, 0, z);
       group.rotation.y = side === 1 ? -Math.PI / 2 : Math.PI / 2;
 
-      const pedestal = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.3, 1.0), woodMat);
-      pedestal.position.y = 0.65;
+      const pedestal = new THREE.Mesh(new THREE.BoxGeometry(2.7, 1.95, 1.5), woodMat);
+      pedestal.position.y = 0.975;
       pedestal.castShadow = true;
       pedestal.receiveShadow = true;
       group.add(pedestal);
 
-      const trim = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.1, 1.1), goldMat);
-      trim.position.y = 1.3;
+      const trim = new THREE.Mesh(new THREE.BoxGeometry(2.85, 0.15, 1.65), goldMat);
+      trim.position.y = 1.95;
       group.add(trim);
 
-      const glass = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.5, 0.85), glassMat);
-      glass.position.y = 2.2;
+      const glass = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.25, 1.3), glassMat);
+      glass.position.y = 3.0;
       glass.userData = { project };
       group.add(glass);
       caseMeshes.push(glass);
 
       if (project) {
         const orb = new THREE.Mesh(
-          new THREE.SphereGeometry(0.3, 16, 16),
+          new THREE.SphereGeometry(0.45, 16, 16),
           new THREE.MeshStandardMaterial({ color: 0xff4444, emissive: 0xff0000, emissiveIntensity: 1.5 })
         );
-        orb.position.y = 2.2;
+        orb.position.y = 3.0;
         group.add(orb);
 
-        const light = new THREE.PointLight(0xff4444, 15, 4);
-        light.position.y = 2.2;
+        const light = new THREE.PointLight(0xff4444, 25, 6);
+        light.position.y = 3.0;
         group.add(light);
       }
 
       const labelCanvas = document.createElement('canvas');
-      labelCanvas.width = 320; labelCanvas.height = 60;
+      labelCanvas.width = 420; labelCanvas.height = 80;
       const lctx = labelCanvas.getContext('2d');
-      lctx.fillStyle = '#1a0f0a'; lctx.fillRect(0, 0, 320, 60);
-      lctx.strokeStyle = project ? '#ff4444' : '#888'; lctx.lineWidth = 4; lctx.strokeRect(2, 2, 316, 56);
+      lctx.fillStyle = '#1a0f0a'; lctx.fillRect(0, 0, 420, 80);
+      lctx.strokeStyle = project ? '#ff4444' : '#888'; lctx.lineWidth = 4; lctx.strokeRect(2, 2, 416, 76);
       lctx.fillStyle = project ? '#ff4444' : '#888';
-      lctx.font = 'bold 22px "Courier New"';
+      lctx.font = 'bold 28px "Courier New"';
       lctx.textAlign = 'center'; lctx.textBaseline = 'middle';
-      lctx.fillText(project ? (project.display_title || project.name) : 'Reserved', 160, 30);
+      lctx.fillText(project ? (project.display_title || project.name) : 'Reserved', 210, 40);
       const labelTex = new THREE.CanvasTexture(labelCanvas);
       labelTex.colorSpace = THREE.SRGBColorSpace;
       const label = new THREE.Mesh(
-        new THREE.PlaneGeometry(1.5, 0.28),
+        new THREE.PlaneGeometry(2.2, 0.42),
         new THREE.MeshBasicMaterial({ map: labelTex })
       );
-      label.position.set(0, 0.85, 0.56);
+      label.position.set(0, 1.3, 0.84);
       group.add(label);
 
       scene.add(group);
@@ -249,42 +275,43 @@ const PORTRAITS = [
 
 function createPortrait(x, z, rotY, meta, frameMat, loader) {
   const group = new THREE.Group();
-  group.position.set(x, WALL_H / 2 + 0.3, z);
+  group.position.set(x, WALL_H / 2 + 0.6, z);
   group.rotation.y = rotY;
 
-  const fw = 1.4, fh = 1.8;
-  const back = new THREE.Mesh(new THREE.BoxGeometry(fw + 0.1, fh + 0.1, 0.08), frameMat);
+  // Portrait frames and nameplates — doubled in size
+  const fw = 4.0, fh = 5.2;
+  const back = new THREE.Mesh(new THREE.BoxGeometry(fw + 0.24, fh + 0.24, 0.1), frameMat);
   group.add(back);
 
   const tex = loader.load(meta.file);
   tex.colorSpace = THREE.SRGBColorSpace;
   const img = new THREE.Mesh(
-    new THREE.PlaneGeometry(fw - 0.15, fh - 0.15),
+    new THREE.PlaneGeometry(fw - 0.3, fh - 0.3),
     new THREE.MeshBasicMaterial({ map: tex })
   );
   img.position.z = 0.05;
   group.add(img);
 
   const canvas = document.createElement('canvas');
-  canvas.width = 320; canvas.height = 48;
+  canvas.width = 840; canvas.height = 128;
   const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#1a0f0a'; ctx.fillRect(0, 0, 320, 48);
-  ctx.strokeStyle = '#c5a059'; ctx.lineWidth = 3; ctx.strokeRect(2, 2, 316, 44);
+  ctx.fillStyle = '#1a0f0a'; ctx.fillRect(0, 0, 840, 128);
+  ctx.strokeStyle = '#c5a059'; ctx.lineWidth = 6; ctx.strokeRect(4, 4, 832, 120);
   ctx.fillStyle = '#c5a059';
-  ctx.font = 'bold 20px "Courier New"';
+  ctx.font = 'bold 52px "Courier New"';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(meta.name, 160, 24);
+  ctx.fillText(meta.name, 420, 64);
   const plateTex = new THREE.CanvasTexture(canvas);
   plateTex.colorSpace = THREE.SRGBColorSpace;
   const plate = new THREE.Mesh(
-    new THREE.PlaneGeometry(fw, 0.25),
+    new THREE.PlaneGeometry(fw, 0.7),
     new THREE.MeshBasicMaterial({ map: plateTex })
   );
-  plate.position.set(0, -fh / 2 - 0.2, 0.05);
+  plate.position.set(0, -fh / 2 - 0.5, 0.06);
   group.add(plate);
 
-  const spot = new THREE.SpotLight(0xffeebb, 30, 6, Math.PI / 4, 0.5, 1);
-  spot.position.set(0, 1.8, 0.4);
+  const spot = new THREE.SpotLight(0xffeebb, 50, 10, Math.PI / 4, 0.5, 1);
+  spot.position.set(0, 3.6, 0.8);
   spot.target = img;
   group.add(spot);
 
@@ -294,7 +321,7 @@ function createPortrait(x, z, rotY, meta, frameMat, loader) {
 async function buildPortraits() {
   const loader = new THREE.TextureLoader();
   const frameMat = new THREE.MeshStandardMaterial({ color: 0x5d4037, roughness: 0.5 });
-  const portraitZ = [22, 14, 6, -2, -10];
+  const portraitZ = [33, 21, 9, -3, -15];
   portraitZ.forEach((z, i) => {
     createPortrait(-NAVE_W / 2 + 0.05, z, Math.PI / 2, PORTRAITS[i], frameMat, loader);
     createPortrait(NAVE_W / 2 - 0.05, z, -Math.PI / 2, PORTRAITS[i + 5], frameMat, loader);
@@ -302,11 +329,14 @@ async function buildPortraits() {
 }
 
 function buildLighting() {
-  const ambient = new THREE.AmbientLight(0xffffff, 0.45);
+  const ambient = new THREE.AmbientLight(0xffffff, 0.55);
   scene.add(ambient);
 
-  const sun = new THREE.DirectionalLight(0xaaaaff, 1.2);
-  sun.position.set(10, 20, 10);
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x080820, 0.4);
+  scene.add(hemi);
+
+  const sun = new THREE.DirectionalLight(0xaaaaff, 0.6);
+  sun.position.set(30, 30, 20);
   sun.castShadow = true;
   sun.shadow.mapSize.width = 2048;
   sun.shadow.mapSize.height = 2048;
@@ -316,11 +346,9 @@ function buildLighting() {
   sun.shadow.camera.bottom = -10;
   scene.add(sun);
 
-  const altarLight = new THREE.SpotLight(0xffddaa, 150, 30, Math.PI / 4, 0.4, 1);
-  altarLight.position.set(0, 12, ALTAR_Z - 5);
-  altarLight.target.position.set(0, 1, ALTAR_Z);
+  const altarLight = new THREE.PointLight(0xffddaa, 60, 40);
+  altarLight.position.set(0, 10, ALTAR_Z + 5);
   scene.add(altarLight);
-  scene.add(altarLight.target);
 }
 
 const overlay = document.getElementById('overlay');

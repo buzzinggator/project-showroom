@@ -5,7 +5,7 @@ REPO = Path(__file__).resolve().parents[1]
 
 
 def test_sync_copies_html_files():
-    site = REPO / "site"
+    site = REPO / "docs"
     site.mkdir(exist_ok=True)
 
     projects = json.loads((REPO / "projects.json").read_text())["projects"]
@@ -22,11 +22,11 @@ def test_sync_copies_html_files():
     sync.SITE = site
     sync.sync()
 
-    assert (site / "projects.json").exists(), "missing projects.json in site"
+    assert (site / "projects.json").exists(), "missing projects.json in docs"
     for p in projects:
         assert (site / f"{p['id']}.html").exists(), f"missing {p['id']}.html"
     # Skeleton files should remain untouched
-    assert (site / "index.html").exists(), "site skeleton index.html was removed"
-    assert (site / "app.js").exists(), "site skeleton app.js was removed"
-    assert (site / "style.css").exists(), "site skeleton style.css was removed"
-    assert (site / "textures.js").exists(), "site skeleton textures.js was removed"
+    assert (site / "index.html").exists(), "docs skeleton index.html was removed"
+    assert (site / "app.js").exists(), "docs skeleton app.js was removed"
+    assert (site / "style.css").exists(), "docs skeleton style.css was removed"
+    assert (site / "textures.js").exists(), "docs skeleton textures.js was removed"

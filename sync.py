@@ -5,7 +5,7 @@ import shutil
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent
-SITE = REPO / "site"
+SITE = REPO / "docs"
 PROJECTS_JSON = REPO / "projects.json"
 
 

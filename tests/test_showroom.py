@@ -23,7 +23,7 @@ def wait_for_server(url, timeout=10):
 def server():
     proc = subprocess.Popen(
         ['python3', '-m', 'http.server', '8123'],
-        cwd=REPO / 'site',
+        cwd=REPO / 'docs',
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
     )

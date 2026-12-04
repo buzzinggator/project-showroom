@@ -33,7 +33,9 @@ export function brickTexture() {
   });
 }
 
-export function stoneTexture() {
+export function stoneTexture() { return brickTexture(); }
+
+export function cathedralStoneTexture() {
   return createTexture(512, 512, (ctx, w, h) => {
     ctx.fillStyle = '#4a4a52';
     ctx.fillRect(0, 0, w, h);
@@ -64,10 +66,10 @@ export function stoneTexture() {
 
 export function marbleTexture() {
   return createTexture(512, 512, (ctx, w, h) => {
-    ctx.fillStyle = '#15151a';
+    ctx.fillStyle = '#0a0a0e';
     ctx.fillRect(0, 0, w, h);
     for (let i = 0; i < 40; i++) {
-      ctx.strokeStyle = `rgba(210,210,220,${0.04 + Math.random() * 0.08})`;
+      ctx.strokeStyle = `rgba(180,180,190,${0.03 + Math.random() * 0.06})`;
       ctx.lineWidth = 1 + Math.random() * 3;
       ctx.beginPath();
       let x = Math.random() * w;
