@@ -13,9 +13,11 @@ Open http://localhost:8080.
 
 ## Add or update a project
 
-1. Edit `projects.json` to point `source` to the latest HTML file.
+1. Edit `projects.json` to point `source` to the latest HTML file or project directory.
 2. Run `python3 sync.py` to copy files into `docs/`.
 3. Commit and push. GitHub Pages redeploys automatically.
+
+For multi-file project sites (like Alternate History), set `source` to the directory containing `index.html`. You can optionally add `"exclude": ["filename"]` to skip large generated files that the HTML doesn't need.
 
 ## Tests
 
