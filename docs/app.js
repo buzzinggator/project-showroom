@@ -187,14 +187,14 @@ function buildCathedral() {
         triforium.receiveShadow = true;
         scene.add(triforium);
 
-        // Upper clerestory window
-        const winW = Math.min(3.0, bayLen * 0.5);
-        const winH = (VAULT_H - WALL_H) * 0.55;
-        const winY = WALL_H + (VAULT_H - WALL_H) * 0.45;
-        const win = new THREE.Mesh(new THREE.PlaneGeometry(winW, winH), windowMat);
-        win.position.set(sideIdx === 0 ? innerX + 0.1 : -innerX - 0.1, winY, zMid);
-        win.rotation.y = sideIdx === 0 ? -Math.PI / 2 : Math.PI / 2;
-        scene.add(win);
+        // Upper clerestory wall (solid stone, portraits mount here)
+        const clerestoryH = (VAULT_H - WALL_H) * 0.55;
+        const clerestoryY = WALL_H + (VAULT_H - WALL_H) * 0.45;
+        const clerestoryWall = new THREE.Mesh(new THREE.PlaneGeometry(bayLen - 0.5, clerestoryH), stoneMat);
+        clerestoryWall.position.set(sideIdx === 0 ? innerX + 0.05 : -innerX - 0.05, clerestoryY, zMid);
+        clerestoryWall.rotation.y = sideIdx === 0 ? -Math.PI / 2 : Math.PI / 2;
+        clerestoryWall.receiveShadow = true;
+        scene.add(clerestoryWall);
       });
     }
   }
@@ -495,14 +495,14 @@ function createPortrait(x, y, z, rotY, meta, frameMat, loader, scale = 1) {
 async function buildPortraits() {
   const loader = new THREE.TextureLoader();
   const frameMat = new THREE.MeshStandardMaterial({ color: 0x5d4037, roughness: 0.5 });
-  // Place large portraits directly on the solid side-aisle walls.
+  // Mount large portraits on the inner wall panels between/above the curio cases.
   const portraitZ = [33, 21, 9, -3, -15];
-  const portraitY = 9.6;
-  const portraitScale = 0.82;
-  const outerX = NAVE_W / 2 + 8;
+  const portraitY = 20.0;
+  const innerX = NAVE_W / 2 - 0.6;
+  const portraitScale = 0.72;
   portraitZ.forEach((z, i) => {
-    createPortrait(-outerX + 0.1, portraitY, z, Math.PI / 2, PORTRAITS[i], frameMat, loader, portraitScale);
-    createPortrait(outerX - 0.1, portraitY, z, -Math.PI / 2, PORTRAITS[i + 5], frameMat, loader, portraitScale);
+    createPortrait(-innerX + 0.12, portraitY, z, Math.PI / 2, PORTRAITS[i], frameMat, loader, portraitScale);
+    createPortrait(innerX - 0.12, portraitY, z, -Math.PI / 2, PORTRAITS[i + 5], frameMat, loader, portraitScale);
   });
 }
 
