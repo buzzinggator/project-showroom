@@ -33,6 +33,65 @@ export function brickTexture() {
   });
 }
 
+export function stoneTexture() {
+  return createTexture(512, 512, (ctx, w, h) => {
+    ctx.fillStyle = '#4a4a52';
+    ctx.fillRect(0, 0, w, h);
+    const rows = 8, cols = 4, bh = h / rows, bw = w / cols;
+    for (let y = 0; y < rows; y++) {
+      const offset = (y % 2) * (bw / 2);
+      for (let x = -1; x < cols + 1; x++) {
+        const shade = 45 + Math.random() * 25;
+        ctx.fillStyle = `hsl(220, 6%, ${shade}%)`;
+        ctx.fillRect(x * bw + offset + 3, y * bh + 3, bw - 6, bh - 6);
+      }
+    }
+    ctx.strokeStyle = '#222';
+    ctx.lineWidth = 4;
+    for (let y = 0; y < rows; y++) {
+      const offset = (y % 2) * (bw / 2);
+      for (let x = -1; x < cols + 1; x++) {
+        ctx.strokeRect(x * bw + offset, y * bh, bw, bh);
+      }
+    }
+    // speckle
+    for (let i = 0; i < 300; i++) {
+      ctx.fillStyle = `rgba(0,0,0,${0.1 + Math.random() * 0.2})`;
+      ctx.fillRect(Math.random() * w, Math.random() * h, 2, 2);
+    }
+  });
+}
+
+export function marbleTexture() {
+  return createTexture(512, 512, (ctx, w, h) => {
+    ctx.fillStyle = '#15151a';
+    ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < 40; i++) {
+      ctx.strokeStyle = `rgba(210,210,220,${0.04 + Math.random() * 0.08})`;
+      ctx.lineWidth = 1 + Math.random() * 3;
+      ctx.beginPath();
+      let x = Math.random() * w;
+      let y = Math.random() * h;
+      ctx.moveTo(x, y);
+      for (let j = 0; j < 5; j++) {
+        x += (Math.random() - 0.5) * 160;
+        y += (Math.random() - 0.5) * 160;
+        ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+    // tile grout
+    ctx.strokeStyle = '#0a0a0a';
+    ctx.lineWidth = 2;
+    const tiles = 8, ts = w / tiles;
+    for (let y = 0; y <= tiles; y++) {
+      for (let x = 0; x <= tiles; x++) {
+        ctx.strokeRect(x * ts, y * ts, ts, ts);
+      }
+    }
+  });
+}
+
 export function floorTexture() {
   return createTexture(256, 256, (ctx, w, h) => {
     ctx.fillStyle = '#2a2a2a';

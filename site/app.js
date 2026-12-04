@@ -1,13 +1,14 @@
 import * as THREE from 'three';
 import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
-import { brickTexture, floorTexture, glassTexture } from './textures.js';
+import { stoneTexture, marbleTexture, glassTexture } from './textures.js';
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x111111);
-scene.fog = new THREE.Fog(0x111111, 5, 25);
+scene.background = new THREE.Color(0x050508);
+scene.fog = new THREE.Fog(0x050508, 4, 55);
 
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 100);
-camera.position.set(0, 1.7, 6);
+camera.position.set(0, 1.7, 21);
+camera.lookAt(0, 1.7, -21);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
@@ -17,9 +18,8 @@ document.body.appendChild(renderer.domElement);
 let overlayOpen = false;
 const controls = new PointerLockControls(camera, document.body);
 const blocker = document.getElementById('blocker');
-const instructions = document.getElementById('instructions');
-
 const statusMsg = document.getElementById('status-msg');
+const instructions = document.getElementById('instructions');
 
 function updatePointerLockUI() {
   const locked = document.pointerLockElement === document.body;
@@ -31,59 +31,298 @@ function updatePointerLockUI() {
     statusMsg.textContent = 'Click anywhere to resume';
   }
 }
-
 document.addEventListener('pointerlockchange', updatePointerLockUI);
-
-document.body.addEventListener('click', (e) => {
-  // Ignore clicks inside overlay
-  if (overlayOpen) return;
-  if (document.pointerLockElement !== document.body) {
+document.body.addEventListener('click', () => {
+  if (!overlayOpen && document.pointerLockElement !== document.body) {
     document.body.requestPointerLock();
   }
 });
 
-// Fallback: if something else grabs pointer lock (like an iframe), release it when overlay closes is handled by pointerlockchange.
-
-// Movement
 const keys = { w: false, a: false, s: false, d: false };
 document.addEventListener('keydown', (e) => { if (keys.hasOwnProperty(e.key.toLowerCase())) keys[e.key.toLowerCase()] = true; });
 document.addEventListener('keyup', (e) => { if (keys.hasOwnProperty(e.key.toLowerCase())) keys[e.key.toLowerCase()] = false; });
 
-// Room
-const roomW = 16, roomH = 4, roomD = 12;
-const wallMat = new THREE.MeshStandardMaterial({ map: brickTexture(), roughness: 0.8 });
-const floorMat = new THREE.MeshStandardMaterial({ map: floorTexture(), roughness: 0.6 });
-const ceilingMat = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.9 });
+const NAVE_W = 14;
+const NAVE_L = 48;
+const WALL_H = 8;
+const VAULT_H = 13.5;
+const SPAWN_Z = 21;
+const ALTAR_Z = -21;
+const BOUNDS = { x: NAVE_W / 2 - 0.6, z: NAVE_L / 2 - 0.6 };
 
-function makePlane(w, h, mat, pos, rot) {
-  const geo = new THREE.PlaneGeometry(w, h);
-  const mesh = new THREE.Mesh(geo, mat);
-  mesh.position.copy(pos);
-  mesh.rotation.set(rot.x, rot.y, rot.z);
-  mesh.receiveShadow = true;
-  scene.add(mesh);
-  return mesh;
+const stoneMat = new THREE.MeshStandardMaterial({ map: stoneTexture(), roughness: 0.9 });
+const marbleMat = new THREE.MeshStandardMaterial({ map: marbleTexture(), roughness: 0.4, metalness: 0.15 });
+const ceilingMat = new THREE.MeshStandardMaterial({ color: 0x1a1a20, roughness: 0.9, side: THREE.DoubleSide });
+
+function buildCathedral() {
+  const floorGeo = new THREE.PlaneGeometry(NAVE_W, NAVE_L);
+  const floor = new THREE.Mesh(floorGeo, marbleMat);
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  scene.add(floor);
+
+  const wallGeo = new THREE.PlaneGeometry(NAVE_L, WALL_H);
+  const leftWall = new THREE.Mesh(wallGeo, stoneMat);
+  leftWall.position.set(-NAVE_W / 2, WALL_H / 2, 0);
+  leftWall.rotation.y = Math.PI / 2;
+  leftWall.receiveShadow = true;
+  scene.add(leftWall);
+
+  const rightWall = new THREE.Mesh(wallGeo, stoneMat);
+  rightWall.position.set(NAVE_W / 2, WALL_H / 2, 0);
+  rightWall.rotation.y = -Math.PI / 2;
+  rightWall.receiveShadow = true;
+  scene.add(rightWall);
+
+  const endGeo = new THREE.PlaneGeometry(NAVE_W, WALL_H);
+  const farWall = new THREE.Mesh(endGeo, stoneMat);
+  farWall.position.set(0, WALL_H / 2, -NAVE_L / 2);
+  farWall.receiveShadow = true;
+  scene.add(farWall);
+
+  const nearWall = new THREE.Mesh(endGeo, stoneMat);
+  nearWall.position.set(0, WALL_H / 2, NAVE_L / 2);
+  nearWall.rotation.y = Math.PI;
+  nearWall.receiveShadow = true;
+  scene.add(nearWall);
+
+  // Barrel vault
+  const vaultGeo = new THREE.CylinderGeometry(NAVE_W / 2, NAVE_W / 2, NAVE_L, 24, 1, true, 0, Math.PI);
+  const vault = new THREE.Mesh(vaultGeo, ceilingMat);
+  vault.rotation.x = Math.PI / 2;
+  vault.position.set(0, VAULT_H, 0);
+  scene.add(vault);
+
+  // Columns and transverse arches
+  const colZ = [20, 12, 4, -4, -12, -20];
+  const colX = NAVE_W / 2 - 1.2;
+  const colGeo = new THREE.CylinderGeometry(0.35, 0.45, WALL_H, 12);
+  colZ.forEach(z => {
+    [-colX, colX].forEach(x => {
+      const col = new THREE.Mesh(colGeo, stoneMat);
+      col.position.set(x, WALL_H / 2, z);
+      col.castShadow = true;
+      col.receiveShadow = true;
+      scene.add(col);
+    });
+
+    const archGeo = new THREE.TorusGeometry(NAVE_W / 2 - 1.2, 0.25, 8, 24, Math.PI);
+    const arch = new THREE.Mesh(archGeo, stoneMat);
+    arch.position.set(0, WALL_H, z);
+    arch.castShadow = true;
+    scene.add(arch);
+  });
 }
 
-makePlane(roomW, roomD, floorMat, new THREE.Vector3(0, 0, 0), { x: -Math.PI / 2, y: 0, z: 0 });
-makePlane(roomW, roomD, ceilingMat, new THREE.Vector3(0, roomH, 0), { x: Math.PI / 2, y: 0, z: 0 });
-makePlane(roomW, roomH, wallMat, new THREE.Vector3(0, roomH / 2, -roomD / 2), { x: 0, y: 0, z: 0 });
-makePlane(roomW, roomH, wallMat, new THREE.Vector3(0, roomH / 2, roomD / 2), { x: 0, y: Math.PI, z: 0 });
-makePlane(roomD, roomH, wallMat, new THREE.Vector3(-roomW / 2, roomH / 2, 0), { x: 0, y: Math.PI / 2, z: 0 });
-makePlane(roomD, roomH, wallMat, new THREE.Vector3(roomW / 2, roomH / 2, 0), { x: 0, y: -Math.PI / 2, z: 0 });
+function buildAltar() {
+  const platform = new THREE.Mesh(new THREE.BoxGeometry(6, 1.2, 3), stoneMat);
+  platform.position.set(0, 0.6, ALTAR_Z);
+  platform.castShadow = true;
+  platform.receiveShadow = true;
+  scene.add(platform);
 
-// Lighting
-const ambient = new THREE.AmbientLight(0xffffff, 0.4);
-scene.add(ambient);
-const spot = new THREE.SpotLight(0xffaa88, 200);
-spot.position.set(0, roomH - 0.5, 0);
-spot.angle = Math.PI / 3;
-spot.penumbra = 0.5;
-spot.castShadow = true;
-scene.add(spot);
+  for (let i = 1; i <= 2; i++) {
+    const step = new THREE.Mesh(new THREE.BoxGeometry(6 + i, 0.2, 1), stoneMat);
+    step.position.set(0, 0.1, ALTAR_Z + 1.5 + i * 0.6);
+    step.receiveShadow = true;
+    scene.add(step);
+  }
 
-// Load projects and build display cases
-const projects = [];
+  const canvas = document.createElement('canvas');
+  canvas.width = 1024;
+  canvas.height = 128;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.shadowColor = '#ff00aa';
+  ctx.shadowBlur = 30;
+  ctx.fillStyle = '#ff69b4';
+  ctx.font = 'bold 64px "Courier New", monospace';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('Accumulation = In - Out + Generation - Consumption', canvas.width / 2, canvas.height / 2);
+  const neonTex = new THREE.CanvasTexture(canvas);
+  neonTex.colorSpace = THREE.SRGBColorSpace;
+
+  const sign = new THREE.Mesh(
+    new THREE.PlaneGeometry(12, 1.6),
+    new THREE.MeshBasicMaterial({ map: neonTex, transparent: true, side: THREE.DoubleSide })
+  );
+  sign.position.set(0, 10.5, ALTAR_Z - 0.5);
+  scene.add(sign);
+
+  const glow = new THREE.PointLight(0xff1493, 200, 20);
+  glow.position.set(0, 10.5, ALTAR_Z - 1);
+  scene.add(glow);
+}
+
+const caseMeshes = [];
+const caseZ = [18, 10, 2, -6];
+const caseX = NAVE_W / 2 - 1.8;
+const projectAssignment = [
+  { side: -1, z: 18, index: 0 },
+  { side: 1, z: 18, index: 1 },
+  { side: -1, z: 10, index: 2 },
+];
+
+function buildDisplayCases(projects) {
+  const glassMat = new THREE.MeshStandardMaterial({
+    map: glassTexture(), transparent: true, opacity: 0.25, roughness: 0.1, metalness: 0.1, side: THREE.DoubleSide
+  });
+  const woodMat = new THREE.MeshStandardMaterial({ color: 0x3e2723, roughness: 0.5 });
+  const goldMat = new THREE.MeshStandardMaterial({ color: 0xffd700, roughness: 0.3, metalness: 0.6 });
+
+  const assignments = new Map();
+  projectAssignment.forEach(a => assignments.set(`${a.side},${a.z}`, projects[a.index]));
+
+  caseZ.forEach(z => {
+    [-1, 1].forEach(side => {
+      const x = side * caseX;
+      const project = assignments.get(`${side},${z}`);
+      const group = new THREE.Group();
+      group.position.set(x, 0, z);
+      group.rotation.y = side === 1 ? -Math.PI / 2 : Math.PI / 2;
+
+      const pedestal = new THREE.Mesh(new THREE.BoxGeometry(1.8, 1.3, 1.0), woodMat);
+      pedestal.position.y = 0.65;
+      pedestal.castShadow = true;
+      pedestal.receiveShadow = true;
+      group.add(pedestal);
+
+      const trim = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.1, 1.1), goldMat);
+      trim.position.y = 1.3;
+      group.add(trim);
+
+      const glass = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.5, 0.85), glassMat);
+      glass.position.y = 2.2;
+      glass.userData = { project };
+      group.add(glass);
+      caseMeshes.push(glass);
+
+      if (project) {
+        const orb = new THREE.Mesh(
+          new THREE.SphereGeometry(0.3, 16, 16),
+          new THREE.MeshStandardMaterial({ color: 0xff4444, emissive: 0xff0000, emissiveIntensity: 1.5 })
+        );
+        orb.position.y = 2.2;
+        group.add(orb);
+
+        const light = new THREE.PointLight(0xff4444, 15, 4);
+        light.position.y = 2.2;
+        group.add(light);
+      }
+
+      const labelCanvas = document.createElement('canvas');
+      labelCanvas.width = 320; labelCanvas.height = 60;
+      const lctx = labelCanvas.getContext('2d');
+      lctx.fillStyle = '#1a0f0a'; lctx.fillRect(0, 0, 320, 60);
+      lctx.strokeStyle = project ? '#ff4444' : '#888'; lctx.lineWidth = 4; lctx.strokeRect(2, 2, 316, 56);
+      lctx.fillStyle = project ? '#ff4444' : '#888';
+      lctx.font = 'bold 22px "Courier New"';
+      lctx.textAlign = 'center'; lctx.textBaseline = 'middle';
+      lctx.fillText(project ? (project.display_title || project.name) : 'Reserved', 160, 30);
+      const labelTex = new THREE.CanvasTexture(labelCanvas);
+      labelTex.colorSpace = THREE.SRGBColorSpace;
+      const label = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.5, 0.28),
+        new THREE.MeshBasicMaterial({ map: labelTex })
+      );
+      label.position.set(0, 0.85, 0.56);
+      group.add(label);
+
+      scene.add(group);
+    });
+  });
+}
+
+const PORTRAITS = [
+  { name: 'Irving Langmuir', file: 'portraits/Langmuir.jpg' },
+  { name: 'Daniel Bernoulli', file: 'portraits/Daniel Bernoulli by Grooth.jpg' },
+  { name: 'John Nash', file: 'portraits/John f nash 20061102 2.jpg' },
+  { name: 'Robert Moog', file: 'portraits/Bob Moog3.jpg' },
+  { name: 'Lord Kelvin', file: 'portraits/Portrait of Lord Kelvin.jpg' },
+  { name: 'Alan Turing', file: 'portraits/Alan Turing (1951) (crop).jpg' },
+  { name: 'Gottfried Leibniz', file: 'portraits/Gottfried Wilhelm Leibniz c1700.jpg' },
+  { name: 'Philip K. Dick', file: 'portraits/Philip K Dick in early 1960s (photo by Arthur Knight).jpg' },
+  { name: 'John von Neumann', file: 'portraits/John von Neumann in New Mexico.jpg' },
+  { name: 'Isaac Newton', file: 'portraits/Portrait of Sir Isaac Newton, 1689.jpg' },
+];
+
+function createPortrait(x, z, rotY, meta, frameMat, loader) {
+  const group = new THREE.Group();
+  group.position.set(x, WALL_H / 2 + 0.3, z);
+  group.rotation.y = rotY;
+
+  const fw = 1.4, fh = 1.8;
+  const back = new THREE.Mesh(new THREE.BoxGeometry(fw + 0.1, fh + 0.1, 0.08), frameMat);
+  group.add(back);
+
+  const tex = loader.load(meta.file);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const img = new THREE.Mesh(
+    new THREE.PlaneGeometry(fw - 0.15, fh - 0.15),
+    new THREE.MeshBasicMaterial({ map: tex })
+  );
+  img.position.z = 0.05;
+  group.add(img);
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 320; canvas.height = 48;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#1a0f0a'; ctx.fillRect(0, 0, 320, 48);
+  ctx.strokeStyle = '#c5a059'; ctx.lineWidth = 3; ctx.strokeRect(2, 2, 316, 44);
+  ctx.fillStyle = '#c5a059';
+  ctx.font = 'bold 20px "Courier New"';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(meta.name, 160, 24);
+  const plateTex = new THREE.CanvasTexture(canvas);
+  plateTex.colorSpace = THREE.SRGBColorSpace;
+  const plate = new THREE.Mesh(
+    new THREE.PlaneGeometry(fw, 0.25),
+    new THREE.MeshBasicMaterial({ map: plateTex })
+  );
+  plate.position.set(0, -fh / 2 - 0.2, 0.05);
+  group.add(plate);
+
+  const spot = new THREE.SpotLight(0xffeebb, 30, 6, Math.PI / 4, 0.5, 1);
+  spot.position.set(0, 1.8, 0.4);
+  spot.target = img;
+  group.add(spot);
+
+  scene.add(group);
+}
+
+async function buildPortraits() {
+  const loader = new THREE.TextureLoader();
+  const frameMat = new THREE.MeshStandardMaterial({ color: 0x5d4037, roughness: 0.5 });
+  const portraitZ = [22, 14, 6, -2, -10];
+  portraitZ.forEach((z, i) => {
+    createPortrait(-NAVE_W / 2 + 0.05, z, Math.PI / 2, PORTRAITS[i], frameMat, loader);
+    createPortrait(NAVE_W / 2 - 0.05, z, -Math.PI / 2, PORTRAITS[i + 5], frameMat, loader);
+  });
+}
+
+function buildLighting() {
+  const ambient = new THREE.AmbientLight(0xffffff, 0.45);
+  scene.add(ambient);
+
+  const sun = new THREE.DirectionalLight(0xaaaaff, 1.2);
+  sun.position.set(10, 20, 10);
+  sun.castShadow = true;
+  sun.shadow.mapSize.width = 2048;
+  sun.shadow.mapSize.height = 2048;
+  sun.shadow.camera.left = -20;
+  sun.shadow.camera.right = 20;
+  sun.shadow.camera.top = 30;
+  sun.shadow.camera.bottom = -10;
+  scene.add(sun);
+
+  const altarLight = new THREE.SpotLight(0xffddaa, 150, 30, Math.PI / 4, 0.4, 1);
+  altarLight.position.set(0, 12, ALTAR_Z - 5);
+  altarLight.target.position.set(0, 1, ALTAR_Z);
+  scene.add(altarLight);
+  scene.add(altarLight.target);
+}
+
 const overlay = document.getElementById('overlay');
 const overlayFrame = document.getElementById('overlay-frame');
 const overlayTitle = document.getElementById('overlay-title');
@@ -96,7 +335,7 @@ function closeOverlay() {
   window.focus();
   document.body.focus();
   setTimeout(() => {
-    document.body.requestPointerLock();
+    if (!overlayOpen) document.body.requestPointerLock();
   }, 50);
 }
 overlayClose.addEventListener('click', (e) => {
@@ -113,73 +352,6 @@ function openProject(project) {
   overlayOpen = true;
 }
 
-async function loadProjects() {
-  const res = await fetch('projects.json');
-  const data = await res.json();
-  const positions = [
-    { x: -4, z: -2 },
-    { x: 0, z: -2 },
-    { x: 4, z: -2 }
-  ];
-  data.projects.forEach((p, i) => {
-    const pos = positions[i] || { x: 0, z: 0 };
-    projects.push(createDisplayCase(p, pos.x, pos.z));
-  });
-}
-
-function createDisplayCase(project, x, z) {
-  const group = new THREE.Group();
-  group.position.set(x, 0, z);
-
-  // Podium
-  const podiumGeo = new THREE.BoxGeometry(2, 1.1, 1.4);
-  const podiumMat = new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.5 });
-  const podium = new THREE.Mesh(podiumGeo, podiumMat);
-  podium.position.y = 0.55;
-  podium.castShadow = true;
-  podium.receiveShadow = true;
-  group.add(podium);
-
-  // Glass case
-  const glassGeo = new THREE.BoxGeometry(1.8, 1.4, 1.2);
-  const glassMat = new THREE.MeshStandardMaterial({
-    map: glassTexture(), transparent: true, opacity: 0.25, roughness: 0.1, metalness: 0.1
-  });
-  const glass = new THREE.Mesh(glassGeo, glassMat);
-  glass.position.y = 1.8;
-  glass.userData = { project };
-  group.add(glass);
-
-  // Glowing orb placeholder
-  const orb = new THREE.Mesh(
-    new THREE.SphereGeometry(0.35, 16, 16),
-    new THREE.MeshStandardMaterial({ color: 0xff4444, emissive: 0xaa0000, emissiveIntensity: 1 })
-  );
-  orb.position.y = 1.8;
-  group.add(orb);
-
-  // Label plate
-  const labelGeo = new THREE.PlaneGeometry(1.6, 0.3);
-  const canvas = document.createElement('canvas');
-  canvas.width = 320; canvas.height = 60;
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 320, 60);
-  ctx.strokeStyle = '#ff4444'; ctx.lineWidth = 4; ctx.strokeRect(2, 2, 316, 56);
-  ctx.fillStyle = '#ff4444'; ctx.font = 'bold 24px Courier New';
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(project.display_title || project.name, 160, 30);
-  const labelTex = new THREE.CanvasTexture(canvas);
-  labelTex.colorSpace = THREE.SRGBColorSpace;
-  const labelMat = new THREE.MeshBasicMaterial({ map: labelTex });
-  const label = new THREE.Mesh(labelGeo, labelMat);
-  label.position.set(0, 0.8, 0.71);
-  group.add(label);
-
-  scene.add(group);
-  return glass;
-}
-
-// Raycasting for clicks
 document.addEventListener('mousedown', (event) => {
   if (document.pointerLockElement !== document.body || overlayOpen) return;
   const mouse = new THREE.Vector2();
@@ -187,7 +359,7 @@ document.addEventListener('mousedown', (event) => {
   mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
   const raycaster = new THREE.Raycaster();
   raycaster.setFromCamera(mouse, camera);
-  const intersects = raycaster.intersectObjects(projects);
+  const intersects = raycaster.intersectObjects(caseMeshes);
   if (intersects.length > 0) {
     const hit = intersects[0].object;
     if (hit.userData.project) {
@@ -198,8 +370,6 @@ document.addEventListener('mousedown', (event) => {
   }
 });
 
-// Collision bounds (keep inside room)
-const bounds = { x: roomW / 2 - 0.5, z: roomD / 2 - 0.5 };
 const velocity = new THREE.Vector3();
 const direction = new THREE.Vector3();
 const clock = new THREE.Clock();
@@ -220,9 +390,8 @@ function animate() {
     controls.moveRight(-velocity.x * delta);
     controls.moveForward(-velocity.z * delta);
 
-    // Clamp
-    camera.position.x = Math.max(-bounds.x, Math.min(bounds.x, camera.position.x));
-    camera.position.z = Math.max(-bounds.z, Math.min(bounds.z, camera.position.z));
+    camera.position.x = Math.max(-BOUNDS.x, Math.min(BOUNDS.x, camera.position.x));
+    camera.position.z = Math.max(-BOUNDS.z, Math.min(BOUNDS.z, camera.position.z));
   }
 
   renderer.render(scene, camera);
@@ -234,9 +403,20 @@ window.addEventListener('resize', () => {
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 
-loadProjects().then(() => {
+async function init() {
+  buildCathedral();
+  buildAltar();
+  buildLighting();
+  await buildPortraits();
+
+  const res = await fetch('projects.json');
+  const data = await res.json();
+  buildDisplayCases(data.projects);
+
   animate();
-}).catch(err => {
-  console.error('Failed to load projects:', err);
-  instructions.innerHTML += `<p style="color:#f44">Error loading projects: ${err.message}</p>`;
+}
+
+init().catch(err => {
+  console.error('Failed to init trophy room:', err);
+  instructions.innerHTML += `<p style="color:#f44">Error loading room: ${err.message}</p>`;
 });

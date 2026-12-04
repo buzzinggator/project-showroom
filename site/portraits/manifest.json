@@ -1,0 +1,82 @@
+{
+  "Alan Turing (1951) (crop).jpg": {
+    "name": "Alan Turing",
+    "license": "PD",
+    "source": "https://commons.wikimedia.org/wiki/File:Alan_Turing_(1951)_(crop).jpg",
+    "local": "portraits/Alan Turing (1951) (crop).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/66/Alan_Turing_%281951%29_%28crop%29.jpg",
+    "size": 52831
+  },
+  "Bob Moog3.jpg": {
+    "name": "Robert Moog",
+    "license": "PD",
+    "source": "https://commons.wikimedia.org/wiki/File:Bob_Moog3.jpg",
+    "local": "portraits/Bob Moog3.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Bob_Moog3.jpg",
+    "size": 74992
+  },
+  "Daniel Bernoulli by Grooth.jpg": {
+    "name": "Daniel Bernoulli",
+    "license": "PD",
+    "source": "https://commons.wikimedia.org/wiki/File:Daniel_Bernoulli_by_Grooth.jpg",
+    "local": "portraits/Daniel Bernoulli by Grooth.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Daniel_Bernoulli_by_Grooth.jpg",
+    "size": 50315
+  },
+  "Gottfried Wilhelm Leibniz c1700.jpg": {
+    "name": "Gottfried Leibniz",
+    "license": "PD",
+    "source": "https://commons.wikimedia.org/wiki/File:Gottfried_Wilhelm_Leibniz_c1700.jpg",
+    "local": "portraits/Gottfried Wilhelm Leibniz c1700.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Gottfried_Wilhelm_Leibniz_c1700.jpg",
+    "size": 69488
+  },
+  "John f nash 20061102 2.jpg": {
+    "name": "John Nash",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:John_f_nash_20061102_2.jpg",
+    "local": "portraits/John f nash 20061102 2.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/b/b4/John_f_nash_20061102_2.jpg",
+    "size": 35039
+  },
+  "John von Neumann in New Mexico.jpg": {
+    "name": "John von Neumann",
+    "license": "PD/USGov",
+    "source": "https://commons.wikimedia.org/wiki/File:John_von_Neumann_in_New_Mexico.jpg",
+    "local": "portraits/John von Neumann in New Mexico.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/John_von_Neumann_in_New_Mexico.jpg",
+    "size": 175602
+  },
+  "Langmuir.jpg": {
+    "name": "Irving Langmuir",
+    "license": "PD",
+    "source": "https://commons.wikimedia.org/wiki/File:Langmuir.jpg",
+    "local": "portraits/Langmuir.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Langmuir.jpg",
+    "size": 61458
+  },
+  "Philip K Dick in early 1960s (photo by Arthur Knight).jpg": {
+    "name": "Philip K. Dick",
+    "license": "PD",
+    "source": "https://commons.wikimedia.org/wiki/File:Philip_K_Dick_in_early_1960s_(photo_by_Arthur_Knight).jpg",
+    "local": "portraits/Philip K Dick in early 1960s (photo by Arthur Knight).jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Philip_K_Dick_in_early_1960s_%28photo_by_Arthur_Knight%29.jpg",
+    "size": 122045
+  },
+  "Portrait of Lord Kelvin.jpg": {
+    "name": "Lord Kelvin",
+    "license": "PD",
+    "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Lord_Kelvin.jpg",
+    "local": "portraits/Portrait of Lord Kelvin.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/6/60/Portrait_of_Lord_Kelvin.jpg",
+    "size": 82196
+  },
+  "Portrait of Sir Isaac Newton, 1689.jpg": {
+    "name": "Isaac Newton",
+    "license": "PD",
+    "source": "https://commons.wikimedia.org/wiki/File:Portrait_of_Sir_Isaac_Newton,_1689.jpg",
+    "local": "portraits/Portrait of Sir Isaac Newton, 1689.jpg",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Portrait_of_Sir_Isaac_Newton%2C_1689.jpg",
+    "size": 57806
+  }
+}
