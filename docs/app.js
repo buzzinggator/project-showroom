@@ -2,20 +2,28 @@ import * as THREE from 'three';
 import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
 import { cathedralStoneTexture, marbleTexture, glassTexture } from './textures.js';
 
-const NAVE_W = 24;
-const NAVE_L = 72;
-const WALL_H = 36;
-const VAULT_H = 60;
-const SPAWN_Z = 32;
-const ALTAR_Z = -32;
+// ── Notre-Dame-inspired five-aisle Gothic nave ──
+const NAVE_W = 14;              // central nave clear width
+const INNER_AISLE_W = 6;      // inner side-aisle width
+const OUTER_AISLE_W = 5;      // outer side-aisle width
+const NAVE_L = 80;            // total length
+const ARCADE_H = 14;          // arcade arch springing
+const TRIFORIUM_H = 5;        // triforium wall band
+const CLERESTORY_H = 6;       // clerestory window band
+const VAULT_SPRING = ARCADE_H + TRIFORIUM_H + CLERESTORY_H;
+const VAULT_H = VAULT_SPRING + NAVE_W / 2; // rib vault crown
+const SPAWN_Z = 34;
+const ALTAR_Z = -34;
 const EYE_HEIGHT = 3.0;
-const PIER_X = NAVE_W / 2 - 0.6;
-const BOUNDS = { x: PIER_X - 0.6, z: NAVE_L / 2 - 0.9 };
+const INNER_X = NAVE_W / 2;                       // arcade pier line
+const MID_AISLE_X = NAVE_W / 2 + INNER_AISLE_W;   // inner/outer aisle wall
+const OUTER_X = MID_AISLE_X + OUTER_AISLE_W;        // outer buttress pier line
+const BOUNDS = { x: OUTER_X - 1.0, z: NAVE_L / 2 - 1.0 };
 
 const scene = new THREE.Scene();
 window.scene = scene;
-scene.background = new THREE.Color(0x101015);
-scene.fog = new THREE.Fog(0x101015, 35, 220);
+scene.background = new THREE.Color(0x0a0a0f);
+scene.fog = new THREE.Fog(0x0a0a0f, 35, 160);
 
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 250);
 window.camera = camera;
@@ -29,7 +37,7 @@ renderer.setPixelRatio(1);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 0.9;
+renderer.toneMappingExposure = 1.15;
 document.body.appendChild(renderer.domElement);
 
 let overlayOpen = false;
@@ -60,32 +68,28 @@ const keys = { w: false, a: false, s: false, d: false };
 document.addEventListener('keydown', (e) => { if (keys.hasOwnProperty(e.key.toLowerCase())) keys[e.key.toLowerCase()] = true; });
 document.addEventListener('keyup', (e) => { if (keys.hasOwnProperty(e.key.toLowerCase())) keys[e.key.toLowerCase()] = false; });
 
-const stoneMat = new THREE.MeshStandardMaterial({ map: cathedralStoneTexture(), roughness: 0.85 });
-stoneMat.map.repeat.set(2, 3);
+const stoneMat = new THREE.MeshStandardMaterial({ map: cathedralStoneTexture(), roughness: 0.9 });
+stoneMat.map.repeat.set(3, 4);
 const marbleMat = new THREE.MeshStandardMaterial({ map: marbleTexture(), roughness: 0.4, metalness: 0.1 });
-marbleMat.map.repeat.set(4, 12);
-const ceilingMat = new THREE.MeshStandardMaterial({ color: 0x888899, roughness: 0.9, side: THREE.DoubleSide });
-const ribMat = new THREE.MeshStandardMaterial({ color: 0x555566, roughness: 0.9 });
+marbleMat.map.repeat.set(6, 16);
+const ceilingMat = new THREE.MeshStandardMaterial({ color: 0x7a7a85, roughness: 0.95, side: THREE.DoubleSide });
+const ribMat = new THREE.MeshStandardMaterial({ color: 0x4a4a55, roughness: 0.9 });
+const roofMat = new THREE.MeshStandardMaterial({ color: 0x25252a, roughness: 0.95, side: THREE.DoubleSide });
+const windowMat = new THREE.MeshStandardMaterial({
+  color: 0xfff6cc, emissive: 0xffcc66, emissiveIntensity: 5.0,
+  roughness: 0.1, metalness: 0.1, side: THREE.DoubleSide
+});
 
 function buildCathedral() {
-  // --- Notre-Dame-inspired nave: arcade, triforium, clerestory, flying buttresses, rib vault ---
-  const innerX = NAVE_W / 2 - 0.6;   // inner arcade pier face
-  const outerX = NAVE_W / 2 + 8;     // flying-buttress pier face
-  const bayCenters = [30, 18, 6, -6, -18, -30];
-  const sideAisleH = WALL_H * 0.35;
-  const pierRadius = 0.7;
+  const bayCenters = [35, 25, 15, 5, -5, -15, -25, -35];
+  const bayLen = 10;
+  const pierRadius = 0.75;
   const archThick = 0.45;
 
-  const roofMat = new THREE.MeshStandardMaterial({ color: 0x2a2a2e, roughness: 0.95, side: THREE.DoubleSide });
-  const windowMat = new THREE.MeshStandardMaterial({
-    color: 0xfff8dd, emissive: 0xffd78e, emissiveIntensity: 4.0,
-    roughness: 0.1, metalness: 0.2, side: THREE.DoubleSide
-  });
-
   function makePier(x, z, h, rTop, rBot) {
-    const m = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, h, 14, 1), stoneMat);
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, h, 16, 1), stoneMat);
     m.position.set(x, h / 2, z);
-    m.castShadow = false;
+    m.castShadow = true;
     m.receiveShadow = true;
     scene.add(m);
     return m;
@@ -96,8 +100,8 @@ function buildCathedral() {
     const hw = w / 2;
     s.moveTo(-hw, 0);
     s.lineTo(-hw + band, 0);
-    s.quadraticCurveTo(-hw * 0.25, h * 0.55, 0, h);
-    s.quadraticCurveTo(hw * 0.25, h * 0.55, hw - band, 0);
+    s.quadraticCurveTo(-hw * 0.22, h * 0.55, 0, h);
+    s.quadraticCurveTo(hw * 0.22, h * 0.55, hw - band, 0);
     s.lineTo(hw, 0);
     s.lineTo(-hw, 0);
     return s;
@@ -109,197 +113,219 @@ function buildCathedral() {
     const m = new THREE.Mesh(geo, mat);
     m.position.set(x, y, z);
     m.rotation.y = rotY;
-    m.castShadow = false;
+    m.castShadow = true;
     m.receiveShadow = true;
     scene.add(m);
     return m;
   }
 
-  function addRib(points, radius = 0.28) {
+  function addRib(points, radius = 0.22) {
     const curve = new THREE.CatmullRomCurve3(points);
-    const tube = new THREE.TubeGeometry(curve, 18, radius, 8, false);
+    const tube = new THREE.TubeGeometry(curve, 14, radius, 7, false);
     const rib = new THREE.Mesh(tube, ribMat);
-    rib.castShadow = false;
+    rib.castShadow = true;
     rib.receiveShadow = true;
     scene.add(rib);
   }
 
   function boss(x, y, z) {
-    const b = new THREE.Mesh(new THREE.SphereGeometry(0.45, 12, 12), ribMat);
+    const b = new THREE.Mesh(new THREE.SphereGeometry(0.35, 10, 10), ribMat);
     b.position.set(x, y, z);
-    b.castShadow = false;
+    b.castShadow = true;
     scene.add(b);
   }
 
-  // --- Floor across the full outer footprint ---
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(NAVE_W + 16, NAVE_L), marbleMat);
+  // ── Floor: full five-aisle footprint ──
+  const floorW = NAVE_W + 2 * (INNER_AISLE_W + OUTER_AISLE_W) + 2;
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(floorW, NAVE_L), marbleMat);
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   scene.add(floor);
 
-  // --- Far and near solid walls spanning the outer shell ---
-  const endWallGeo = new THREE.PlaneGeometry(NAVE_W + 16, VAULT_H);
+  // ── Far and near end walls ──
+  const endWallGeo = new THREE.PlaneGeometry(floorW, VAULT_H + 2);
   const farWall = new THREE.Mesh(endWallGeo, stoneMat);
-  farWall.position.set(0, VAULT_H / 2, -NAVE_L / 2);
+  farWall.position.set(0, (VAULT_H + 2) / 2, -NAVE_L / 2);
   farWall.receiveShadow = true;
   scene.add(farWall);
 
   const nearWall = new THREE.Mesh(endWallGeo, stoneMat);
-  nearWall.position.set(0, VAULT_H / 2, NAVE_L / 2);
+  nearWall.position.set(0, (VAULT_H + 2) / 2, NAVE_L / 2);
   nearWall.rotation.y = Math.PI;
   nearWall.receiveShadow = true;
   scene.add(nearWall);
 
-  // Side walls of the outer shell (above side aisles up to vault springing)
-  [-1, 1].forEach(side => {
-    const sideIdx = side === -1 ? 0 : 1;
-    const x = side * outerX;
-    const upperWall = new THREE.Mesh(new THREE.PlaneGeometry(NAVE_L, VAULT_H - WALL_H), stoneMat);
-    upperWall.position.set(x, WALL_H + (VAULT_H - WALL_H) / 2, 0);
-    upperWall.rotation.y = sideIdx === 0 ? Math.PI / 2 : -Math.PI / 2;
-    upperWall.receiveShadow = true;
-    scene.add(upperWall);
-  });
-
-  // --- Inner arcade piers, transverse arches, triforium, clerestory windows ---
-  for (let i = 0; i < bayCenters.length; i++) {
-    const zc = bayCenters[i];
-    const prevZ = (i === 0) ? NAVE_L / 2 : bayCenters[i - 1];
-    const bayLen = Math.abs(prevZ - zc);
-    const zMid = (prevZ + zc) / 2;
-
-    makePier(-innerX, zc, WALL_H, pierRadius, pierRadius * 1.35);
-    makePier(innerX, zc, WALL_H, pierRadius, pierRadius * 1.35);
-
-    if (bayLen > 1) {
-      [-1, 1].forEach(side => {
-        const sideIdx = side === -1 ? 0 : 1;
-
-        // Arcade arch spanning between piers
-        makeArch(bayLen - 0.5, WALL_H - sideAisleH + 1.2, archThick, side * innerX, sideAisleH - 0.6, zMid, Math.PI / 2);
-
-        // Triforium wall strip
-        const triforiumH = (WALL_H - sideAisleH) * 0.65;
-        const triforiumY = sideAisleH + triforiumH / 2 + 0.2;
-        const triforium = new THREE.Mesh(new THREE.PlaneGeometry(bayLen - 0.5, triforiumH), stoneMat);
-        triforium.position.set(sideIdx === 0 ? innerX + 0.05 : -innerX - 0.05, triforiumY, zMid);
-        triforium.rotation.y = sideIdx === 0 ? -Math.PI / 2 : Math.PI / 2;
-        triforium.receiveShadow = true;
-        scene.add(triforium);
-
-        // Upper clerestory wall (solid stone, portraits mount here)
-        const clerestoryH = (VAULT_H - WALL_H) * 0.55;
-        const clerestoryY = WALL_H + (VAULT_H - WALL_H) * 0.45;
-        const clerestoryWall = new THREE.Mesh(new THREE.PlaneGeometry(bayLen - 0.5, clerestoryH), stoneMat);
-        clerestoryWall.position.set(sideIdx === 0 ? innerX + 0.05 : -innerX - 0.05, clerestoryY, zMid);
-        clerestoryWall.rotation.y = sideIdx === 0 ? -Math.PI / 2 : Math.PI / 2;
-        clerestoryWall.receiveShadow = true;
-        scene.add(clerestoryWall);
-      });
-    }
-  }
-
-  // --- Outer flying-buttress piers, side-aisle roofs, flying buttresses ---
+  // ── Arcade piers (nave / inner aisle boundary) ──
   bayCenters.forEach(zc => {
-    makePier(-outerX, zc, VAULT_H + 2, 0.8, 1.1);
-    makePier(outerX, zc, VAULT_H + 2, 0.8, 1.1);
+    makePier(-INNER_X, zc, VAULT_H + 2, pierRadius, pierRadius * 1.45);
+    makePier(INNER_X, zc, VAULT_H + 2, pierRadius, pierRadius * 1.45);
   });
 
-  for (let i = 0; i < bayCenters.length; i++) {
-    const zc = bayCenters[i];
-    const prevZ = (i === 0) ? NAVE_L / 2 : bayCenters[i - 1];
-    const bayLen = Math.abs(prevZ - zc);
-    const zMid = (prevZ + zc) / 2;
-    if (bayLen <= 1) continue;
+  // ── Inner aisle piers and outer buttress piers ──
+  bayCenters.forEach(zc => {
+    makePier(-MID_AISLE_X, zc, VAULT_SPRING + 1, 0.5, 0.7);
+    makePier(MID_AISLE_X, zc, VAULT_SPRING + 1, 0.5, 0.7);
+    makePier(-OUTER_X, zc, VAULT_H + 4, 0.9, 1.3);
+    makePier(OUTER_X, zc, VAULT_H + 4, 0.9, 1.3);
+  });
+
+  // ── Arcade arches, triforium, clerestory, aisle roofs & walls per bay ──
+  for (let i = 0; i < bayCenters.length - 1; i++) {
+    const zMid = (bayCenters[i] + bayCenters[i + 1]) / 2;
 
     [-1, 1].forEach(side => {
       const sideIdx = side === -1 ? 0 : 1;
+      const inward = sideIdx === 0 ? 1 : -1;
 
-      // Side aisle roof
-      const roof = new THREE.Mesh(new THREE.PlaneGeometry(outerX - innerX, bayLen), roofMat);
-      roof.position.set(side * (innerX + outerX) / 2, sideAisleH, zMid);
-      roof.rotation.x = -Math.PI / 2;
-      roof.receiveShadow = true;
-      scene.add(roof);
+      // Pointed arcade arch between piers
+      makeArch(bayLen - 0.6, ARCADE_H + 1.0, archThick, side * INNER_X, -0.5, zMid, Math.PI / 2);
 
-      // Solid outer side wall (no windows)
-      const wallPanelH = WALL_H;
-      const wall = new THREE.Mesh(new THREE.PlaneGeometry(bayLen, wallPanelH), stoneMat);
-      wall.position.set(side * outerX, wallPanelH / 2, zMid);
-      wall.rotation.y = sideIdx === 0 ? Math.PI / 2 : -Math.PI / 2;
-      wall.receiveShadow = true;
-      scene.add(wall);
+      // Triforium wall band
+      const triforium = new THREE.Mesh(new THREE.PlaneGeometry(bayLen - 0.5, TRIFORIUM_H), stoneMat);
+      triforium.position.set(side * INNER_X + inward * 0.06, ARCADE_H + TRIFORIUM_H / 2, zMid);
+      triforium.rotation.y = sideIdx === 0 ? -Math.PI / 2 : Math.PI / 2;
+      triforium.receiveShadow = true;
+      scene.add(triforium);
+
+      // Tall clerestory window
+      const win = new THREE.Mesh(new THREE.PlaneGeometry(bayLen * 0.55, CLERESTORY_H * 0.85), windowMat);
+      win.position.set(side * INNER_X + inward * 0.08, ARCADE_H + TRIFORIUM_H + CLERESTORY_H / 2, zMid);
+      win.rotation.y = sideIdx === 0 ? -Math.PI / 2 : Math.PI / 2;
+      scene.add(win);
+
+      // Inner aisle roof (flat, at vault springing)
+      const innerRoof = new THREE.Mesh(new THREE.PlaneGeometry(INNER_AISLE_W + 0.4, bayLen), roofMat);
+      innerRoof.position.set(side * (INNER_X + INNER_AISLE_W / 2), VAULT_SPRING - 0.2, zMid);
+      innerRoof.rotation.x = -Math.PI / 2;
+      innerRoof.receiveShadow = true;
+      scene.add(innerRoof);
+
+      // Inner aisle outer wall (solid, portraits hang here)
+      const innerAisleWall = new THREE.Mesh(new THREE.PlaneGeometry(bayLen - 0.4, VAULT_SPRING + 1), stoneMat);
+      innerAisleWall.position.set(side * MID_AISLE_X + inward * 0.05, (VAULT_SPRING + 1) / 2 - 0.3, zMid);
+      innerAisleWall.rotation.y = sideIdx === 0 ? -Math.PI / 2 : Math.PI / 2;
+      innerAisleWall.receiveShadow = true;
+      scene.add(innerAisleWall);
+
+      // Outer aisle roof (lower lean-to)
+      const outerRoof = new THREE.Mesh(new THREE.PlaneGeometry(OUTER_AISLE_W + 0.4, bayLen), roofMat);
+      outerRoof.position.set(side * (MID_AISLE_X + OUTER_AISLE_W / 2), ARCADE_H * 0.55, zMid);
+      outerRoof.rotation.x = -Math.PI / 2;
+      outerRoof.receiveShadow = true;
+      scene.add(outerRoof);
+
+      // Outer aisle outer wall with lancet windows
+      const outerWallH = ARCADE_H * 0.85;
+      const outerWall = new THREE.Mesh(new THREE.PlaneGeometry(bayLen - 0.4, outerWallH), stoneMat);
+      outerWall.position.set(side * OUTER_X - inward * 0.05, outerWallH / 2, zMid);
+      outerWall.rotation.y = sideIdx === 0 ? Math.PI / 2 : -Math.PI / 2;
+      outerWall.receiveShadow = true;
+      scene.add(outerWall);
+
+      const lancet = new THREE.Mesh(new THREE.PlaneGeometry(bayLen * 0.35, outerWallH * 0.65), windowMat);
+      lancet.position.set(side * OUTER_X - inward * 0.04, outerWallH * 0.6, zMid);
+      lancet.rotation.y = sideIdx === 0 ? Math.PI / 2 : -Math.PI / 2;
+      scene.add(lancet);
     });
   }
 
-  // Flying buttresses between main vault and outer piers
+  // ── Flying buttresses ──
   bayCenters.forEach(zc => {
     function addFlyer(sign) {
-      const midX = (innerX + outerX) / 2;
+      const midX = INNER_X + INNER_AISLE_W * 0.6;
       const curve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(sign * (innerX + 0.1), WALL_H, zc),
-        new THREE.Vector3(sign * midX, VAULT_H + 2, zc),
-        new THREE.Vector3(sign * (outerX - 0.4), VAULT_H - 1, zc)
+        new THREE.Vector3(sign * (INNER_X + 0.15), VAULT_SPRING - TRIFORIUM_H * 0.4, zc),
+        new THREE.Vector3(sign * midX, VAULT_H + 3, zc),
+        new THREE.Vector3(sign * (OUTER_X - 0.5), VAULT_H - 0.5, zc)
       ]);
-      const flyerGeo = new THREE.TubeGeometry(curve, 16, 0.32, 8, false);
+      const flyerGeo = new THREE.TubeGeometry(curve, 18, 0.32, 8, false);
       const flyer = new THREE.Mesh(flyerGeo, ribMat);
+      flyer.castShadow = true;
       scene.add(flyer);
     }
     addFlyer(-1);
     addFlyer(1);
   });
 
-  // --- Main ribbed vault over the central nave ---
-  const R = innerX;
+  // ── Ribbed vault over central nave ──
+  const R = INNER_X;
   const vaultShape = new THREE.Shape();
   vaultShape.absarc(0, 0, R, 0, Math.PI, false);
   vaultShape.lineTo(-R, 0);
   const vaultGeo = new THREE.ExtrudeGeometry(vaultShape, { steps: 1, depth: NAVE_L, bevelEnabled: false });
   vaultGeo.translate(0, 0, -NAVE_L / 2);
   const vault = new THREE.Mesh(vaultGeo, ceilingMat);
-  vault.position.set(0, WALL_H, 0);
+  vault.position.set(0, VAULT_SPRING, 0);
   vault.receiveShadow = true;
-  vault.castShadow = false;
   scene.add(vault);
 
-  // Longitudinal crown rib
-  addRib([new THREE.Vector3(0, WALL_H + R, -NAVE_L / 2), new THREE.Vector3(0, WALL_H + R, NAVE_L / 2)]);
+  const vaultY = VAULT_SPRING + R;
+
+  // Longitudinal crown ribs
+  addRib([new THREE.Vector3(0, vaultY, -NAVE_L / 2), new THREE.Vector3(0, vaultY, NAVE_L / 2)], 0.26);
+  addRib([new THREE.Vector3(-R * 0.65, vaultY, -NAVE_L / 2), new THREE.Vector3(-R * 0.65, vaultY, NAVE_L / 2)], 0.16);
+  addRib([new THREE.Vector3(R * 0.65, vaultY, -NAVE_L / 2), new THREE.Vector3(R * 0.65, vaultY, NAVE_L / 2)], 0.16);
 
   // Transverse arches and diagonal ribs per bay
-  const vaultTop = WALL_H + R;
   bayCenters.forEach(zc => {
-    makeArch(R * 2, VAULT_H - WALL_H, archThick, 0, WALL_H, zc, 0, ribMat);
-    addRib([new THREE.Vector3(-innerX, WALL_H, zc), new THREE.Vector3(0, vaultTop, zc)]);
-    addRib([new THREE.Vector3(innerX, WALL_H, zc), new THREE.Vector3(0, vaultTop, zc)]);
-    boss(0, vaultTop, zc);
+    makeArch(R * 2, R, archThick, 0, VAULT_SPRING, zc, 0, ribMat);
+    addRib([new THREE.Vector3(-INNER_X, VAULT_SPRING, zc), new THREE.Vector3(0, vaultY, zc)]);
+    addRib([new THREE.Vector3(INNER_X, VAULT_SPRING, zc), new THREE.Vector3(0, vaultY, zc)]);
+    boss(0, vaultY, zc);
   });
-  boss(0, vaultTop, -NAVE_L / 2);
-  boss(0, vaultTop, NAVE_L / 2);
+  boss(0, vaultY, -NAVE_L / 2);
+  boss(0, vaultY, NAVE_L / 2);
 }
 
-
-
 function buildAltar() {
-  const platform = new THREE.Mesh(new THREE.BoxGeometry(9, 1.8, 4.5), stoneMat);
-  platform.position.set(0, 0.9, ALTAR_Z);
+  // Altar platform and steps
+  const platform = new THREE.Mesh(new THREE.BoxGeometry(10, 1.6, 5), stoneMat);
+  platform.position.set(0, 0.8, ALTAR_Z);
   platform.castShadow = true;
   platform.receiveShadow = true;
   scene.add(platform);
 
-  for (let i = 1; i <= 2; i++) {
-    const step = new THREE.Mesh(new THREE.BoxGeometry(9 + i * 0.8, 0.3, 1.5), stoneMat);
-    step.position.set(0, 0.15, ALTAR_Z + 2.25 + i * 0.9);
+  for (let i = 1; i <= 3; i++) {
+    const step = new THREE.Mesh(new THREE.BoxGeometry(10 + i * 0.9, 0.25, 1.6), stoneMat);
+    step.position.set(0, 0.125, ALTAR_Z + 2.5 + i * 1.0);
     step.receiveShadow = true;
     scene.add(step);
   }
 
-  // Neon sign mounted on the far wall above the altar
+  // Rose window on the far wall above the altar
+  const roseCanvas = document.createElement('canvas');
+  roseCanvas.width = 512;
+  roseCanvas.height = 512;
+  const rc = roseCanvas.getContext('2d');
+  rc.fillStyle = '#1a0a1a';
+  rc.fillRect(0, 0, 512, 512);
+  rc.strokeStyle = '#c5a059';
+  rc.lineWidth = 8;
+  rc.beginPath();
+  rc.arc(256, 256, 230, 0, Math.PI * 2);
+  rc.stroke();
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2;
+    rc.beginPath();
+    rc.moveTo(256, 256);
+    rc.lineTo(256 + Math.cos(a) * 230, 256 + Math.sin(a) * 230);
+    rc.stroke();
+  }
+  const roseTex = new THREE.CanvasTexture(roseCanvas);
+  roseTex.colorSpace = THREE.SRGBColorSpace;
+  const roseWin = new THREE.Mesh(
+    new THREE.CircleGeometry(5.5, 32),
+    new THREE.MeshBasicMaterial({ map: roseTex, side: THREE.DoubleSide })
+  );
+  roseWin.position.set(0, 21, -NAVE_L / 2 + 0.1);
+  scene.add(roseWin);
+
+  // Neon sign on the far wall, above altar at original height
   const neonCanvas = document.createElement('canvas');
   neonCanvas.width = 4096;
   neonCanvas.height = 260;
   const nc = neonCanvas.getContext('2d');
   nc.clearRect(0, 0, neonCanvas.width, neonCanvas.height);
-  // Dark backing for contrast
   nc.fillStyle = 'rgba(10, 0, 10, 0.55)';
   nc.fillRect(40, 20, neonCanvas.width - 80, neonCanvas.height - 40);
   nc.strokeStyle = '#ff1493';
@@ -319,18 +345,17 @@ function buildAltar() {
     new THREE.PlaneGeometry(18, 2.2),
     new THREE.MeshBasicMaterial({ map: neonTex, transparent: true, side: THREE.DoubleSide })
   );
-  neonSign.position.set(0, 10.5, ALTAR_Z + 1.0);
+  neonSign.position.set(0, 10.5, -NAVE_L / 2 + 0.2);
   scene.add(neonSign);
 
-  // Pink neon glow on the wall behind the sign
   const glow = new THREE.PointLight(0xff1493, 120, 22);
-  glow.position.set(0, 10.5, ALTAR_Z + 2);
+  glow.position.set(0, 10.5, -NAVE_L / 2 + 1);
   scene.add(glow);
 }
 
 const caseMeshes = [];
 const caseZ = [26, 14, 2, -10];
-const caseX = NAVE_W / 2 - 2.7;
+const caseX = MID_AISLE_X + OUTER_AISLE_W / 2;
 const projectAssignment = [
   { side: -1, z: 26, index: 0 },
   { side: 1, z: 26, index: 1 },
@@ -425,13 +450,10 @@ function createPortrait(x, y, z, rotY, meta, frameMat, loader, scale = 1) {
   group.position.set(x, y, z);
   group.rotation.y = rotY;
 
-  // Portrait frames and nameplates — large, preserving source image aspect ratio.
-  const maxW = 3.6 * scale, maxH = 5.0 * scale;
+  const maxW = 2.8 * scale, maxH = 4.0 * scale;
   const tex = loader.load(meta.file);
   tex.colorSpace = THREE.SRGBColorSpace;
 
-  // Default to max height, then clamp width to aspect.
-  // Use metadata when texture image is not yet loaded.
   let fw = maxW, fh = maxH;
   const imageInfo = tex.image;
   if (imageInfo && imageInfo.width && imageInfo.height) {
@@ -439,7 +461,6 @@ function createPortrait(x, y, z, rotY, meta, frameMat, loader, scale = 1) {
     fh = maxH;
     fw = Math.min(maxW, fh * aspect);
   } else {
-    // rough known aspects from the source files; fall back to width-first
     const nameLower = meta.name.toLowerCase();
     const aspects = {
       'alan turing': 500/666,
@@ -472,21 +493,21 @@ function createPortrait(x, y, z, rotY, meta, frameMat, loader, scale = 1) {
   group.add(img);
 
   const canvas = document.createElement('canvas');
-  canvas.width = 600; canvas.height = 96;
+  canvas.width = 560; canvas.height = 84;
   const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#1a0f0a'; ctx.fillRect(0, 0, 600, 96);
-  ctx.strokeStyle = '#c5a059'; ctx.lineWidth = 5; ctx.strokeRect(3, 3, 594, 90);
+  ctx.fillStyle = '#1a0f0a'; ctx.fillRect(0, 0, 560, 84);
+  ctx.strokeStyle = '#c5a059'; ctx.lineWidth = 4; ctx.strokeRect(3, 3, 554, 78);
   ctx.fillStyle = '#c5a059';
-  ctx.font = 'bold 42px "Courier New"';
+  ctx.font = 'bold 36px "Courier New"';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(meta.name, 300, 48);
+  ctx.fillText(meta.name, 280, 42);
   const plateTex = new THREE.CanvasTexture(canvas);
   plateTex.colorSpace = THREE.SRGBColorSpace;
   const plate = new THREE.Mesh(
-    new THREE.PlaneGeometry(fw, 0.55),
+    new THREE.PlaneGeometry(fw, 0.48),
     new THREE.MeshBasicMaterial({ map: plateTex })
   );
-  plate.position.set(0, -fh / 2 - 0.45, 0.06);
+  plate.position.set(0, -fh / 2 - 0.42, 0.06);
   group.add(plate);
 
   scene.add(group);
@@ -495,48 +516,54 @@ function createPortrait(x, y, z, rotY, meta, frameMat, loader, scale = 1) {
 async function buildPortraits() {
   const loader = new THREE.TextureLoader();
   const frameMat = new THREE.MeshStandardMaterial({ color: 0x5d4037, roughness: 0.5 });
-  // Large portraits mounted on the solid outer side-aisle walls, behind the curio cases.
-  const portraitZ = [33, 21, 9, -3, -15];
-  const portraitY = 9.0;
-  const outerX = NAVE_W / 2 + 8;
-  const portraitScale = 0.92;
+  // Portraits hang on the solid inner-aisle wall, between the arcade piers and the display cases.
+  const portraitZ = [30, 20, 10, 0, -10, -20, -30];
+  const portraitY = 7.5;
+  const portraitX = MID_AISLE_X - 0.08;
+  const portraitScale = 0.85;
   portraitZ.forEach((z, i) => {
-    createPortrait(-outerX + 0.12, portraitY, z, Math.PI / 2, PORTRAITS[i], frameMat, loader, portraitScale);
-    createPortrait(outerX - 0.12, portraitY, z, -Math.PI / 2, PORTRAITS[i + 5], frameMat, loader, portraitScale);
+    if (i >= PORTRAITS.length) return;
+    createPortrait(-portraitX, portraitY, z, Math.PI / 2, PORTRAITS[i], frameMat, loader, portraitScale);
+    if (i + 7 < PORTRAITS.length) {
+      createPortrait(portraitX, portraitY, z, -Math.PI / 2, PORTRAITS[i + 7], frameMat, loader, portraitScale);
+    }
   });
 }
 
 function buildLighting() {
-  const ambient = new THREE.AmbientLight(0xffffff, 0.85);
+  const ambient = new THREE.AmbientLight(0xffffff, 0.95);
   scene.add(ambient);
 
-  const hemi = new THREE.HemisphereLight(0xffffff, 0x080820, 0.6);
+  const hemi = new THREE.HemisphereLight(0xddeeff, 0x080820, 0.7);
   scene.add(hemi);
 
-  const sun = new THREE.DirectionalLight(0xaaaaff, 0.8);
-  sun.position.set(40, 80, 20);
+  // Cool directional light from clerestory windows
+  const sun = new THREE.DirectionalLight(0xaaccff, 1.4);
+  sun.position.set(20, 55, 15);
   sun.castShadow = true;
   sun.shadow.mapSize.width = 1024;
   sun.shadow.mapSize.height = 1024;
   sun.shadow.camera.left = -25;
   sun.shadow.camera.right = 25;
-  sun.shadow.camera.top = 70;
+  sun.shadow.camera.top = 40;
   sun.shadow.camera.bottom = -10;
   scene.add(sun);
 
-  const altarLight = new THREE.PointLight(0xffddaa, 100, 60);
-  altarLight.position.set(0, WALL_H / 2, ALTAR_Z + 5);
+  // Warm altar light
+  const altarLight = new THREE.PointLight(0xffddaa, 140, 55);
+  altarLight.position.set(0, 16, ALTAR_Z + 6);
   scene.add(altarLight);
 
-  // Soft vertical fill lights along the nave to keep the side aisles visible.
+  // Nave fills
   for (let z = -30; z <= 30; z += 20) {
-    const fill = new THREE.PointLight(0xffeedd, 60, 80);
-    fill.position.set(0, WALL_H / 2, z);
+    const fill = new THREE.PointLight(0xffeedd, 60, 70);
+    fill.position.set(0, 16, z);
     scene.add(fill);
   }
 
-  const vaultLight = new THREE.PointLight(0x9999aa, 200, 120);
-  vaultLight.position.set(0, VAULT_H - 5, 0);
+  // Vault fill
+  const vaultLight = new THREE.PointLight(0x9999aa, 140, 90);
+  vaultLight.position.set(0, VAULT_H - 2, 0);
   scene.add(vaultLight);
 }
 
@@ -598,7 +625,6 @@ function animate() {
   const delta = Math.min(clock.getDelta(), 0.1);
 
   if (frameCount === 2) {
-    // Scene and lights don't move; bake the shadow map once.
     renderer.shadowMap.autoUpdate = false;
   }
   frameCount += 1;
