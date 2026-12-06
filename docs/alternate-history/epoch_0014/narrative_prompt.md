@@ -1,4 +1,4 @@
-# Epoch 14 narrative task (years 401–500)
+# Epoch 14 narrative task (years 1301–1400)
 
 Write the story of this alternate-history epoch in 4–8 paragraphs of vivid but factual prose.
 
@@ -10,48 +10,43 @@ RULES (hard):
 - Mention new religions/cultures/polities and major discoveries, wars, and disasters of the epoch.
 
 ## World summary
-- Population: 19,669,144; GDP: 903528195028389; polities: 22
-- Mean life expectancy: 52.55; mean literacy: 0.8862
-- Mean infant mortality: 50.0/1000; active wars: 0
-- Religions: 421
+- Population: 60,858,436; GDP: 6286706914; polities: 10
+- Mean life expectancy: 76.26; mean literacy: 0.9393
+- Mean infant mortality: 13.1/1000; active wars: 0
+- Religions: 192
 
 ## Top polities
-- Venuia (republic, democracy): pop 7,132,831, GDP 304843850867575, literacy 0.99, life exp 63.0, infant mortality 21/1000, 45 techs, created year 1
-- Beland (republic, democracy): pop 4,379,106, GDP 179113481471170, literacy 0.99, life exp 63.0, infant mortality 21/1000, 45 techs, created year 1
-- Kaovia (kingdom, socialism): pop 2,863,448, GDP 152385992066001, literacy 0.99, life exp 63.0, infant mortality 21/1000, 45 techs, created year 1
-- Kaesh (kingdom, tribal council): pop 2,638,595, GDP 137294295069502, literacy 0.99, life exp 63.0, infant mortality 21/1000, 45 techs, created year 1
-- Ashstan (republic, democracy): pop 1,518,061, GDP 89647505610493, literacy 0.99, life exp 63.0, infant mortality 21/1000, 45 techs, created year 1
-- Thaliresh (kingdom, socialism): pop 918,652, GDP 33187406765793, literacy 0.99, life exp 63.0, infant mortality 21/1000, 45 techs, created year 1
-- Doreiostan (republic, republic): pop 198,881, GDP 6498847973262, literacy 0.42, life exp 63.0, infant mortality 21/1000, 45 techs, created year 1
-- Dunand (kingdom, socialism): pop 15,869, GDP 548914277969, literacy 0.61, life exp 63.0, infant mortality 21/1000, 45 techs, created year 1
-- Kraium (tribe, oligarchy): pop 2,310, GDP 29077693, literacy 0.99, life exp 63.0, infant mortality 21/1000, 33 techs, created year 117
-- Ethaeenium (tribe, republic): pop 528, GDP 22174161, literacy 0.99, life exp 55.0, infant mortality 38/1000, 35 techs, created year 3
-- Barraoranium (theocracy, theocracy): pop 374, GDP 880225664, literacy 0.69, life exp 63.0, infant mortality 21/1000, 41 techs, created year 1
-- Ovioiresh (theocracy, feudalism): pop 152, GDP 8155670, literacy 0.87, life exp 47.0, infant mortality 60/1000, 33 techs, created year 1
-- Hrolaesh (kingdom, democracy): pop 124, GDP 6959361175, literacy 0.99, life exp 63.0, infant mortality 21/1000, 45 techs, created year 1
-- Lummark (kingdom, oligarchy): pop 39, GDP 137520, literacy 0.99, life exp 47.0, infant mortality 60/1000, 29 techs, created year 1
-- Ulenium (tribe, monarchy): pop 30, GDP 9297, literacy 0.99, life exp 37.0, infant mortality 94/1000, 19 techs, created year 291
+- Hrolaesh (republic, republic): pop 18,798,083, GDP 2195538362, literacy 0.99, life exp 76.5, infant mortality 13/1000, 29 techs, created year 1
+- Kaovia (republic, republic): pop 14,802,733, GDP 1463294971, literacy 0.61, life exp 74.4, infant mortality 16/1000, 29 techs, created year 1
+- Ovioiresh (republic, democracy): pop 7,250,209, GDP 729091331, literacy 0.99, life exp 76.5, infant mortality 13/1000, 29 techs, created year 1
+- Beland (kingdom, oligarchy): pop 7,168,812, GDP 645120899, literacy 0.99, life exp 76.5, infant mortality 13/1000, 30 techs, created year 1
+- Lummark (republic, republic): pop 6,515,373, GDP 703081615, literacy 0.99, life exp 76.5, infant mortality 13/1000, 29 techs, created year 1
+- Venuia (empire, empire): pop 4,427,405, GDP 388710764, literacy 0.99, life exp 76.5, infant mortality 13/1000, 29 techs, created year 1
+- Thaliresh (republic, republic): pop 1,022,631, GDP 76783089, literacy 0.99, life exp 76.5, infant mortality 13/1000, 29 techs, created year 1
+- Ashstan (kingdom, oligarchy): pop 476,862, GDP 56270811, literacy 0.99, life exp 76.5, infant mortality 13/1000, 27 techs, created year 1
+- Dunand (republic, republic): pop 330,720, GDP 24655481, literacy 0.99, life exp 76.5, infant mortality 13/1000, 30 techs, created year 1
+- Doreiostan (empire, empire): pop 65,604, GDP 4159592, literacy 0.87, life exp 75.9, infant mortality 13/1000, 27 techs, created year 1
 
 ## Top events this epoch (by salience)
-- (year 403, salience 10, humanitarian) During a siege of Ashoia, Selan4 the Protector sacrifices their life to protect strangers, becoming a legend.
-- (year 403, salience 10, atrocity) Jeni2 the Despot orders an atrocity in Ulenium; thousands die and the land is scarred for generations.
-- (year 405, salience 10, humanitarian) During a siege of Ovioiresh, Rolae3 the Reformer sacrifices their life to protect strangers, becoming a legend.
-- (year 405, salience 10, humanitarian) During a siege of Barraoranium, Finio3 the Reformer sacrifices their life to protect strangers, becoming a legend.
-- (year 405, salience 10, atrocity) Luca5 the Devourer orders an atrocity in Svealand; thousands die and the land is scarred for generations.
-- (year 406, salience 10, atrocity) Nyir4 the Butcher orders an atrocity in Ashland; thousands die and the land is scarred for generations.
-- (year 406, salience 10, atrocity) Quao3 the Tyrant orders an atrocity in Ashstan; thousands die and the land is scarred for generations.
-- (year 407, salience 10, atrocity) Lucor4 the Betrayer orders an atrocity in Hrolaesh; thousands die and the land is scarred for generations.
-- (year 407, salience 10, atrocity) Beio2 the Cruel orders the killing of Barraoranium's scholars and intellectuals.
-- (year 408, salience 10, atrocity) Stenen4 the Butcher orders an atrocity in Ashoia; thousands die and the land is scarred for generations.
-- (year 408, salience 10, atrocity) Wene2 the Tyrant orders an atrocity in Dororesh; thousands die and the land is scarred for generations.
-- (year 409, salience 10, atrocity) Dabae4 the Cruel orders the killing of Ashstan's scholars and intellectuals.
-- (year 413, salience 10, atrocity) Tario5 the Despot orders an atrocity in Kraium; thousands die and the land is scarred for generations.
-- (year 414, salience 10, humanitarian) During a siege of Kaesh, Nyi3 the Wise sacrifices their life to protect strangers, becoming a legend.
-- (year 414, salience 10, humanitarian) During a siege of Barraoranium, Eme4 the Healer sacrifices their life to protect strangers, becoming a legend.
-- (year 414, salience 10, atrocity) Quai7 the Betrayer orders the killing of Ethaeenium's scholars and intellectuals.
-- (year 415, salience 10, atrocity) Osu3 the Butcher orders an atrocity in Dorland; thousands die and the land is scarred for generations.
-- (year 415, salience 10, atrocity) Perae8 the Tyrant orders an atrocity in Beland; thousands die and the land is scarred for generations.
-- (year 415, salience 10, atrocity) Kelae3 the Betrayer orders the killing of Beland's scholars and intellectuals.
-- (year 416, salience 10, humanitarian) During a siege of Venuia, Ulfan5 the Teacher sacrifices their life to protect strangers, becoming a legend.
+- (year 1319, salience 10, atrocity) Kelae3 the Cruel orders an atrocity in Thaliresh; thousands die and the land is scarred for generations.
+- (year 1326, salience 10, atrocity) Nyio2 the Devourer orders an atrocity in Ovioiresh; thousands die and the land is scarred for generations.
+- (year 1343, salience 10, atrocity) Wenae3 the Butcher orders an atrocity in Beland; thousands die and the land is scarred for generations.
+- (year 1353, salience 10, atrocity) Alir2 the Devourer orders an atrocity in Ovioiresh; thousands die and the land is scarred for generations.
+- (year 1357, salience 10, humanitarian) During a siege of Doreiostan, Viggir2 the Liberator sacrifices their life to protect strangers, becoming a legend.
+- (year 1380, salience 10, atrocity) Jenir2 the Despot orders an atrocity in Venuia; thousands die and the land is scarred for generations.
+- (year 1389, salience 10, atrocity) Xana2 the Cruel orders an atrocity in Lummark; thousands die and the land is scarred for generations.
+- (year 1395, salience 10, humanitarian) During a siege of Lummark, Goran2 the Healer sacrifices their life to protect strangers, becoming a legend.
+- (year 1396, salience 10, atrocity) Quillor3 the Devourer orders an atrocity in Lummark; thousands die and the land is scarred for generations.
+- (year 1398, salience 10, humanitarian) During a siege of Ashstan, Wrenae4 the Teacher sacrifices their life to protect strangers, becoming a legend.
+- (year 1304, salience 9, plague) A pandemic kills 197,698 in Venuia.
+- (year 1332, salience 9, famine) A forced collectivization in Dunand collapses the food supply; famine follows.
+- (year 1333, salience 9, plague) A pandemic kills 158,874 in Venuia.
+- (year 1389, salience 9, plague) A plague sweeps through Beland, killing a large share of its people.
+- (year 1400, salience 9, plague) A pandemic kills 941,253 in Hrolaesh.
+- (year 1302, salience 8, schism) A schism splits the faith of Doreiostan; a new religion, Nariounwrap, is born.
+- (year 1310, salience 8, humanitarian) Doreiostan sends humanitarian aid to war-torn Beland, easing suffering and tensions.
+- (year 1318, salience 8, schism) A schism splits the faith of Hrolaesh; a new religion, Oniranosophy, is born.
+- (year 1333, salience 8, schism) A schism splits the faith of Kaovia; a new religion, Fereosophy, is born.
+- (year 1353, salience 8, humanitarian) Dunand sends humanitarian aid to war-torn Lummark, easing suffering and tensions.
 
 Full data: epoch_report.json in this directory.

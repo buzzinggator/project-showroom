@@ -22,7 +22,7 @@
       "category": "World Simulation",
       "source": "/home/jhd/.hermes/projects/AlternateHistory/output/",
       "display_title": "Alternate History",
-      "description": "Deterministic world sim across 15 epochs.",
+      "description": "Deterministic world sim across 30 epochs (100 years each) to year 3001.",
       "exclude": ["events.csv", "polity_timeseries.csv", "timeseries.csv"]
     }
   ]

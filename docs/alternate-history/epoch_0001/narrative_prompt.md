@@ -1,4 +1,4 @@
-# Epoch 1 narrative task (years 1–10)
+# Epoch 1 narrative task (years 1–100)
 
 Write the story of this alternate-history epoch in 4–8 paragraphs of vivid but factual prose.
 
@@ -10,47 +10,45 @@ RULES (hard):
 - Mention new religions/cultures/polities and major discoveries, wars, and disasters of the epoch.
 
 ## World summary
-- Population: 1,021,772; GDP: 71761415; polities: 14
-- Mean life expectancy: 28.29; mean literacy: 0.1365
-- Mean infant mortality: 143.6/1000; active wars: 0
-- Religions: 19
+- Population: 832,495; GDP: 45917865; polities: 12
+- Mean life expectancy: 31.04; mean literacy: 0.2317
+- Mean infant mortality: 119.8/1000; active wars: 0
+- Religions: 31
 
 ## Top polities
-- Kaovia (tribe, tribal council): pop 171,737, GDP 23910800, literacy 0.40, life exp 29.0, infant mortality 128/1000, 11 techs, created year 1
-- Hrolaesh (empire, empire): pop 154,961, GDP 9891569, literacy 0.32, life exp 29.0, infant mortality 128/1000, 7 techs, created year 1
-- Kaesh (tribe, tribal council): pop 101,402, GDP 4089031, literacy 0.32, life exp 28.0, infant mortality 150/1000, 5 techs, created year 1
-- Ovioiresh (tribe, tribal council): pop 93,432, GDP 6333253, literacy 0.02, life exp 28.0, infant mortality 150/1000, 4 techs, created year 1
-- Barraoranium (tribe, tribal council): pop 83,528, GDP 6865499, literacy 0.02, life exp 28.0, infant mortality 128/1000, 6 techs, created year 1
-- Lummark (empire, empire): pop 74,757, GDP 7774284, literacy 0.02, life exp 28.0, infant mortality 150/1000, 8 techs, created year 1
-- Ashstan (tribe, tribal council): pop 70,265, GDP 3038339, literacy 0.02, life exp 28.0, infant mortality 150/1000, 4 techs, created year 1
-- Thaliresh (theocracy, theocracy): pop 70,008, GDP 1872129, literacy 0.02, life exp 28.0, infant mortality 150/1000, 5 techs, created year 1
-- Beland (tribe, tribal council): pop 56,836, GDP 2161675, literacy 0.02, life exp 28.0, infant mortality 128/1000, 5 techs, created year 1
-- Venuia (kingdom, monarchy): pop 51,420, GDP 2983403, literacy 0.32, life exp 29.0, infant mortality 150/1000, 7 techs, created year 1
-- Doreiostan (tribe, tribal council): pop 51,114, GDP 1289062, literacy 0.31, life exp 29.0, infant mortality 150/1000, 7 techs, created year 1
-- Dunand (tribe, tribal council): pop 37,371, GDP 1493599, literacy 0.02, life exp 28.0, infant mortality 150/1000, 5 techs, created year 1
-- Dororesh (tribe, tribal council): pop 2,722, GDP 0, literacy 0.05, life exp 28.0, infant mortality 150/1000, 0 techs, created year 10
-- Ethaeenium (tribe, tribal council): pop 2,214, GDP 58771, literacy 0.05, life exp 28.0, infant mortality 150/1000, 0 techs, created year 3
+- Beland (theocracy, theocracy): pop 127,823, GDP 5844022, literacy 0.27, life exp 31.3, infant mortality 107/1000, 9 techs, created year 1
+- Hrolaesh (empire, empire): pop 123,586, GDP 6892971, literacy 0.34, life exp 31.3, infant mortality 106/1000, 6 techs, created year 1
+- Lummark (empire, empire): pop 122,072, GDP 8957728, literacy 0.34, life exp 31.8, infant mortality 120/1000, 10 techs, created year 1
+- Kaesh (empire, empire): pop 94,937, GDP 6174402, literacy 0.27, life exp 31.3, infant mortality 107/1000, 11 techs, created year 1
+- Kaovia (kingdom, tribal council): pop 94,113, GDP 5575314, literacy 0.34, life exp 36.6, infant mortality 96/1000, 9 techs, created year 1
+- Dunand (kingdom, oligarchy): pop 57,644, GDP 2106962, literacy 0.27, life exp 31.3, infant mortality 107/1000, 8 techs, created year 1
+- Ovioiresh (theocracy, theocracy): pop 52,293, GDP 3105835, literacy 0.34, life exp 31.9, infant mortality 119/1000, 8 techs, created year 1
+- Barraoranium (tribe, tribal council): pop 42,941, GDP 1950437, literacy 0.27, life exp 31.3, infant mortality 126/1000, 7 techs, created year 1
+- Doreiostan (republic, democracy): pop 35,679, GDP 1205131, literacy 0.03, life exp 28.3, infant mortality 147/1000, 6 techs, created year 1
+- Ashstan (theocracy, theocracy): pop 29,118, GDP 1805823, literacy 0.27, life exp 31.3, infant mortality 107/1000, 8 techs, created year 1
+- Venuia (kingdom, communism): pop 26,441, GDP 1378200, literacy 0.02, life exp 28.2, infant mortality 148/1000, 8 techs, created year 1
+- Thaliresh (republic, republic): pop 25,842, GDP 921039, literacy 0.02, life exp 28.2, infant mortality 148/1000, 5 techs, created year 1
 
 ## Top events this epoch (by salience)
-- (year 1, salience 10, atrocity) Steni the Tyrant orders the killing of Doreiostan's scholars and intellectuals.
-- (year 5, salience 10, atrocity) Cori the Devourer orders the killing of Ashstan's scholars and intellectuals.
-- (year 6, salience 10, atrocity) Peror the Despot orders an atrocity in Lummark; thousands die and the land is scarred for generations.
-- (year 8, salience 10, atrocity) Zaka the Cruel orders an atrocity in Beland; thousands die and the land is scarred for generations.
-- (year 1, salience 9, plague) A plague sweeps through Doreiostan, killing a large share of its people.
-- (year 2, salience 9, plague) A plague sweeps through Doreiostan, killing a large share of its people.
-- (year 3, salience 9, leader) Mirei the Just founds a new polity, Ethaeenium.
-- (year 5, salience 9, plague) A plague sweeps through Lummark, killing a large share of its people.
-- (year 5, salience 9, plague) A pandemic kills 11,319 in Ashstan.
-- (year 7, salience 9, famine) A forced collectivization in Dunand collapses the food supply; famine follows.
-- (year 7, salience 9, plague) A plague sweeps through Ethaeenium, killing a large share of its people.
-- (year 7, salience 9, plague) A pandemic kills 5,793 in Venuia.
-- (year 9, salience 9, plague) A pandemic kills 4,340 in Beland.
-- (year 10, salience 9, leader) Toveae the Despot founds a new polity, Dororesh.
-- (year 10, salience 9, famine) A forced collectivization in Ovioiresh collapses the food supply; famine follows.
-- (year 2, salience 8, famine) Food shortage in Beland; 10,258 died (22% shortfall).
-- (year 2, salience 8, schism) A schism splits the faith of Ovioiresh; a new religion, Vetiranada, is born.
-- (year 3, salience 8, famine) Food shortage in Ovioiresh; 7,154 died (24% shortfall).
-- (year 3, salience 8, famine) Food shortage in Dunand; 6,822 died (52% shortfall).
-- (year 3, salience 8, famine) Food shortage in Barraoranium; 7,085 died (35% shortfall).
+- (year 2, salience 10, humanitarian) During a siege of Doreiostan, Steno the Protector sacrifices their life to protect strangers, becoming a legend.
+- (year 6, salience 10, atrocity) Osio the Betrayer orders an atrocity in Ashstan; thousands die and the land is scarred for generations.
+- (year 22, salience 10, atrocity) Isolen the Betrayer orders the killing of Ovioiresh's scholars and intellectuals.
+- (year 50, salience 10, humanitarian) During a siege of Lummark, Pellen the Reformer sacrifices their life to protect strangers, becoming a legend.
+- (year 50, salience 10, atrocity) Toveio the Betrayer orders an atrocity in Ovioiresh; thousands die and the land is scarred for generations.
+- (year 56, salience 10, humanitarian) During a siege of Hrolaesh, Kelor the Protector sacrifices their life to protect strangers, becoming a legend.
+- (year 56, salience 10, atrocity) Caelo the Butcher orders an atrocity in Venuia; thousands die and the land is scarred for generations.
+- (year 59, salience 10, atrocity) Hale the Butcher orders an atrocity in Ovioiresh; thousands die and the land is scarred for generations.
+- (year 65, salience 10, humanitarian) During a siege of Ashstan, Ala the Wise sacrifices their life to protect strangers, becoming a legend.
+- (year 65, salience 10, atrocity) Nyir the Betrayer orders an atrocity in Dunand; thousands die and the land is scarred for generations.
+- (year 72, salience 10, atrocity) Isolir the Devourer orders an atrocity in Kaovia; thousands die and the land is scarred for generations.
+- (year 75, salience 10, atrocity) Stenae the Betrayer orders an atrocity in Ashstan; thousands die and the land is scarred for generations.
+- (year 76, salience 10, atrocity) Ruriken the Tyrant orders an atrocity in Lummark; thousands die and the land is scarred for generations.
+- (year 81, salience 10, atrocity) Nicken the Devourer orders an atrocity in Kaovia; thousands die and the land is scarred for generations.
+- (year 83, salience 10, atrocity) Lucae the Devourer orders an atrocity in Lummark; thousands die and the land is scarred for generations.
+- (year 84, salience 10, atrocity) Kelu the Cruel orders an atrocity in Ovioiresh; thousands die and the land is scarred for generations.
+- (year 97, salience 10, atrocity) Xano the Cruel orders an atrocity in Thaliresh; thousands die and the land is scarred for generations.
+- (year 3, salience 9, plague) A pandemic kills 3,007 in Doreiostan.
+- (year 15, salience 9, plague) A plague sweeps through Ovioiresh, killing a large share of its people.
+- (year 23, salience 9, plague) A plague sweeps through Kaovia, killing a large share of its people.
 
 Full data: epoch_report.json in this directory.
