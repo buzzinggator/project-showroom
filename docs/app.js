@@ -443,83 +443,90 @@ function createPortrait(x, y, z, rotY, meta, frameMat, loader, scale = 1) {
   group.rotation.y = rotY;
 
   const maxW = 2.8 * scale, maxH = 4.0 * scale;
-  const tex = loader.load(meta.file);
-  tex.colorSpace = THREE.SRGBColorSpace;
 
-  let fw = maxW, fh = maxH;
-  const imageInfo = tex.image;
-  if (imageInfo && imageInfo.width && imageInfo.height) {
-    const aspect = imageInfo.width / imageInfo.height;
-    fh = maxH;
-    fw = Math.min(maxW, fh * aspect);
-  } else {
-    const nameLower = meta.name.toLowerCase();
-    const aspects = {
-      'alan turing': 500/666,
-      'bob moog': 500/372,
-      'daniel bernoulli': 351/432,
-      'gottfried leibniz': 500/605,
-      'john nash': 500/399,
-      'john von neumann': 500/730,
-      'langmuir': 280/396,
-      'philip k. dick': 500/791,
-      'lord kelvin': 500/720,
-      'isaac newton': 500/602
-    };
-    let aspect = 0.75;
-    for (const [key, val] of Object.entries(aspects)) {
-      if (nameLower.includes(key)) { aspect = val; break; }
-    }
-    fw = Math.min(maxW, maxH * aspect);
-    fh = maxH;
-  }
+  return new Promise(resolve => {
+    loader.load(meta.file, tex => {
+      tex.colorSpace = THREE.SRGBColorSpace;
 
-  // Thin wooden frame around the image
-  const frameDepth = 0.06;
-  const frameThick = 0.12;
-  const top = new THREE.Mesh(new THREE.BoxGeometry(fw + frameThick * 2, frameThick, frameDepth), frameMat);
-  top.position.set(0, fh / 2 + frameThick / 2, 0);
-  top.castShadow = true;
-  group.add(top);
-  const bottom = new THREE.Mesh(new THREE.BoxGeometry(fw + frameThick * 2, frameThick, frameDepth), frameMat);
-  bottom.position.set(0, -fh / 2 - frameThick / 2, 0);
-  bottom.castShadow = true;
-  group.add(bottom);
-  const left = new THREE.Mesh(new THREE.BoxGeometry(frameThick, fh, frameDepth), frameMat);
-  left.position.set(-fw / 2 - frameThick / 2, 0, 0);
-  left.castShadow = true;
-  group.add(left);
-  const right = new THREE.Mesh(new THREE.BoxGeometry(frameThick, fh, frameDepth), frameMat);
-  right.position.set(fw / 2 + frameThick / 2, 0, 0);
-  right.castShadow = true;
-  group.add(right);
+      let fw = maxW, fh = maxH;
+      if (tex.image && tex.image.width && tex.image.height) {
+        const aspect = tex.image.width / tex.image.height;
+        fw = Math.min(maxW, maxH * aspect);
+        fh = maxH;
+      } else {
+        const nameLower = meta.name.toLowerCase();
+        const aspects = {
+          'alan turing': 500/666,
+          'bob moog': 500/372,
+          'daniel bernoulli': 351/432,
+          'gottfried leibniz': 500/605,
+          'john nash': 500/399,
+          'john von neumann': 500/730,
+          'langmuir': 280/396,
+          'philip k. dick': 500/791,
+          'lord kelvin': 500/720,
+          'isaac newton': 500/602
+        };
+        let aspect = 0.75;
+        for (const [key, val] of Object.entries(aspects)) {
+          if (nameLower.includes(key)) { aspect = val; break; }
+        }
+        fw = Math.min(maxW, maxH * aspect);
+        fh = maxH;
+      }
 
-  const img = new THREE.Mesh(
-    new THREE.PlaneGeometry(fw, fh),
-    new THREE.MeshBasicMaterial({ map: tex, side: THREE.FrontSide })
-  );
-  img.position.z = frameDepth / 2 - 0.001;
-  group.add(img);
+      // Thin wooden frame around the image
+      const frameDepth = 0.06;
+      const frameThick = 0.12;
+      const top = new THREE.Mesh(new THREE.BoxGeometry(fw + frameThick * 2, frameThick, frameDepth), frameMat);
+      top.position.set(0, fh / 2 + frameThick / 2, 0);
+      top.castShadow = true;
+      group.add(top);
+      const bottom = new THREE.Mesh(new THREE.BoxGeometry(fw + frameThick * 2, frameThick, frameDepth), frameMat);
+      bottom.position.set(0, -fh / 2 - frameThick / 2, 0);
+      bottom.castShadow = true;
+      group.add(bottom);
+      const left = new THREE.Mesh(new THREE.BoxGeometry(frameThick, fh, frameDepth), frameMat);
+      left.position.set(-fw / 2 - frameThick / 2, 0, 0);
+      left.castShadow = true;
+      group.add(left);
+      const right = new THREE.Mesh(new THREE.BoxGeometry(frameThick, fh, frameDepth), frameMat);
+      right.position.set(fw / 2 + frameThick / 2, 0, 0);
+      right.castShadow = true;
+      group.add(right);
 
-  const canvas = document.createElement('canvas');
-  canvas.width = 560; canvas.height = 84;
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#1a0f0a'; ctx.fillRect(0, 0, 560, 84);
-  ctx.strokeStyle = '#c5a059'; ctx.lineWidth = 4; ctx.strokeRect(3, 3, 554, 78);
-  ctx.fillStyle = '#c5a059';
-  ctx.font = 'bold 36px "Courier New"';
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(meta.name, 280, 42);
-  const plateTex = new THREE.CanvasTexture(canvas);
-  plateTex.colorSpace = THREE.SRGBColorSpace;
-  const plate = new THREE.Mesh(
-    new THREE.PlaneGeometry(fw, 0.48),
-    new THREE.MeshBasicMaterial({ map: plateTex, side: THREE.FrontSide })
-  );
-  plate.position.set(0, -fh / 2 - frameThick - 0.24, frameDepth / 2 + 0.01);
-  group.add(plate);
+      const img = new THREE.Mesh(
+        new THREE.PlaneGeometry(fw, fh),
+        new THREE.MeshBasicMaterial({ map: tex, side: THREE.FrontSide })
+      );
+      img.position.z = frameDepth / 2 + 0.001;
+      group.add(img);
 
-  scene.add(group);
+      const canvas = document.createElement('canvas');
+      canvas.width = 560; canvas.height = 84;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#1a0f0a'; ctx.fillRect(0, 0, 560, 84);
+      ctx.strokeStyle = '#c5a059'; ctx.lineWidth = 4; ctx.strokeRect(3, 3, 554, 78);
+      ctx.fillStyle = '#c5a059';
+      ctx.font = 'bold 36px "Courier New"';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(meta.name, 280, 42);
+      const plateTex = new THREE.CanvasTexture(canvas);
+      plateTex.colorSpace = THREE.SRGBColorSpace;
+      const plate = new THREE.Mesh(
+        new THREE.PlaneGeometry(fw, 0.48),
+        new THREE.MeshBasicMaterial({ map: plateTex, side: THREE.FrontSide })
+      );
+      plate.position.set(0, -fh / 2 - frameThick - 0.24, frameDepth / 2 + 0.01);
+      group.add(plate);
+
+      scene.add(group);
+      resolve(group);
+    }, undefined, err => {
+      console.warn('Failed to load portrait', meta.file, err);
+      resolve(null);
+    });
+  });
 }
 
 async function buildPortraits() {
@@ -530,14 +537,16 @@ async function buildPortraits() {
   const portraitY = 5.0;
   const portraitX = MID_AISLE_X - 0.02;
   const portraitScale = 1.0;
+  const promises = [];
   portraitZ.forEach((z, i) => {
     if (i >= PORTRAITS.length) return;
     // left wall faces -x, right wall faces +x
-    createPortrait(-portraitX, portraitY, z, -Math.PI / 2, PORTRAITS[i], frameMat, loader, portraitScale);
+    promises.push(createPortrait(-portraitX, portraitY, z, -Math.PI / 2, PORTRAITS[i], frameMat, loader, portraitScale));
     if (i + 7 < PORTRAITS.length) {
-      createPortrait(portraitX, portraitY, z, Math.PI / 2, PORTRAITS[i + 7], frameMat, loader, portraitScale);
+      promises.push(createPortrait(portraitX, portraitY, z, Math.PI / 2, PORTRAITS[i + 7], frameMat, loader, portraitScale));
     }
   });
+  await Promise.all(promises);
 }
 
 function buildLighting() {
