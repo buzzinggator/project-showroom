@@ -177,9 +177,6 @@ function buildCathedral() {
       const sideIdx = side === -1 ? 0 : 1;
       const inward = sideIdx === 0 ? 1 : -1;
 
-      // Pointed arcade arch between piers
-      makeArch(bayLen - 0.6, ARCADE_H + 1.0, archThick, side * INNER_X, -0.5, zMid, Math.PI / 2);
-
       // Triforium wall band
       const triforium = new THREE.Mesh(new THREE.PlaneGeometry(bayLen - 0.5, TRIFORIUM_H), stoneMat);
       triforium.position.set(side * INNER_X + inward * 0.06, ARCADE_H + TRIFORIUM_H / 2, zMid);
@@ -214,18 +211,13 @@ function buildCathedral() {
       outerRoof.receiveShadow = true;
       scene.add(outerRoof);
 
-      // Outer aisle outer wall with lancet windows
+      // Outer aisle outer wall (solid, no lower windows)
       const outerWallH = ARCADE_H * 0.85;
       const outerWall = new THREE.Mesh(new THREE.PlaneGeometry(bayLen - 0.4, outerWallH), stoneMat);
       outerWall.position.set(side * OUTER_X - inward * 0.05, outerWallH / 2, zMid);
       outerWall.rotation.y = sideIdx === 0 ? Math.PI / 2 : -Math.PI / 2;
       outerWall.receiveShadow = true;
       scene.add(outerWall);
-
-      const lancet = new THREE.Mesh(new THREE.PlaneGeometry(bayLen * 0.35, outerWallH * 0.65), windowMat);
-      lancet.position.set(side * OUTER_X - inward * 0.04, outerWallH * 0.6, zMid);
-      lancet.rotation.y = sideIdx === 0 ? Math.PI / 2 : -Math.PI / 2;
-      scene.add(lancet);
     });
   }
 
@@ -482,14 +474,31 @@ function createPortrait(x, y, z, rotY, meta, frameMat, loader, scale = 1) {
     fh = maxH;
   }
 
-  const back = new THREE.Mesh(new THREE.BoxGeometry(fw + 0.2, fh + 0.2, 0.08), frameMat);
-  group.add(back);
+  // Thin wooden frame around the image
+  const frameDepth = 0.06;
+  const frameThick = 0.12;
+  const top = new THREE.Mesh(new THREE.BoxGeometry(fw + frameThick * 2, frameThick, frameDepth), frameMat);
+  top.position.set(0, fh / 2 + frameThick / 2, 0);
+  top.castShadow = true;
+  group.add(top);
+  const bottom = new THREE.Mesh(new THREE.BoxGeometry(fw + frameThick * 2, frameThick, frameDepth), frameMat);
+  bottom.position.set(0, -fh / 2 - frameThick / 2, 0);
+  bottom.castShadow = true;
+  group.add(bottom);
+  const left = new THREE.Mesh(new THREE.BoxGeometry(frameThick, fh, frameDepth), frameMat);
+  left.position.set(-fw / 2 - frameThick / 2, 0, 0);
+  left.castShadow = true;
+  group.add(left);
+  const right = new THREE.Mesh(new THREE.BoxGeometry(frameThick, fh, frameDepth), frameMat);
+  right.position.set(fw / 2 + frameThick / 2, 0, 0);
+  right.castShadow = true;
+  group.add(right);
 
   const img = new THREE.Mesh(
-    new THREE.PlaneGeometry(fw - 0.2, fh - 0.2),
-    new THREE.MeshBasicMaterial({ map: tex })
+    new THREE.PlaneGeometry(fw, fh),
+    new THREE.MeshBasicMaterial({ map: tex, side: THREE.FrontSide })
   );
-  img.position.z = 0.05;
+  img.position.z = frameDepth / 2 - 0.001;
   group.add(img);
 
   const canvas = document.createElement('canvas');
@@ -505,9 +514,9 @@ function createPortrait(x, y, z, rotY, meta, frameMat, loader, scale = 1) {
   plateTex.colorSpace = THREE.SRGBColorSpace;
   const plate = new THREE.Mesh(
     new THREE.PlaneGeometry(fw, 0.48),
-    new THREE.MeshBasicMaterial({ map: plateTex })
+    new THREE.MeshBasicMaterial({ map: plateTex, side: THREE.FrontSide })
   );
-  plate.position.set(0, -fh / 2 - 0.42, 0.06);
+  plate.position.set(0, -fh / 2 - frameThick - 0.24, frameDepth / 2 + 0.01);
   group.add(plate);
 
   scene.add(group);
@@ -516,16 +525,17 @@ function createPortrait(x, y, z, rotY, meta, frameMat, loader, scale = 1) {
 async function buildPortraits() {
   const loader = new THREE.TextureLoader();
   const frameMat = new THREE.MeshStandardMaterial({ color: 0x5d4037, roughness: 0.5 });
-  // Portraits hang on the solid inner-aisle wall, between the arcade piers and the display cases.
+  // Portraits hang on the outer face of the inner-aisle wall (the wall facing the display cases).
   const portraitZ = [30, 20, 10, 0, -10, -20, -30];
-  const portraitY = 7.5;
-  const portraitX = MID_AISLE_X - 0.08;
-  const portraitScale = 0.85;
+  const portraitY = 5.0;
+  const portraitX = MID_AISLE_X - 0.02;
+  const portraitScale = 1.0;
   portraitZ.forEach((z, i) => {
     if (i >= PORTRAITS.length) return;
-    createPortrait(-portraitX, portraitY, z, Math.PI / 2, PORTRAITS[i], frameMat, loader, portraitScale);
+    // left wall faces -x, right wall faces +x
+    createPortrait(-portraitX, portraitY, z, -Math.PI / 2, PORTRAITS[i], frameMat, loader, portraitScale);
     if (i + 7 < PORTRAITS.length) {
-      createPortrait(portraitX, portraitY, z, -Math.PI / 2, PORTRAITS[i + 7], frameMat, loader, portraitScale);
+      createPortrait(portraitX, portraitY, z, Math.PI / 2, PORTRAITS[i + 7], frameMat, loader, portraitScale);
     }
   });
 }
