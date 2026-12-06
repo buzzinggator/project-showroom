@@ -540,18 +540,18 @@ function createPortrait(x, y, z, rotY, meta, frameMat, loader, scale = 1) {
 async function buildPortraits() {
   const loader = new THREE.TextureLoader();
   const frameMat = new THREE.MeshStandardMaterial({ color: 0x5d4037, roughness: 0.5 });
-  // Portraits hang on the outer face of the inner-aisle wall (the wall facing the display cases).
+  // Portraits hang on the outer aisle wall, where the lower windows used to be.
   const portraitZ = [30, 20, 10, 0, -10, -20, -30];
-  const portraitY = 5.0;
-  const portraitX = MID_AISLE_X - 0.02;
+  const portraitY = 6.0;
+  const portraitX = OUTER_X - 0.05;
   const portraitScale = 1.0;
   const promises = [];
   portraitZ.forEach((z, i) => {
     if (i >= PORTRAITS.length) return;
-    // left wall faces -x, right wall faces +x
-    promises.push(createPortrait(-portraitX, portraitY, z, -Math.PI / 2, PORTRAITS[i], frameMat, loader, portraitScale));
+    // Outer left wall faces inward (+x); outer right wall faces inward (-x)
+    promises.push(createPortrait(-portraitX, portraitY, z, Math.PI / 2, PORTRAITS[i], frameMat, loader, portraitScale));
     if (i + 7 < PORTRAITS.length) {
-      promises.push(createPortrait(portraitX, portraitY, z, Math.PI / 2, PORTRAITS[i + 7], frameMat, loader, portraitScale));
+      promises.push(createPortrait(portraitX, portraitY, z, -Math.PI / 2, PORTRAITS[i + 7], frameMat, loader, portraitScale));
     }
   });
   await Promise.all(promises);
