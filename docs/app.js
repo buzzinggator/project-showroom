@@ -497,10 +497,18 @@ function createPortrait(x, y, z, rotY, meta, frameMat, loader, scale = 1) {
 
       const img = new THREE.Mesh(
         new THREE.PlaneGeometry(fw, fh),
-        new THREE.MeshBasicMaterial({ map: tex, side: THREE.FrontSide })
+        new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide })
       );
       img.position.z = frameDepth / 2 + 0.001;
       group.add(img);
+
+      // Dark backing panel behind the frame so the wall doesn't show through
+      const backing = new THREE.Mesh(
+        new THREE.PlaneGeometry(fw + frameThick * 2, fh + frameThick * 2),
+        new THREE.MeshBasicMaterial({ color: 0x1a0f0a, side: THREE.DoubleSide })
+      );
+      backing.position.z = -frameDepth / 2 - 0.001;
+      group.add(backing);
 
       const canvas = document.createElement('canvas');
       canvas.width = 560; canvas.height = 84;
@@ -515,7 +523,7 @@ function createPortrait(x, y, z, rotY, meta, frameMat, loader, scale = 1) {
       plateTex.colorSpace = THREE.SRGBColorSpace;
       const plate = new THREE.Mesh(
         new THREE.PlaneGeometry(fw, 0.48),
-        new THREE.MeshBasicMaterial({ map: plateTex, side: THREE.FrontSide })
+        new THREE.MeshBasicMaterial({ map: plateTex, side: THREE.DoubleSide })
       );
       plate.position.set(0, -fh / 2 - frameThick - 0.24, frameDepth / 2 + 0.01);
       group.add(plate);
