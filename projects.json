@@ -4,9 +4,9 @@
       "id": "gong-synth",
       "name": "Gong Synth",
       "category": "Audio Hardware / DSP",
-      "source": "/home/jhd/.hermes/projects/gong_synth/gong_sequencer_v5.html",
+      "source": "/home/jhd/.hermes/projects/gong_synth/showcase",
       "display_title": "Gong Synth",
-      "description": "Interactive gong sequencer with ADSR, reverb, and per-step note control."
+      "description": "Interactive gong sequencer, now with an eGong FM-1 hardware demo at the top."
     },
     {
       "id": "jones-tree",
