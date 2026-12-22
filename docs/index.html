@@ -27,6 +27,16 @@
     <iframe id="overlay-frame" src="about:blank"></iframe>
   </div>
 
+  <!-- Mobile controls -->
+  <div id="mobile-hint" class="mobile-only">Drag left stick to move • Drag right side to look • Tap to open</div>
+  <div id="look-zone" class="mobile-only"></div>
+  <div id="joystick-zone" class="mobile-only">
+    <div id="joystick-base"><div id="joystick-thumb"></div></div>
+  </div>
+  <div id="crosshair" class="mobile-only">+</div>
+  <button id="interact-btn" class="mobile-only">Open Project</button>
+  <div id="interact-hint" class="mobile-only"></div>
+
   <script type="importmap">
   {
     "imports": {
@@ -35,6 +45,6 @@
     }
   }
   </script>
-  <script type="module" src="app.js?v=notredame-portraits-v5"></script>
+  <script type="module" src="app.js?v=notredame-mobile-v1"></script>
 </body>
 </html>

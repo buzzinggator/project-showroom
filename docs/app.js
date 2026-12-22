@@ -58,15 +58,186 @@ function updatePointerLockUI() {
   }
 }
 document.addEventListener('pointerlockchange', updatePointerLockUI);
-document.body.addEventListener('click', () => {
-  if (!overlayOpen && document.pointerLockElement !== document.body) {
-    document.body.requestPointerLock();
-  }
-});
+
+const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || (window.matchMedia('(pointer: coarse)').matches && !window.matchMedia('(hover: hover)').matches);
+if (isMobile) {
+  document.body.classList.add('mobile');
+}
+
+if (!isMobile) {
+  document.body.addEventListener('click', () => {
+    if (!overlayOpen && document.pointerLockElement !== document.body) {
+      document.body.requestPointerLock();
+    }
+  });
+}
+window.isMobile = isMobile;
 
 const keys = { w: false, a: false, s: false, d: false };
 document.addEventListener('keydown', (e) => { if (keys.hasOwnProperty(e.key.toLowerCase())) keys[e.key.toLowerCase()] = true; });
 document.addEventListener('keyup', (e) => { if (keys.hasOwnProperty(e.key.toLowerCase())) keys[e.key.toLowerCase()] = false; });
+
+// ── Mobile touch controls ──
+function setupMobileControls() {
+  if (!isMobile) return;
+  const joystickZone = document.getElementById('joystick-zone');
+  const joystickBase = document.getElementById('joystick-base');
+  const joystickThumb = document.getElementById('joystick-thumb');
+  const lookZone = document.getElementById('look-zone');
+  const interactBtn = document.getElementById('interact-btn');
+  const blocker = document.getElementById('blocker');
+
+  blocker.style.display = 'none';
+
+  const maxRadius = 60;
+  let joystickTouchId = null;
+  let joystickCenter = { x: 0, y: 0 };
+  const joyVec = new THREE.Vector2();
+
+  function updateJoystick(touch) {
+    const dx = touch.clientX - joystickCenter.x;
+    const dy = touch.clientY - joystickCenter.y;
+    const dist = Math.min(Math.sqrt(dx * dx + dy * dy), maxRadius);
+    const angle = Math.atan2(dy, dx);
+    const tx = Math.cos(angle) * dist;
+    const ty = Math.sin(angle) * dist;
+    joystickThumb.style.transform = `translate(${tx}px, ${ty}px)`;
+    joyVec.set(tx / maxRadius, ty / maxRadius);
+  }
+
+  function resetJoystick() {
+    joystickTouchId = null;
+    joystickThumb.style.transform = 'translate(0,0)';
+    joyVec.set(0, 0);
+  }
+
+  joystickZone.addEventListener('touchstart', (e) => {
+    if (joystickTouchId !== null) return;
+    const touch = e.changedTouches[0];
+    joystickTouchId = touch.identifier;
+    const rect = joystickBase.getBoundingClientRect();
+    joystickCenter = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+    updateJoystick(touch);
+    e.preventDefault();
+  }, { passive: false });
+
+  joystickZone.addEventListener('touchmove', (e) => {
+    if (joystickTouchId === null) return;
+    for (const t of e.changedTouches) {
+      if (t.identifier === joystickTouchId) {
+        updateJoystick(t);
+        e.preventDefault();
+        break;
+      }
+    }
+  }, { passive: false });
+
+  const endJoystick = (e) => {
+    if (joystickTouchId === null) return;
+    for (const t of e.changedTouches) {
+      if (t.identifier === joystickTouchId) {
+        resetJoystick();
+        break;
+      }
+    }
+  };
+  joystickZone.addEventListener('touchend', endJoystick);
+  joystickZone.addEventListener('touchcancel', endJoystick);
+
+  // Look controls
+  let lookTouchId = null;
+  let lookStart = { x: 0, y: 0 };
+  let lookStartRot = { x: 0, y: 0 };
+  const lookSensitivity = 0.003;
+  let lookMoved = false;
+  camera.rotation.order = 'YXZ';
+
+  function handleLookMove(touch) {
+    const dx = touch.clientX - lookStart.x;
+    const dy = touch.clientY - lookStart.y;
+    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) lookMoved = true;
+    camera.rotation.y = lookStartRot.y - dx * lookSensitivity;
+    camera.rotation.x = Math.max(-Math.PI / 2 + 0.05, Math.min(Math.PI / 2 - 0.05, lookStartRot.x - dy * lookSensitivity));
+  }
+
+  lookZone.addEventListener('touchstart', (e) => {
+    if (lookTouchId !== null) return;
+    const touch = e.changedTouches[0];
+    lookTouchId = touch.identifier;
+    lookStart = { x: touch.clientX, y: touch.clientY };
+    lookStartRot = { x: camera.rotation.x, y: camera.rotation.y };
+    lookMoved = false;
+  }, { passive: false });
+
+  lookZone.addEventListener('touchmove', (e) => {
+    if (lookTouchId === null) return;
+    for (const t of e.changedTouches) {
+      if (t.identifier === lookTouchId) {
+        handleLookMove(t);
+        e.preventDefault();
+        break;
+      }
+    }
+  }, { passive: false });
+
+  lookZone.addEventListener('touchend', (e) => {
+    if (lookTouchId === null) return;
+    for (const t of e.changedTouches) {
+      if (t.identifier === lookTouchId) {
+        if (!lookMoved) interactCenter();
+        lookTouchId = null;
+        break;
+      }
+    }
+  });
+
+  // Interact button
+  const doInteract = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    interactCenter();
+  };
+  interactBtn.addEventListener('touchstart', doInteract, { passive: false });
+  interactBtn.addEventListener('click', doInteract);
+
+  window.joystickVector = joyVec;
+}
+setupMobileControls();
+
+function interactCenter() {
+  if (overlayOpen) return;
+  const mouse = new THREE.Vector2(0, 0);
+  const raycaster = new THREE.Raycaster();
+  raycaster.setFromCamera(mouse, camera);
+  const intersects = raycaster.intersectObjects(caseMeshes);
+  if (intersects.length > 0) {
+    const hit = intersects[0].object;
+    if (hit.userData.project) {
+      overlayOpen = true;
+      openProject(hit.userData.project);
+    }
+  }
+}
+
+function updateInteractButton() {
+  if (!isMobile || overlayOpen) return;
+  const mouse = new THREE.Vector2(0, 0);
+  const raycaster = new THREE.Raycaster();
+  raycaster.setFromCamera(mouse, camera);
+  const intersects = raycaster.intersectObjects(caseMeshes);
+  const btn = document.getElementById('interact-btn');
+  const hint = document.getElementById('interact-hint');
+  if (intersects.length > 0 && intersects[0].object.userData.project) {
+    const project = intersects[0].object.userData.project;
+    btn.classList.add('active');
+    btn.textContent = `Open ${project.display_title || project.name}`;
+    if (hint) hint.textContent = 'Tap screen or button to open';
+  } else {
+    btn.classList.remove('active');
+    btn.textContent = 'Open Project';
+    if (hint) hint.textContent = '';
+  }
+}
 
 const stoneMat = new THREE.MeshStandardMaterial({ map: cathedralStoneTexture(), roughness: 0.9 });
 stoneMat.map.repeat.set(3, 4);
@@ -606,7 +777,7 @@ function closeOverlay() {
   window.focus();
   document.body.focus();
   setTimeout(() => {
-    if (!overlayOpen) document.body.requestPointerLock();
+    if (!overlayOpen && !isMobile) document.body.requestPointerLock();
   }, 50);
 }
 overlayClose.addEventListener('click', (e) => {
@@ -669,6 +840,23 @@ function animate() {
 
     camera.position.x = Math.max(-BOUNDS.x, Math.min(BOUNDS.x, camera.position.x));
     camera.position.z = Math.max(-BOUNDS.z, Math.min(BOUNDS.z, camera.position.z));
+  } else if (isMobile) {
+    const joy = window.joystickVector;
+    if (joy && (joy.x !== 0 || joy.y !== 0)) {
+      const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
+      forward.y = 0;
+      forward.normalize();
+      const right = new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion);
+      right.y = 0;
+      right.normalize();
+      const move = new THREE.Vector3()
+        .addScaledVector(forward, -joy.y * speed)
+        .addScaledVector(right, joy.x * speed);
+      camera.position.addScaledVector(move, delta);
+      camera.position.x = Math.max(-BOUNDS.x, Math.min(BOUNDS.x, camera.position.x));
+      camera.position.z = Math.max(-BOUNDS.z, Math.min(BOUNDS.z, camera.position.z));
+    }
+    updateInteractButton();
   }
 
   renderer.render(scene, camera);
