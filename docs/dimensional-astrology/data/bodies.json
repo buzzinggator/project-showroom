@@ -1,0 +1,36 @@
+{
+  "bodies": [
+    { "id": "sun", "glyph": "☉", "fallback": "Su", "color": "#ffd700", "radius": 0.0 },
+    { "id": "moon", "glyph": "☽", "fallback": "Mo", "color": "#c0c0c0", "radius": 2.5 },
+    { "id": "mercury", "glyph": "☿", "fallback": "Me", "color": "#a9a9a9", "radius": 4.0 },
+    { "id": "venus", "glyph": "♀", "fallback": "Ve", "color": "#ffa07a", "radius": 5.5 },
+    { "id": "mars", "glyph": "♂", "fallback": "Ma", "color": "#ff4500", "radius": 7.0 },
+    { "id": "jupiter", "glyph": "♃", "fallback": "Ju", "color": "#daa520", "radius": 9.0 },
+    { "id": "saturn", "glyph": "♄", "fallback": "Sa", "color": "#f0e68c", "radius": 11.0 },
+    { "id": "uranus", "glyph": "♅", "fallback": "Ur", "color": "#40e0d0", "radius": 13.0 },
+    { "id": "neptune", "glyph": "♆", "fallback": "Ne", "color": "#4169e1", "radius": 15.0 },
+    { "id": "pluto", "glyph": "♇", "fallback": "Pl", "color": "#8a2be2", "radius": 17.0 }
+  ],
+  "zodiac": [
+    { "sign": "aries", "symbol": "♈︎", "color": "#ff3333" },
+    { "sign": "taurus", "symbol": "♉︎", "color": "#33ff33" },
+    { "sign": "gemini", "symbol": "♊︎", "color": "#ffff33" },
+    { "sign": "cancer", "symbol": "♋︎", "color": "#33ffff" },
+    { "sign": "leo", "symbol": "♌︎", "color": "#ff9933" },
+    { "sign": "virgo", "symbol": "♍︎", "color": "#99ff33" },
+    { "sign": "libra", "symbol": "♎︎", "color": "#ff66cc" },
+    { "sign": "scorpio", "symbol": "♏︎", "color": "#cc33ff" },
+    { "sign": "sagittarius", "symbol": "♐︎", "color": "#3366ff" },
+    { "sign": "capricorn", "symbol": "♑︎", "color": "#666666" },
+    { "sign": "aquarius", "symbol": "♒︎", "color": "#33ccff" },
+    { "sign": "pisces", "symbol": "♓︎", "color": "#cc99ff" }
+  ],
+  "scene": {
+    "planeSpacing": 4.5,
+    "timelineMaxHeight": 25,
+    "glyphSize": 5.6,
+    "earthPillarRadius": 1.2,
+    "sunHelixTubeRadius": 3.6,
+    "maxRadius": 68
+  }
+}

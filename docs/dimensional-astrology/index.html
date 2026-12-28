@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dimensional Astrology — Demo</title>
+  <link rel="stylesheet" href="css/style.css?v=snapshot" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <aside id="controls">
+    <h1>Dimensional Astrology</h1>
+    <p style="color:var(--muted); font-size:.9rem;">
+      Demo snapshot. Birth → married → interview → first house, 1982–2013.
+    </p>
+    <div id="status">Rendered 4 event(s).</div>
+  </aside>
+
+  <div id="right">
+    <main id="scene-container"></main>
+    <section id="table-section">
+      <h2>Astrology table</h2>
+      <div id="astro-table-wrapper"></div>
+    </section>
+  </div>
+
+  <script type="module" src="js/app_snapshot.js"></script>
+</body>
+</html>

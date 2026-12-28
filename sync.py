@@ -26,18 +26,32 @@ img, svg { max-width: 100%; height: auto; }
 """
 
 
-def _inject_dark_mode(html: str, base_href: str = "") -> str:
-    """Inject dark-mode CSS and optional <base> into the <head>."""
-    base_tag = f'<base href="{base_href}">\n' if base_href else ""
-    style_tag = f'<style>{DARK_MODE_CSS}</style>'
+def _inject_dark_mode(html: str, base_href: str = "", inject_style: bool = True) -> str:
+    """Inject optional <base> and/or dark-mode CSS into the <head>."""
+    # Idempotent: if style already injected, return as-is.
+    style_already = DARK_MODE_CSS.strip()[:40] in html
+    if style_already and inject_style:
+        inject_style = False
 
-    head_match = re.search(r"</head>", html, re.IGNORECASE)
-    if head_match:
-        insert_pos = head_match.start()
-        return html[:insert_pos] + "\n" + base_tag + style_tag + "\n" + html[insert_pos:]
+    # Insert <base> immediately after <head> so relative links below use it.
+    if base_href and f'<base href="{base_href}"' not in html:
+        head_match = re.search(r"(<head[^\u003e]*>)", html, re.IGNORECASE)
+        if head_match:
+            insert_pos = head_match.end()
+            html = html[:insert_pos] + f'\n<base href="{base_href}">\n' + html[insert_pos:]
+        else:
+            html = f'<base href="{base_href}">\n' + html
 
-    # Fallback: prepend to the document.
-    return base_tag + style_tag + "\n" + html
+    if inject_style:
+        style_tag = f'<style>{DARK_MODE_CSS}</style>'
+        head_end_match = re.search(r"</head>", html, re.IGNORECASE)
+        if head_end_match:
+            insert_pos = head_end_match.start()
+            html = html[:insert_pos] + "\n" + style_tag + "\n" + html[insert_pos:]
+        else:
+            html = style_tag + "\n" + html
+
+    return html
 
 
 def sync():
@@ -51,6 +65,7 @@ def sync():
             raise FileNotFoundError(f"Missing source for {project['id']}: {src}")
         dest_html = SITE / f"{project['id']}.html"
         excludes = set(project.get("exclude", []))
+        skip_dark = project.get("skip_dark_mode", False)
 
         if src.is_dir():
             # Multi-file project site (e.g. Alternate History epochs)
@@ -70,20 +85,29 @@ def sync():
                 )
 
             # Inject dark-mode CSS into every HTML file so nested epoch pages are readable.
-            for html_path in dest_dir.rglob("*.html"):
-                rel_dir = html_path.parent.relative_to(dest_dir)
-                base_href = str(PurePosixPath(project["id"]) / rel_dir)
-                if base_href and not base_href.endswith("/"):
-                    base_href += "/"
-                html = html_path.read_text()
-                html_path.write_text(_inject_dark_mode(html, base_href))
+            if not skip_dark:
+                for html_path in dest_dir.rglob("*.html"):
+                    rel_dir = html_path.parent.relative_to(dest_dir)
+                    base_href = str(PurePosixPath(project["id"]) / rel_dir)
+                    if base_href and not base_href.endswith("/"):
+                        base_href += "/"
+                    html = html_path.read_text()
+                    html_path.write_text(_inject_dark_mode(html, base_href))
 
             # Wrapper page for the overlay iframe.
-            wrapper_html = _inject_dark_mode(index_path.read_text(), f"{project['id']}/")
+            # Read from the original source so dark-mode injection into dest_dir/index.html
+            # does not cause double-injection here.
+            wrapper_html = _inject_dark_mode(
+                (src / "index.html").read_text(),
+                f"{project['id']}/",
+                inject_style=not skip_dark
+            )
             dest_html.write_text(wrapper_html)
         else:
             html = src.read_text()
-            dest_html.write_text(_inject_dark_mode(html))
+            if not skip_dark:
+                html = _inject_dark_mode(html)
+            dest_html.write_text(html)
 
         copied.append((project["id"], dest_html))
 

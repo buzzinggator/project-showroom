@@ -24,6 +24,15 @@
       "display_title": "Alternate History",
       "description": "Deterministic world sim across 30 epochs (100 years each) to year 3001.",
       "exclude": ["events.csv", "polity_timeseries.csv", "timeseries.csv"]
+    },
+    {
+      "id": "dimensional-astrology",
+      "name": "Dimensional Astrology",
+      "category": "Astrology Visualization",
+      "source": "/home/jhd/.hermes/projects/dimensional-astrology/showcase",
+      "display_title": "Dimensional Astrology",
+      "description": "3D cylindrical totem of life-event horoscopes with time-proportional spacing.",
+      "skip_dark_mode": true
     }
   ]
 }

@@ -523,6 +523,7 @@ const projectAssignment = [
   { side: -1, z: 26, index: 0 },
   { side: 1, z: 26, index: 1 },
   { side: -1, z: 14, index: 2 },
+  { side: 1, z: 14, index: 3 },
 ];
 
 function buildDisplayCases(projects) {
